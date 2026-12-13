@@ -1,6 +1,6 @@
 import { GalaxyRenderer } from "../core/galaxy-renderer.js";
 import { SystemRenderer } from "../core/system-renderer.js";
-import { REGIONS, UNKNOWN_REGIONS } from "../core/galaxy-model.js";
+import { REGIONS, UNKNOWN_REGIONS, GENERATOR_DEFAULTS } from "../core/galaxy-model.js";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -591,6 +591,17 @@ export class GalaxyMapWindow {
       this.exitSystem();
       this.galaxy.selected = null;
     }
+    // generator settings changed: rebuild the open generated system
+    if (this.mode === "system" && this.system.system.generated) {
+      const fresh = this.store.systemDetail(this.system.system.id);
+      if (fresh !== this.system.system) {
+        const old = this.system;
+        this.system = new SystemRenderer(this.store, fresh);
+        Object.assign(this.system, { speed: old.speed, paused: old.paused, zoom: old.zoom, offset: old.offset, days: old.days, intro: 1 });
+        if (this.selectedBody && !this.store.bodyEntry(this.selectedBody)) this.selectedBody = null;
+        this.system.selected = this.selectedBody;
+      }
+    }
     if (this.editing) return; // don't blow away a form the GM is typing in
     this._renderSidebar();
     this._renderHud();
@@ -704,6 +715,7 @@ export class GalaxyMapWindow {
             </section>`
           : ""
       }
+      ${gm ? this._generatorSection() : ""}
       ${
         gm
           ? `<section class="swgm-section">
@@ -718,6 +730,14 @@ export class GalaxyMapWindow {
       }`;
 
     panel.querySelector(".swgm-preset")?.addEventListener("change", (ev) => s.setActivePreset(ev.target.value));
+    panel.querySelectorAll("[data-gen]").forEach((input) => {
+      const key = input.dataset.gen;
+      const out = panel.querySelector(`[data-gen-out="${key}"]`);
+      input.addEventListener("input", () => out && (out.textContent = input.value + (input.dataset.unit ?? "")));
+      input.addEventListener("change", () => s.setGenerator({ [key]: input.type === "range" ? Number(input.value) : input.value }));
+    });
+    panel.querySelector(".swgm-gen-reroll")?.addEventListener("click", () => s.setGenerator({ seed: (s.generatorSettings.seed ?? 0) + 1 }));
+    panel.querySelector(".swgm-gen-defaults")?.addEventListener("click", () => s.setGenerator({ ...GENERATOR_DEFAULTS }));
     panel.querySelectorAll("[data-layer]").forEach((cb) =>
       cb.addEventListener("change", () => (this.galaxy.layers[cb.dataset.layer] = cb.checked))
     );
@@ -1072,6 +1092,29 @@ export class GalaxyMapWindow {
       this.editing = true;
       this._renderSidebar();
     });
+  }
+
+  /** GM controls for how catalogue systems without lore are generated. */
+  _generatorSection() {
+    const g = this.store.generatorSettings;
+    const range = (key, label, min, max, unit = "") =>
+      `<label class="swgm-gen-row"><span>${label}</span><input type="range" data-gen="${key}" min="${min}" max="${max}" value="${g[key]}" data-unit="${unit}"><output data-gen-out="${key}">${g[key]}${unit}</output></label>`;
+    return `<section class="swgm-section swgm-generator">
+      <h3>Generated systems</h3>
+      <p class="swgm-muted">Systems without written lore are generated from these settings. Featured systems and lore are unaffected.</p>
+      ${range("planets", "Planets per system", 1, 8)}
+      ${range("habitable", "Habitable main worlds", 0, 100, "%")}
+      ${range("moons", "Moons", 0, 100, "%")}
+      ${range("binary", "Binary stars", 0, 40, "%")}
+      <label class="swgm-gen-row"><span>Settlement</span><select data-gen="settlement">${["sparse", "normal", "dense"]
+        .map((v) => `<option value="${v}" ${g.settlement === v ? "selected" : ""}>${v[0].toUpperCase() + v.slice(1)}</option>`)
+        .join("")}</select><output></output></label>
+      <div class="swgm-row">
+        <button type="button" class="swgm-btn swgm-gen-reroll" title="Generate every system again with a new seed">↻ Reroll galaxy</button>
+        <button type="button" class="swgm-btn swgm-gen-defaults">Defaults</button>
+      </div>
+      <p class="swgm-muted">Seed ${g.seed}. Rerolling changes generated planets, so edits you made to a generated planet may end up on a different world.</p>
+    </section>`;
   }
 
   /* ================= scenes and party ================= */

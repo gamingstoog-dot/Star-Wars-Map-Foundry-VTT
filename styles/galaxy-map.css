@@ -1116,3 +1116,21 @@
 .swgm-window .swgm-goto-party {
   color: #ffc85a;
 }
+
+/* generator settings */
+.swgm-window .swgm-gen-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 40px;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0;
+}
+.swgm-window .swgm-gen-row output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+.swgm-window .swgm-gen-row input[type="range"],
+.swgm-window .swgm-gen-row select {
+  width: 100%;
+}

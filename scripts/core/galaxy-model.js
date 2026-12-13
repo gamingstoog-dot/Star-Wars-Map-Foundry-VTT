@@ -257,27 +257,105 @@ function pick(rand, weighted) {
 }
 
 /** Turns a catalogue entry into a full (generated) system the system view can draw. */
-export function generateSystemDetail(sys) {
-  const rand = rng(hashString(sys.id));
+/** The GM's base settings for generated systems. */
+export const GENERATOR_DEFAULTS = {
+  seed: 0, // change to reroll every generated system
+  planets: 4, // average planets per system
+  habitable: 60, // % chance the main world can support life
+  settlement: "normal", // sparse | normal | dense
+  moons: 50, // % moon frequency
+  binary: 12 // % chance of a binary star
+};
+
+// how settled each region is, before the GM's settlement setting
+const REGION_DENSITY = {
+  "Deep Core": 3,
+  "Core Worlds": 4,
+  Colonies: 3.5,
+  "Inner Rim": 3,
+  "Expansion Region": 2.5,
+  "Mid Rim": 2,
+  "Outer Rim": 1.5,
+  "Wild Space": 0.7,
+  "Unknown Regions": 0.4,
+  "Hutt Space": 2
+};
+const HABITABLE = ["grassland", "forest", "ocean", "jungle", "desert", "swamp", "tropical", "ice"];
+const HOSTILE = ["barren", "rocky", "toxic", "lava", "ice"];
+const POPULATION = [
+  "No one lives here, though old survey markers show someone once looked.",
+  "A handful of prospectors and hermits keep a small outpost going.",
+  "A young colony of a few thousand settlers is still finding its feet.",
+  "Several towns and a modest capital support a settled population.",
+  "Millions live here in busy cities linked by well-used trade routes.",
+  "Its cities have spread across much of the surface and house billions."
+];
+const ECONOMY = {
+  desert: ["moisture farming", "mineral mining", "salvage"],
+  ocean: ["fishing", "aquaculture", "deep-sea mining"],
+  forest: ["timber", "hunting", "herbal medicines"],
+  jungle: ["medicinal plants", "exotic animal trading", "spice cultivation"],
+  grassland: ["farming", "herding", "grain export"],
+  swamp: ["bog harvesting", "rare-gas tapping", "smuggling"],
+  tropical: ["tourism", "fishing", "fruit exports"],
+  ice: ["ice hauling", "research outposts", "cold-storage vaults"],
+  barren: ["ore mining", "refining", "military testing"],
+  rocky: ["ore mining", "quarrying", "foundries"],
+  toxic: ["chemical refining", "waste processing", "hazardous mining"],
+  lava: ["ore smelting", "geothermal power", "rare-metal extraction"],
+  ecumenopolis: ["trade", "finance", "manufacturing"],
+  gas: ["tibanna gas mining", "fuel skimming", "cloud refining"]
+};
+const STARPORT = [
+  "No starport. Ships land wherever they can.",
+  "A frontier landing field with fuel and few questions asked.",
+  "A small spaceport with basic repairs and a customs office.",
+  "A busy spaceport with shipyards and good repair crews.",
+  "A major starport with orbital docks and every service a crew could want."
+];
+const TYPE_WORDS = {
+  grassland: "temperate", forest: "forested", ocean: "ocean", jungle: "jungle", desert: "desert", swamp: "swampy",
+  tropical: "tropical", ice: "frozen", barren: "barren", rocky: "rocky", toxic: "polluted", lava: "volcanic",
+  ecumenopolis: "city-covered", gas: "gas giant", crystal: "crystalline", fungal: "fungal"
+};
+
+/**
+ * Generate a full system for a catalogue entry from the GM's base settings,
+ * the system's region and, where known, its lore. Seeded, so the same
+ * settings always give the same system.
+ */
+export function generateSystemDetail(sys, settings = GENERATOR_DEFAULTS, lore = null) {
+  const g = { ...GENERATOR_DEFAULTS, ...settings };
+  const rand = rng(hashString(`${sys.id}|${g.seed}`));
   const star = pick(rand, STAR_CLASSES);
   const stars = [{ name: sys.name, class: star.cls, color: star.color, size: star.size }];
-  if (rand() < 0.12) {
+  if (rand() * 100 < g.binary) {
     const b = pick(rand, STAR_CLASSES);
     stars[0].binary = { a: 0.2, period: 5 + rand() * 6, phase: 0 };
     stars.push({ name: `${sys.name} B`, class: b.cls, color: b.color, size: b.size * 0.8, binary: { a: 0.2, period: stars[0].binary.period, phase: 0.5 } });
   }
-  const count = 1 + Math.floor(rand() * 5);
+  const avg = Math.max(1, Math.min(9, g.planets));
+  const count = Math.max(1, Math.min(9, Math.round(avg + (rand() + rand() - 1) * Math.max(1, avg * 0.6))));
   const main = Math.min(count - 1, Math.floor(rand() * Math.min(3, count)));
+  const habitable = lore ? HABITABLE.includes(lore.t) || lore.t === "ecumenopolis" : rand() * 100 < g.habitable;
+
+  // population: region baseline, the GM's setting, a little luck, and whether anyone could live there
+  const shift = { sparse: -1, normal: 0, dense: 1 }[g.settlement] ?? 0;
+  let pop = (REGION_DENSITY[sys.region] ?? 1.5) + shift + (rand() - 0.5) * 2 + (habitable ? 0 : -1.6) + ((sys.tier ?? 0) > 0 ? 1 : 0);
+  pop = Math.max(0, Math.min(5, Math.round(pop)));
+
   const bodies = [];
   let a = 0.35 + rand() * 0.3;
   for (let i = 0; i < count; i++) {
     let type;
     const t = rand();
-    if (a < 0.6) type = t < 0.5 ? "barren" : t < 0.8 ? "lava" : "desert";
-    else if (a < 1.8) type = ["grassland", "desert", "ocean", "forest", "rocky", "jungle", "swamp", "ice", "toxic"][Math.floor(t * 9)];
-    else type = t < 0.6 ? "gas" : t < 0.85 ? "ice" : "barren";
-    if (i === main && type === "gas" && rand() < 0.7) type = "rocky";
     const isMain = i === main;
+    if (isMain && lore?.t) type = lore.t;
+    else if (isMain) type = habitable ? choice(rand, HABITABLE) : choice(rand, HOSTILE);
+    else if (a < 0.6) type = t < 0.5 ? "barren" : t < 0.8 ? "lava" : "desert";
+    else if (a < 1.8) type = ["rocky", "barren", "desert", "ice", "toxic", "ocean", "jungle", "swamp"][Math.floor(t * 8)];
+    else type = t < 0.6 ? "gas" : t < 0.85 ? "ice" : "barren";
+    if (isMain && pop >= 5 && !lore && rand() < 0.5) type = "ecumenopolis";
     const name = isMain ? sys.name : `${sys.name} ${ROMAN[i]}`;
     const body = {
       id: `${sys.id}--${i + 1}`,
@@ -289,9 +367,11 @@ export function generateSystemDetail(sys) {
       generated: true,
       main: isMain
     };
-    if (type === "gas" || (isMain && rand() < 0.4)) {
-      const moons = type === "gas" ? 1 + Math.floor(rand() * 3) : 1;
-      body.moons = Array.from({ length: moons }, (_, m) => ({
+    const moonChance = (g.moons / 100) * (type === "gas" ? 1.8 : isMain ? 0.8 : 0.4);
+    if (rand() < moonChance) {
+      const max = type === "gas" ? 4 : 2;
+      const moons = 1 + Math.floor(rand() * max * Math.min(1.5, g.moons / 50));
+      body.moons = Array.from({ length: Math.min(moons, 5) }, (_, m) => ({
         id: `${body.id}-m${m + 1}`,
         name: `${name} ${String.fromCharCode(97 + m)}`,
         type: rand() < 0.5 ? "barren" : "ice",
@@ -300,10 +380,44 @@ export function generateSystemDetail(sys) {
         generated: true
       }));
     }
+    if (isMain) {
+      const port = Math.max(0, Math.min(4, Math.round(pop * 0.75 + (sys.tier ?? 0) * 0.6 + (rand() - 0.5))));
+      const econ = choice(rand, ECONOMY[type] ?? ECONOMY.rocky);
+      if (lore) {
+        body.description = lore.d;
+        body.features = [...(lore.f ?? [])];
+        if (lore.destroyed) body.destroyed = true;
+      } else {
+        const where = sys.sector ? ` in the ${sys.sector} sector` : "";
+        body.description = `${capWord(article(TYPE_WORDS[type] ?? type))} ${type === "gas" ? "" : "world"}${where} of the ${sys.region}. ${POPULATION[pop]}${
+          pop > 0 ? ` Most of its income comes from ${econ}.` : ""
+        }`.replace("  ", " ");
+        body.features = [`Starport: ${STARPORT[port]}`];
+        if (pop > 0) body.features.push(`Local trade: ${econ}`);
+      }
+      body.population = pop;
+      body.starport = "EDCBA"[port];
+    }
     bodies.push(body);
     a *= 1.5 + rand() * 0.6;
   }
-  return { ...sys, stars, bodies, belts: rand() < 0.25 ? [{ name: "Asteroid belt", inner: a * 0.55, outer: a * 0.66 }] : [], generated: true };
+  const detail = { ...sys, stars, bodies, belts: rand() < 0.25 ? [{ name: "Asteroid belt", inner: a * 0.55, outer: a * 0.66 }] : [], generated: true };
+  if (lore) {
+    detail.summary = lore.d;
+    detail.history = lore.h;
+    detail.lore = true;
+  }
+  return detail;
+}
+
+function choice(rand, list) {
+  return list[Math.floor(rand() * list.length)];
+}
+function article(word) {
+  return /^[aeiou]/i.test(word) ? `an ${word}` : `a ${word}`;
+}
+function capWord(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
 /* ================= hyperlane routing ================= */

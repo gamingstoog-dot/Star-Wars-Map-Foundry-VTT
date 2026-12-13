@@ -21,6 +21,7 @@ import {
   buildOwnerMap,
   rasterAt,
   generateSystemDetail,
+  GENERATOR_DEFAULTS,
   routeLane,
   buildLocalRoutes
 } from "./galaxy-model.js";
@@ -66,6 +67,8 @@ export class DataStore {
       get("data/catalog.json").catch(() => ({ regions: [], systems: [] })),
       get("data/presets.json")
     ]);
+    const lore = await get("data/lore.json").catch(() => ({ systems: {} }));
+    this.lore = lore.systems ?? {};
     this.baseFactions = factions.factions;
     this.hyperlanes = systems.hyperlanes ?? [];
 
@@ -92,7 +95,8 @@ export class DataStore {
         grid,
         x: g.col + 0.04 + ((h & 0xffff) / 0xffff) * 0.92,
         y: g.row + 0.04 + ((h >>> 16) / 0xffff) * 0.92,
-        minor: true
+        minor: true,
+        ...(this.lore[`${name}|${grid}`] ? { hasLore: true, aliases: this.lore[`${name}|${grid}`].aliases } : {})
       });
     }
     this.systems = [...detailed, ...minor];
@@ -102,7 +106,7 @@ export class DataStore {
     for (const lane of this.hyperlanes) lane.route = routeLane(lane.points, this.systemById, this.systems);
     // importance decides how prominent a system is when zoomed out:
     // 3 featured, 2 on a major hyperlane, 1 on a minor one, 0 everything else
-    for (const s of this.systems) s.tier = s.detailed ? 3 : 0;
+    for (const s of this.systems) s.tier = s.detailed ? 3 : s.hasLore ? 1 : 0;
     for (const lane of this.hyperlanes) {
       const t = (lane.tier ?? "major") === "major" ? 2 : 1;
       for (const p of lane.route) if (p.id && p.tier < t) p.tier = t;
@@ -143,13 +147,45 @@ export class DataStore {
 
   /** Full system (stars, planets) for the system view; generated for catalogue entries. */
   systemDetail(id) {
+    this._checkGenerator();
     if (this._details.has(id)) return this._details.get(id);
     const sys = this.system(id);
     if (!sys) return null;
-    const detail = generateSystemDetail(sys);
+    const detail = generateSystemDetail(sys, this.generatorSettings, sys.hasLore ? this.lore[`${sys.name}|${sys.grid}`] : null);
     this._registerBodies(detail);
     this._details.set(id, detail);
     return detail;
+  }
+
+  /* ---------------- generator settings ---------------- */
+
+  /** The GM's base settings for generated systems, merged over the defaults. */
+  get generatorSettings() {
+    return { ...GENERATOR_DEFAULTS, ...(this.state.generator ?? {}) };
+  }
+
+  /** Drop cached generated systems when the settings they were built from change. */
+  _checkGenerator() {
+    const key = JSON.stringify(this.generatorSettings);
+    if (key === this._genKey) return;
+    this._genKey = key;
+    for (const [id, d] of this._details) {
+      if (!d.generated) continue;
+      for (const b of d.bodies) {
+        this._bodies.delete(b.id);
+        for (const m of b.moons ?? []) this._bodies.delete(m.id);
+      }
+      this._details.delete(id);
+    }
+  }
+
+  async setGenerator(patch) {
+    this._requireGM();
+    const next = { ...this.generatorSettings, ...patch };
+    const diff = Object.fromEntries(Object.entries(next).filter(([k, v]) => v !== GENERATOR_DEFAULTS[k]));
+    if (Object.keys(diff).length) this.state.generator = diff;
+    else delete this.state.generator;
+    await this._commit();
   }
 
   /* ---------------- state ---------------- */
@@ -224,6 +260,7 @@ export class DataStore {
   }
 
   bodyEntry(id) {
+    this._checkGenerator();
     if (!this._bodies.has(id)) {
       // generated bodies are created on demand: "<system>--<n>[-m<k>]"
       const sysId = id.split("--")[0];
@@ -388,7 +425,7 @@ export class DataStore {
         faction: info.faction,
         rivals: this.rivalsNear(sys.id),
         lanes: this.lanesThrough(sys.id).map((l) => l.name),
-        features: info.features.map((f) => f.split(": ")[0]),
+        features: info.features.filter((f) => !/^(Starport|Local trade): /.test(f)).map((f) => f.split(": ")[0]),
         destroyed: info.destroyed,
         isMoon: !!info.parent,
         parent: info.parent?.name

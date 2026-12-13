@@ -32,6 +32,7 @@ const data = {
   "data/factions.json": JSON.parse(read("data/factions.json")),
   "data/systems.json": JSON.parse(read("data/systems.json")),
   "data/catalog.json": JSON.parse(read("data/catalog.json")),
+  "data/lore.json": JSON.parse(read("data/lore.json")),
   "data/presets.json": JSON.parse(read("data/presets.json"))
 };
 for (const f of readdirSync(join(root, "data/presets"))) data[`data/presets/${f}`] = JSON.parse(read(`data/presets/${f}`));
