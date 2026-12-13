@@ -17,7 +17,8 @@ export const PLANET_TYPES = {
   crystal: ["#a8d8f0", "#6fa8d8", "#f4fbff"],
   fungal: ["#8b4f8f", "#d0603d", "#5fb0c8"],
   tropical: ["#2f9fb0", "#e6d39a", "#3d8a4a"],
-  toxic: ["#8f8a3a", "#5d6a2a", "#c7c26a"]
+  toxic: ["#8f8a3a", "#5d6a2a", "#c7c26a"],
+  station: ["#3a3840", "#ff8a3a", "#ffd9a0"]
 };
 
 const cache = new Map();
@@ -41,7 +42,31 @@ export function planetSprite(body) {
   ctx.fillStyle = base;
   ctx.fillRect(0, 0, size, size);
 
-  if (body.type === "gas") {
+  if (body.type === "station") {
+    // an artificial body: plated hull, radial spars and a glowing core
+    ctx.fillStyle = "#24232a";
+    ctx.fillRect(0, 0, size, size);
+    ctx.strokeStyle = second;
+    ctx.globalAlpha = 0.5;
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.lineWidth = i % 3 ? 2 : 5;
+      ctx.beginPath();
+      ctx.moveTo(r, r);
+      ctx.lineTo(r + Math.cos(a) * r, r + Math.sin(a) * r);
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = base;
+    for (let i = 0; i < 160; i++) ctx.fillRect(rand() * size, rand() * size, 3 + rand() * 9, 2 + rand() * 5);
+    ctx.globalAlpha = 1;
+    const core = ctx.createRadialGradient(r, r, 0, r, r, r * 0.45);
+    core.addColorStop(0, accent);
+    core.addColorStop(0.5, second);
+    core.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = core;
+    ctx.fillRect(0, 0, size, size);
+  } else if (body.type === "gas") {
     const hueShift = rand();
     for (let y = 0; y < size; y += 4 + rand() * 8) {
       ctx.fillStyle = rand() < 0.5 ? second : accent;

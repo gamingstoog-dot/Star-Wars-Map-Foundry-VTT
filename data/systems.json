@@ -337,15 +337,18 @@
           },
           "description": "Every continent is buried under kilometres of towers, skylanes and undercity levels. Trillions live here, from senators in their spires to the forgotten in the lowest levels where sunlight never reaches.",
           "features": [
-            "Senate District",
-            "Jedi Temple / Imperial Palace",
-            "The Works industrial zone",
-            "Undercity levels 1313 and below"
+            "Senate Building: the domed heart of galactic government",
+            "Jedi Temple: five spires above the Processional Way, later the Imperial Palace",
+            "The Works: a derelict manufacturing district, popular with smugglers and worse",
+            "Level 1313: a notorious undercity of black markets and gang turf",
+            "Uscru entertainment district: theatres, clubs and the Galaxies Opera House",
+            "Coco Town: a working-class district of diners and repair shops"
           ],
           "hooks": [
             "A data courier vanished between level 1200 and 1313; three factions want what was in her head.",
             "A senator's aide quietly asks for help moving a family off-world before a vote that will make them enemies.",
-            "Something is killing maintenance droids in an abandoned stretch of the old Works, and it leaves claw marks."
+            "Something is killing maintenance droids in an abandoned stretch of the old Works, and it leaves claw marks.",
+            "A senator's aide wants a datapad recovered from Level 1313 before a vote tomorrow, and will not say what is on it."
           ],
           "moons": [
             {
@@ -356,7 +359,8 @@
               "orbit": {
                 "a": 3.0,
                 "period": 9
-              }
+              },
+              "description": "The innermost of Coruscant's small moons, long used for orbital defence and weather-control stations."
             },
             {
               "id": "hesperidium",
@@ -367,9 +371,14 @@
                 "a": 4.4,
                 "period": 16
               },
-              "description": "A playground moon of resorts and private villas for the capital's elite."
+              "description": "A playground moon of resorts and private villas for the capital's elite.",
+              "features": [
+                "Lakeside resort villas",
+                "Private landing pads that ask no questions"
+              ]
             }
-          ]
+          ],
+          "history": "Coruscant's surface has not been seen for millennia. Its sunlit spires house senators and the wealthy, while the undercity descends thousands of levels into permanent artificial night, where species never seen above are born, live and die."
         },
         {
           "id": "coruscant-gas",
@@ -384,7 +393,8 @@
           "rings": true,
           "description": "A banded gas giant mined for tibanna by automated skimmers."
         }
-      ]
+      ],
+      "history": "Settled so long ago that its first cities lie buried beneath dozens of later ones, Coruscant has been the capital of the Galactic Republic for thousands of years. The Jedi Order raised its Temple here over an ancient Sith shrine, and the Senate ruled from the great dome of the Senate Building. When Palpatine declared the Empire the planet was renamed Imperial Center, the Temple fell silent, and the lower levels were left to rot while the upper spires glittered."
     },
     {
       "id": "chandrila",
@@ -418,10 +428,17 @@
           "description": "Gentle grasslands and silver lakes surround Hanna City. Politics is a local sport, and every village has a debating hall.",
           "hooks": [
             "A beloved local politician is being watched by the security bureau; someone wants her to slip up publicly.",
-            "Farmers report strange lights on the Silver Sea at night: smugglers, or something worse."
+            "Farmers report strange lights on the Silver Sea at night: smugglers, or something worse.",
+            "A delegation arriving for peace talks has a stowaway who claims an assassination is planned for the opening ceremony."
+          ],
+          "features": [
+            "Hanna City: elegant capital on the shores of the Silver Sea",
+            "The Silver Sea: shallow, sheltered and dotted with pleasure boats",
+            "Rolling farmland and old family estates in the hill country"
           ]
         }
-      ]
+      ],
+      "history": "One of the founding worlds of the Republic, Chandrila has a long tradition of open debate and gentle living. It was the home of Mon Mothma, who helped found the Rebel Alliance. After the Battle of Endor the New Republic chose Hanna City as its first capital, and the treaty that ended the Galactic Civil War was signed here."
     },
     {
       "id": "alderaan",
@@ -465,14 +482,18 @@
           },
           "description": "Snow-capped mountains, grass plains and cities built to sit lightly on the land. Alderaan's royal house is known for diplomacy and its people for quiet resistance to tyranny.",
           "features": [
-            "Aldera, the royal city",
             "The Grasslands",
-            "Castle Lake"
+            "Castle Lake",
+            "Aldera: the capital and royal palace, built on an island plateau",
+            "The University of Aldera and the Royal Library",
+            "Appenza Peaks: high mountain retreats of the nobility"
           ],
           "hooks": [
             "A royal courier needs a discreet crew to carry 'humanitarian supplies' that rattle suspiciously.",
-            "An art collector wants a painting recovered before it is seized as 'seditious material'."
-          ]
+            "An art collector wants a painting recovered before it is seized as 'seditious material'.",
+            "Survivors of Alderaan are bidding for a crate of recovered heirlooms from the Graveyard, and one of the bidders works for the Empire."
+          ],
+          "history": "Alderaanians built their cities to blend with the landscape, and their art, poetry and diplomacy were admired across the Core. They destroyed their weapons after the Clone Wars, a decision that left them defenceless when the Empire came."
         },
         {
           "id": "delaya",
@@ -483,9 +504,14 @@
             "a": 1.9,
             "period": 690
           },
-          "description": "A sister world of fishing towns, shipwrights and windswept archipelagos."
+          "description": "A sister world of fishing towns, shipwrights and windswept archipelagos.",
+          "features": [
+            "Island shipyards",
+            "Fishing towns that took in Alderaanian refugees"
+          ]
         }
-      ]
+      ],
+      "history": "Alderaan was a byword for culture, learning and peace. Its royal House of Organa sat in the Senate from the Republic's early days, and Bail Organa secretly helped found the Rebellion. After the planet gave up its weapons it was used as a demonstration of the Death Star's power in 0 BBY and destroyed, leaving a field of rubble now called the Graveyard. Scattered Alderaanian communities survive across the galaxy."
     },
     {
       "id": "corellia",
@@ -519,13 +545,15 @@
           },
           "description": "Industrial Coronet City sprawls around vast orbital and ground shipyards. Corellians are proud, independent and famously stubborn.",
           "features": [
-            "Coronet City",
-            "Corellian Engineering Corporation yards",
-            "Treasure Ship Row"
+            "Coronet City: capital, spaceport and industrial sprawl",
+            "Corellian Engineering Corporation shipyards",
+            "Coronet's undercity: gang dens, chop shops and the White Worms' lair",
+            "Treasure Ship Row: a bustling bazaar near the spaceport"
           ],
           "hooks": [
             "A shipyard foreman will 'misplace' a prototype hyperdrive for the right price, and for the right risk.",
-            "Street gangs in Coronet are recruiting kids as scrumrats; one of them stole something they shouldn't have."
+            "Street gangs in Coronet are recruiting kids as scrumrats; one of them stole something they shouldn't have.",
+            "A shipyard foreman will pay well for help smuggling a prototype hyperdrive out of an Imperial-controlled yard."
           ]
         },
         {
@@ -538,7 +566,10 @@
             "period": 520,
             "phase": 0.3
           },
-          "description": "Cool, forested and orderly, home of the scholarly Drall."
+          "description": "Cool, forested and orderly, home of the scholarly Drall.",
+          "features": [
+            "Scholarly libraries of the Drall"
+          ]
         },
         {
           "id": "selonia",
@@ -550,7 +581,10 @@
             "period": 640,
             "phase": 0.7
           },
-          "description": "A world of countless islands, burrowed into by the reclusive Selonians."
+          "description": "A world of countless islands, burrowed into by the reclusive Selonians.",
+          "features": [
+            "Selonian burrow-dens beneath the islands"
+          ]
         },
         {
           "id": "talus",
@@ -562,7 +596,8 @@
             "period": 980,
             "phase": 0.15
           },
-          "description": "Twinned with Tralus, the two worlds orbit a shared centre of mass."
+          "description": "Twinned with Tralus, the two worlds orbit a shared centre of mass.",
+          "history": "Talus and its twin Tralus orbit one another. Old legends speak of an ancient station between them that is older than Corellia's own records."
         },
         {
           "id": "tralus",
@@ -574,9 +609,14 @@
             "period": 980,
             "phase": 0.65
           },
-          "description": "Talus's twin, settled with farms and quiet resort towns."
+          "description": "Talus's twin, settled with farms and quiet resort towns.",
+          "features": [
+            "Quiet resort towns",
+            "Farmland facing its twin in the sky"
+          ]
         }
-      ]
+      ],
+      "history": "Corellia is one of the oldest inhabited worlds in the galaxy and the anchor of two great hyperlanes, the Corellian Run and the Corellian Trade Spine. The Corellian Engineering Corporation has built freighters and warships here for thousands of years. Under the Empire its yards were turned to TIE fighter and Star Destroyer production, and the slums of Coronet City bred gangs like the White Worms, and pilots like Han Solo who were desperate to leave."
     },
     {
       "id": "kuat",
@@ -611,14 +651,17 @@
           "description": "A manicured garden world for the ruling engineering families, encircled by a vast artificial ring of drydocks.",
           "features": [
             "Kuat Drive Yards orbital ring",
-            "Family estates"
+            "Kuat City and the estates of the great houses",
+            "Landscaped wildlife preserves imported from across the galaxy"
           ],
           "hooks": [
             "A dockworker has evidence of sabotage in a capital ship's reactor, and nobody wants to hear it.",
-            "One of the old Kuati houses is feuding; each side wants deniable spacers to embarrass the other."
+            "One of the old Kuati houses is feuding; each side wants deniable spacers to embarrass the other.",
+            "A minor Kuati house wants proof that a rival is selling Star Destroyer schematics, and expects the crew to find it without starting a feud."
           ]
         }
-      ]
+      ],
+      "history": "Kuat is ruled by a handful of ancient engineering families, and its orbit is wrapped in the Kuat Drive Yards: an artificial ring of docks and foundries that built the Republic's Acclamator assault ships and the Empire's Star Destroyers. The Kuati value privacy and good breeding, and they guard their yards jealously against spies, saboteurs and rival houses."
     },
     {
       "id": "ord-mantell",
@@ -652,10 +695,18 @@
           "description": "Scrapyards, old battle scars and casinos. If you need a job, a ship part or a fight, Worlport has it.",
           "hooks": [
             "A bounty posting names one of the crew, with a picture that is suspiciously recent.",
-            "A junk dealer has found an intact military droid brain and is auctioning it tonight."
+            "A junk dealer has found an intact military droid brain and is auctioning it tonight.",
+            "A bounty on one of the crew has just been posted at Worlport, and the poster swears they have never heard of the crew."
+          ],
+          "features": [
+            "Worlport: the main spaceport and its scrapyards",
+            "Ord Mantell City casinos",
+            "The Junk Dunes: kilometres of scrap and the scavenger clans who work them",
+            "Old Republic-era bunkers from forgotten wars"
           ]
         }
-      ]
+      ],
+      "history": "Ord Mantell began as a Republic military outpost and has never quite shaken off its frontier character. It has been fought over, bombed and rebuilt many times, and its scrapyards are full of the wreckage. Today it is a place where bounties are posted openly, gamblers lose fortunes, and the right junk dealer can find almost any part."
     },
     {
       "id": "kashyyyk",
@@ -688,13 +739,16 @@
           },
           "description": "Wookiee cities are built high in trees kilometres tall, above forest floors few dare to visit. The deeper levels hide predators and older secrets.",
           "features": [
-            "Kachirho",
-            "Shadowlands (lower forest levels)",
-            "Wawaatt Archipelago"
+            "Wawaatt Archipelago",
+            "Kachirho: a great tree city on the coast, site of a famous Clone Wars battle",
+            "Rwookrrorro: a city woven through the branches of several wroshyr trees",
+            "The Shadowlands: the lightless forest floor, home to predators and old secrets",
+            "Imperial labour camps in the cleared forests"
           ],
           "hooks": [
             "A Wookiee elder asks the crew to find a clan member taken from a labour camp transport.",
-            "A logging operation cut too deep, and something from the Shadowlands followed the workers home."
+            "A logging operation cut too deep, and something from the Shadowlands followed the workers home.",
+            "A Wookiee elder asks the crew to find a clan member sold into slavery decades ago, and the trail leads to Trandosha."
           ],
           "moons": [
             {
@@ -705,9 +759,11 @@
               "orbit": {
                 "a": 3.5,
                 "period": 21
-              }
+              },
+              "description": "A forested moon of Kashyyyk, long disputed between Wookiee foresters and Trandoshan colonists."
             }
-          ]
+          ],
+          "history": "Wookiees are fiercely loyal and long-lived, and they hold life-debts sacred. Their forests are layered: the higher you climb the safer you are, and few Wookiees willingly go down to the lowest levels."
         },
         {
           "id": "trandosha",
@@ -719,9 +775,15 @@
             "period": 371,
             "phase": 0.5
           },
-          "description": "Home of the Trandoshans, hunters with a bitter history with their Wookiee neighbours."
+          "description": "Home of the Trandoshans, hunters with a bitter history with their Wookiee neighbours.",
+          "history": "Trandoshans revere a goddess who rewards them for successful hunts, and many earn their living as bounty hunters or slavers. Their history with the Wookiees next door is one of raids, captivity and revenge.",
+          "features": [
+            "Hunting lodges decorated with trophies",
+            "Slaver markets"
+          ]
         }
-      ]
+      ],
+      "history": "Kashyyyk is the homeworld of the Wookiees. Its wroshyr trees grow kilometres tall, and Wookiee cities are built high in their branches. The world has suffered repeatedly from slavers, above all their Trandoshan neighbours. In the last days of the Clone Wars, a Separatist invasion was fought off at Kachirho. Then the Empire turned on the Wookiees, enslaving them by the thousand for labour camps and construction projects. After the fall of the Empire, the Wookiees fought to free their world."
     },
     {
       "id": "mandalore",
@@ -754,12 +816,15 @@
           },
           "description": "Ancient wars left much of the surface a white desert; the population lives in great domed cities. Clan loyalties run deeper than any government.",
           "features": [
-            "Sundari domed city",
-            "Old beskar mines"
+            "Sundari: the domed capital of the New Mandalorians",
+            "Keldabe: an old warrior city in the traditional style",
+            "The Mines of Mandalore and the Living Waters beneath them",
+            "Great Forges where beskar was worked"
           ],
           "hooks": [
             "A clan offers a priceless suit of armour in exchange for retrieving a stolen heirloom.",
-            "Two clans meet for negotiations; one wants outsiders present as witnesses, the other wants them gone."
+            "Two clans meet for negotiations; one wants outsiders present as witnesses, the other wants them gone.",
+            "A Mandalorian covert has found an armourer's forge intact beneath the glassed surface, and someone else is digging towards it."
           ],
           "moons": [
             {
@@ -771,11 +836,16 @@
                 "a": 3.4,
                 "period": 24
               },
-              "description": "A mining moon with a reputation as a refuge for hardliners."
+              "description": "A mining moon with a reputation as a refuge for hardliners.",
+              "features": [
+                "Abandoned beskar mines",
+                "Hidden Death Watch camps"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "history": "Mandalore is the heart of a warrior culture defined by armour, clan and creed. Mandalorian crusaders once fought the Republic itself in the Mandalorian Wars. Those wars and later ones scorched much of the planet's surface into white desert. Before the Clone Wars, Duchess Satine's pacifist New Mandalorians governed from domed cities, opposed by the traditionalist Death Watch. Maul seized the world, Republic forces liberated it, and the Empire then occupied it. The Empire's Great Purge later reduced much of the surface to glass. The Mandalorian people were scattered."
     },
     {
       "id": "yavin",
@@ -833,13 +903,15 @@
               },
               "description": "Humid jungle crowded with life and the stepped pyramids of a vanished civilisation. Its isolation makes it a perfect hiding place.",
               "features": [
-                "Great Temple",
-                "Massassi ruins"
+                "Great Temple: Rebel headquarters at the Battle of Yavin",
+                "Massassi ruins swallowed by jungle",
+                "The Temple of Exar Kun, sealed and shunned by locals"
               ],
               "hooks": [
                 "Scouts found a sealed chamber beneath one of the smaller temples; whispers are heard there at night.",
                 "A supply runner to the moon has stopped reporting, and their last transmission was cut off mid-word."
-              ]
+              ],
+              "history": "The Massassi temples are aligned with Yavin Prime and its other moons, and some say the stones still hum with old dark-side power."
             },
             {
               "id": "yavin-8",
@@ -849,7 +921,8 @@
               "orbit": {
                 "a": 4.2,
                 "period": 9
-              }
+              },
+              "description": "A frozen moon where nomadic Melodie live in the icy rivers and plains."
             },
             {
               "id": "yavin-13",
@@ -859,11 +932,13 @@
               "orbit": {
                 "a": 5.2,
                 "period": 14
-              }
+              },
+              "description": "A desert moon of sand-burrowing creatures and the small, reclusive Gerb people."
             }
           ]
         }
-      ]
+      ],
+      "history": "Yavin's moons were once home to the Massassi, a people enslaved by exiled Sith Lords who used them to raise vast stone temples. Millennia later the Rebel Alliance hid its main base in the Great Temple on Yavin 4, and in 0 BBY launched the attack that destroyed the first Death Star from there. The Empire soon forced the Rebels off the moon, but the temples endure."
     },
     {
       "id": "dantooine",
@@ -897,7 +972,8 @@
           "description": "Endless grasslands, slow rivers and blue-leafed trees. Its few settlers are ranchers who prefer to be left alone.",
           "hooks": [
             "An abandoned base still has a functional comms array, and someone keeps sending signals from it.",
-            "A rancher found ancient ruins on her land and has been offered too much money for it."
+            "A rancher found ancient ruins on her land and has been offered too much money for it.",
+            "A farmer's plough has broken into a sealed chamber beneath the Enclave ruins, and the holocron inside responds only to a Force-sensitive."
           ],
           "moons": [
             {
@@ -910,9 +986,18 @@
                 "period": 30
               }
             }
+          ],
+          "history": "Dantooine has always attracted people who wanted to be left alone: Jedi seeking calm, farmers seeking land, and rebels seeking somewhere to hide. Its grasslands have outlasted all of them.",
+          "features": [
+            "Ruins of the Jedi Enclave, shattered by Malak's bombardment",
+            "The Rakatan ruin and its Star Map, hidden in a hillside",
+            "Khoonda: a settlers' administration building that became a fortress",
+            "The abandoned Rebel base",
+            "Kath hound packs on the open plains"
           ]
         }
-      ]
+      ],
+      "history": "Thousands of years before the Empire, Dantooine was the home of a Jedi Enclave that trained a generation of Knights, including the young Revan and Malak. Near the Enclave, in a ruin in a hillside, lay one of the ancient Rakatan Star Maps that pointed the way to Lehon and the Star Forge. Darth Malak later bombarded the Enclave, and its ruins became a haunt for scavengers and mercenaries. Much later the Rebel Alliance kept a base here, abandoning it before the Battle of Yavin. Princess Leia named that empty base when Tarkin threatened Alderaan."
     },
     {
       "id": "mon-cala",
@@ -946,14 +1031,19 @@
           "description": "A water world of floating and sunken cities. Its people build elegant starships that look grown more than made.",
           "features": [
             "Coral Depths",
-            "Floating shipyards"
+            "Dac City and the royal court of the Mon Calamari",
+            "Quarren cities in the lightless deep trenches",
+            "Orbital shipyards that build the MC-series star cruisers",
+            "Coral forests between the floating cities"
           ],
           "hooks": [
             "A Quarren and Mon Calamari crew dispute who owns a wreck discovered in the deep trenches.",
-            "A shipwright smuggles cruiser schematics, but the courier is being followed."
+            "A shipwright smuggles cruiser schematics, but the courier is being followed.",
+            "A Quarren envoy wants proof that a Mon Calamari shipwright is selling designs to the Empire, and the shipwright says the envoy is the traitor."
           ]
         }
-      ]
+      ],
+      "history": "Mon Cala, also called Dac, is shared by two peoples: the Mon Calamari, who build graceful cities on and below the ocean, and the Quarren, who live in the deep. Their rivalry nearly tore the planet apart during the Clone Wars, when the Separatists backed a Quarren rising against the young king Lee-Char. Under the Empire the Mon Calamari were oppressed and eventually rebelled outright, taking their great starliners with them. Converted into warships, these became the backbone of the Rebel fleet under commanders like Admiral Ackbar."
     },
     {
       "id": "kessel",
@@ -986,12 +1076,15 @@
           },
           "description": "A thin-aired world of mines and processing plants where prisoners and debtors dig spice. The nearby Maw makes approaches dangerous.",
           "features": [
-            "Spice mines",
-            "The Maw black hole cluster"
+            "Spice mines worked by prisoners and droids",
+            "Coaxium refineries",
+            "The Maw and the Akkadese Maelstrom",
+            "The Pyke Syndicate's fortified compound"
           ],
           "hooks": [
             "A shipment of refined spice must leave before an inspector arrives, and every fast route crosses the Maw.",
-            "Miners plan a breakout and need a ship waiting at the right minute."
+            "Miners plan a breakout and need a ship waiting at the right minute.",
+            "A convict on Kessel claims to know an unmined coaxium vein, and only needs someone to break her out to prove it."
           ]
         }
       ],
@@ -1001,7 +1094,8 @@
           "inner": 1.4,
           "outer": 1.9
         }
-      ]
+      ],
+      "history": "Kessel sits on the edge of the Maw, a cluster of black holes that makes every approach dangerous, and of the Akkadese Maelstrom. The planet's thin atmosphere is kept up by factories, and its mines produce glitterstim spice and coaxium hyperfuel. Its mining has long been run by the Pyke Syndicate and a cruel royal house, using convict and slave labour. The Kessel Run, the shortest smuggling route out, has made pilots' reputations for generations."
     },
     {
       "id": "nal-hutta",
@@ -1035,7 +1129,8 @@
           "description": "Fetid swamps, oil-slicked rivers and gaudy palaces. The Hutt kajidics rule from here and their moon Nar Shaddaa.",
           "hooks": [
             "A Hutt crime lord's heir wants the crew to arrange an 'accident' for a sibling.",
-            "A shipment of rare animals for a Hutt menagerie has escaped into the swamp."
+            "A shipment of rare animals for a Hutt menagerie has escaped into the swamp.",
+            "Two kajidics are bidding for the same smuggler's debt, and the smuggler wants the crew to start a bidding war on purpose."
           ],
           "moons": [
             {
@@ -1050,11 +1145,22 @@
               "description": "The Smuggler's Moon: a vertical city of vice, debt and opportunity.",
               "hooks": [
                 "A smuggler owes money to three different kajidics and offers the crew a cut to escape."
+              ],
+              "features": [
+                "The Corellian Sector: smugglers' bars and docking bays",
+                "The Red Sector's gambling dens",
+                "Refugee sectors packed into the lower levels"
               ]
             }
+          ],
+          "features": [
+            "Bilbousa: the largest Hutt city, a sprawl of palaces and slums",
+            "The Hutt Grand Council chambers",
+            "Polluted swamps and oil-slicked rivers"
           ]
         }
-      ]
+      ],
+      "history": "Nal Hutta, whose name means 'glorious jewel' in Huttese, has been the throneworld of the Hutts since they lost their original homeworld long ago. They ruined its ecology with industry and swamped it with palaces, and the great kajidics rule Hutt Space from here through the Hutt Grand Council. Its moon Nar Shaddaa, the Smuggler's Moon, is a city covering an entire world, where anything is for sale."
     },
     {
       "id": "lothal",
@@ -1088,7 +1194,8 @@
           "description": "Tall grass, rock formations and farm communities sit uneasily beside factories and new spaceports. Wolves of uncommon size roam the plains.",
           "hooks": [
             "Farmers are being forced off their land for a new factory; one family refuses to leave.",
-            "A local kid who 'hears things' has been taken in for questioning."
+            "A local kid who 'hears things' has been taken in for questioning.",
+            "A pack of Loth-wolves has started following the crew, and the locals say that only happens before great change."
           ],
           "moons": [
             {
@@ -1099,11 +1206,20 @@
               "orbit": {
                 "a": 3.2,
                 "period": 27
-              }
+              },
+              "description": "A barren moon where an old Imperial refinery and a few mining claims cling to the rock."
             }
+          ],
+          "features": [
+            "Capital City and its Imperial Complex",
+            "Imperial TIE fighter factory and fuel depots",
+            "The hidden Jedi Temple in the wilderness",
+            "Loth-wolf dens among the stone spires",
+            "Abandoned communications tower near the old Bridger homestead"
           ]
         }
-      ]
+      ],
+      "history": "Lothal was a quiet farming world until the Empire turned it into an industrial and military hub. Factories and TIE fighter plants spread across its plains. A small rebel cell began here and grew into a wider resistance, and eventually Lothal was freed in a siege that cost the Empire its Seventh Fleet. An ancient Jedi Temple, said to open onto strange paths beyond time, lies hidden in its wilderness."
     },
     {
       "id": "bothawui",
@@ -1137,10 +1253,17 @@
           "description": "Courteous, politic and endlessly scheming, Bothans trade secrets the way others trade credits.",
           "hooks": [
             "A spy offers the crew valuable intelligence, but delivering the payment means betraying a friend.",
-            "Two Bothan clans are bidding for the same data chip, and the crew are holding it."
+            "Two Bothan clans are bidding for the same data chip, and the crew are holding it.",
+            "A Spynet broker offers the crew any secret they want in exchange for delivering a sealed message to an Imperial officer."
+          ],
+          "features": [
+            "Drev'starn: capital and trading city",
+            "Spynet drop points hidden throughout the markets",
+            "Clan estates in the highlands"
           ]
         }
-      ]
+      ],
+      "history": "Bothawui is the homeworld of the Bothans and the centre of the Bothan Spynet, the galaxy's most famous information-broking network. Bothans prize political skill and treat information as currency. During the Galactic Civil War, Bothan spies obtained the plans of the second Death Star at great cost, and many of them died to do it."
     },
     {
       "id": "kamino",
@@ -1173,15 +1296,18 @@
           },
           "description": "Endless storms lash stilt cities above a planet-wide sea. The Kaminoans sell their cloning genius to whoever can afford it.",
           "features": [
-            "Tipoca City",
-            "Cloning facilities"
+            "Tipoca City: the cloning capital on its stilts",
+            "Clone training facilities and armouries",
+            "Sunken laboratories beneath the storm sea"
           ],
           "hooks": [
             "A Kaminoan scientist wants to defect, and she is bringing a very valuable sample.",
-            "Rumour says a decommissioned cloning lab was not fully emptied."
+            "Rumour says a decommissioned cloning lab was not fully emptied.",
+            "A Kaminoan scientist who escaped the Empire wants to sell genetic samples, and someone has already put a bounty on her."
           ]
         }
-      ]
+      ],
+      "history": "Kamino lies beyond the Outer Rim. Someone erased it from the Jedi Archives, but its cloners kept working. Here the Kaminoans grew the clone army of the Republic from a template supplied by the bounty hunter Jango Fett. Under the Empire the cloning programme was ended, and Tipoca City was eventually destroyed and sank beneath the waves."
     },
     {
       "id": "scarif",
@@ -1215,14 +1341,17 @@
           "description": "Palm-fringed islands and turquoise shallows hide a heavily fortified military archive.",
           "features": [
             "Citadel Tower data vault",
-            "Shield gate"
+            "Shield gate",
+            "Imperial Security Complex",
+            "Landing pads and fuel depots on the outer islands"
           ],
           "hooks": [
             "A shield gate technician sells access codes, but they expire in six hours.",
             "Salvagers want help recovering data cores from a wreck in the shallows."
           ]
         }
-      ]
+      ],
+      "history": "Scarif's tropical islands hide the Imperial Security Complex, protected by a planet-wide shield with a single gate. The Empire stored its most secret records here. In 0 BBY, Rebel forces stole the Death Star plans from the Citadel Tower, and the station then fired on the base to destroy it."
     },
     {
       "id": "geonosis",
@@ -1256,13 +1385,14 @@
           "rings": true,
           "description": "Red mesas and termite-like spires hide vast underground foundries. Meteor storms from its ring regularly batter the surface.",
           "features": [
-            "Hive spires",
-            "Droid foundries",
-            "Execution arena"
+            "Petranaki arena",
+            "Droid foundries in the hive spires",
+            "The planet's rings, a source of deadly meteor storms"
           ],
           "hooks": [
             "A sealed foundry still has power; whatever is inside has been building for years.",
-            "Scavengers found a hive queen's chamber, and the drones are waking up."
+            "Scavengers found a hive queen's chamber, and the drones are waking up.",
+            "A lone Geonosian survivor wants to rebuild her hive and offers droid-building secrets as payment for an egg recovered from an Imperial lab."
           ]
         }
       ],
@@ -1272,7 +1402,8 @@
           "inner": 1.5,
           "outer": 1.8
         }
-      ]
+      ],
+      "history": "Geonosis is a harsh desert world inhabited by an insect-like hive species with a genius for building droids. The first battle of the Clone Wars was fought here in 22 BBY, when the Republic's new clone army rescued the Jedi from the Petranaki arena. The Separatist droid foundries were later destroyed. During the Empire, Geonosis became the secret construction site of the first Death Star, and the Empire wiped out its population to keep the secret."
     },
     {
       "id": "tatooine",
@@ -1326,7 +1457,10 @@
             "Mos Espa and the podracing circuit",
             "Jundland Wastes",
             "Dune Sea",
-            "Jabba's palace"
+            "Jabba's palace",
+            "Anchorhead: a small old town at the edge of the Jundland Wastes",
+            "The Great Pit of Carkoon, lair of the sarlacc",
+            "Beggar's Canyon"
           ],
           "hooks": [
             "A moisture farmer's vaporators are being sabotaged, and the trail leads to a Hutt enforcer.",
@@ -1342,7 +1476,8 @@
               "orbit": {
                 "a": 3.0,
                 "period": 12
-              }
+              },
+              "description": "The largest of Tatooine's three moons, an airless grey rock."
             },
             {
               "id": "guermessa",
@@ -1352,7 +1487,8 @@
               "orbit": {
                 "a": 4.0,
                 "period": 19
-              }
+              },
+              "description": "A small, pockmarked moon, sometimes used as a rendezvous point by smugglers."
             },
             {
               "id": "chenini",
@@ -1362,9 +1498,11 @@
               "orbit": {
                 "a": 5.0,
                 "period": 27
-              }
+              },
+              "description": "An icy moon whose frozen water has made it the target of several failed hauling schemes."
             }
-          ]
+          ],
+          "history": "Water is wealth on Tatooine. Moisture farmers pull it from the air, Jawas trade in scrap, and the Tusken Raiders (the Sand People) guard the springs they regard as theirs."
         },
         {
           "id": "ohann",
@@ -1391,7 +1529,8 @@
           "rings": true,
           "description": "A distant ringed gas giant, sometimes used as a hiding place by smugglers."
         }
-      ]
+      ],
+      "history": "Tatooine is a desert world under twin suns, Tatoo I and Tatoo II. Nobody important goes there on purpose, which is exactly why smugglers, exiles and Hutts like it. The Hutts have run it for centuries from palaces in the wastes. Thousands of years ago the Rakatans left a Star Map in the Eastern Dune Sea, one of the clues that led Revan to Lehon. Much later, the Skywalker family's story began and ended in its moisture farms."
     },
     {
       "id": "ryloth",
@@ -1430,10 +1569,12 @@
           ],
           "hooks": [
             "A Free Ryloth cell needs weapons smuggled through an occupied spaceport.",
-            "A slaver ring is operating out of a respectable trade house in Lessu."
+            "A slaver ring is operating out of a respectable trade house in Lessu.",
+            "Free Ryloth fighters want help stealing an Imperial ryll spice shipment, but half of them want to sell it and half want to burn it."
           ]
         }
-      ]
+      ],
+      "history": "Ryloth is the homeworld of the Twi'leks. The planet is tidally locked, and its cities cling to the habitable twilight band. For centuries its people were exploited by slavers and the spice trade. In the Clone Wars the Separatists occupied it, and the Republic freed it with the help of Cham Syndulla's resistance. When the Empire later took the planet, Syndulla's Free Ryloth movement fought it, and his daughter Hera became a celebrated Rebel pilot."
     },
     {
       "id": "christophsis",
@@ -1468,9 +1609,15 @@
           "hooks": [
             "A crystal resonates whenever a certain person comes near; the mining guild wants to study them.",
             "An old war bunker under the crystal fields still has armed sentries."
+          ],
+          "features": [
+            "Crystal City",
+            "Crystal fields where whole buildings are grown",
+            "Old battle lines from the Clone Wars siege"
           ]
         }
-      ]
+      ],
+      "history": "Christophsis is a crystal world on the Rimma Trade Route. Its rich cities were among the first prizes of the Clone Wars. The Republic broke a Separatist blockade and siege here in 22 BBY. Anakin Skywalker first met his Padawan, Ahsoka Tano, during that battle."
     },
     {
       "id": "naboo",
@@ -1506,22 +1653,24 @@
           "features": [
             "Theed",
             "Otoh Gunga",
-            "Lake Country"
+            "Lake Country and the retreat at Varykino"
           ],
           "hooks": [
             "A Gungan patrol found offworld survey equipment in the sacred swamps.",
-            "A young delegate is threatened ahead of an election and wants protection that does not look like protection."
+            "A young delegate is threatened ahead of an election and wants protection that does not look like protection.",
+            "A plasma prospector's submersible has found a tunnel through the planet's core, and the Gungans want it sealed."
           ],
           "moons": [
             {
               "id": "ohma-dun",
               "name": "Ohma-D'un",
-              "type": "barren",
+              "type": "swamp",
               "size": 0.18,
               "orbit": {
                 "a": 3.0,
                 "period": 15
-              }
+              },
+              "description": "A Gungan colony moon of swamps and lakes, once hit by a Separatist poison-gas attack."
             },
             {
               "id": "rori",
@@ -1531,11 +1680,14 @@
               "orbit": {
                 "a": 4.0,
                 "period": 23
-              }
+              },
+              "description": "A swampy moon of small colonies, where smugglers and Gungan settlers keep to themselves."
             }
-          ]
+          ],
+          "history": "Naboo's core is a honeycomb of water-filled tunnels and plasma deposits. The Gungans grow their cities and energy weapons from it, and the Naboo trade it off-world."
         }
-      ]
+      ],
+      "history": "Naboo is a lush world shared by human Naboo settlers on the surface and the Gungans in underwater cities. The Trade Federation invaded it in 32 BBY. That crisis helped carry its senator, Palpatine, to the Chancellorship, while its young queen Padmé Amidala became a leading voice in the Senate. Naboo remained comfortable under the Empire, Palpatine's homeworld, until his death brought reprisals."
     },
     {
       "id": "sullust",
@@ -1569,10 +1721,18 @@
           "description": "Toxic air and lava fields above; huge, comfortable cavern cities below. SoroSuub's factories dominate the economy.",
           "hooks": [
             "A SoroSuub executive wants a whistleblower found before she reaches the press.",
-            "A lava tube collapse has trapped a mining crew, and a rival company is in no hurry to help."
+            "A lava tube collapse has trapped a mining crew, and a rival company is in no hurry to help.",
+            "A SoroSuub executive is quietly moving the company's best engineers off-world and needs an untraceable ship."
+          ],
+          "features": [
+            "Pinyumb: a great cavern city",
+            "SoroSuub factories and headquarters",
+            "Lava fields and the toxic surface",
+            "An Imperial weapons depot in the volcanic highlands"
           ]
         }
-      ]
+      ],
+      "history": "Sullust is a volcanic world whose people, the Sullustans, live in comfortable cities in huge caverns. The SoroSuub Corporation, which builds ships and weapons, effectively ran the planet's economy and sided with the Empire. Before the Battle of Endor, the Rebel fleet gathered near Sullust."
     },
     {
       "id": "eriadu",
@@ -1605,10 +1765,17 @@
           },
           "description": "Smog-choked factory cities and a brutal frontier ethos shape its ambitious elite.",
           "hooks": [
-            "A family hunting estate is the venue for a 'friendly' competition where losing is lethal."
+            "A family hunting estate is the venue for a 'friendly' competition where losing is lethal.",
+            "A member of the Tarkin family wants a hunting party on the Carrion Plateau, and the crew are invited as guides or as quarry."
+          ],
+          "features": [
+            "Eriadu City: smog-shrouded capital",
+            "The Carrion Plateau: the Tarkin family's untamed hunting grounds",
+            "Lommite smelting plants"
           ]
         }
-      ]
+      ],
+      "history": "Eriadu is a polluted industrial world in the Seswenna sector and the seat of the Tarkin family. Wilhuff Tarkin learned his creed of ruthlessness on its wild Carrion Plateau before rising to become a Grand Moff and the commander of the Death Star. Its elite are rich from lommite smelting and remain fiercely loyal to the Empire."
     },
     {
       "id": "utapau",
@@ -1642,10 +1809,12 @@
           "description": "Surface winds are fierce, so the Pau'ans and Utai live in sinkhole cities lit by reflected sun and filled with flying mounts.",
           "features": [
             "Pau City",
-            "Sinkhole cities"
+            "Sinkhole stables of varactyls and dactillions",
+            "Hidden kyber mines"
           ],
           "hooks": [
-            "Something is moving in the deep water caves beneath a sinkhole, and dragon mounts refuse to fly there."
+            "Something is moving in the deep water caves beneath a sinkhole, and dragon mounts refuse to fly there.",
+            "A Utai miner has found kyber in a sinkhole the Empire thought was empty, and wants it out before the patrols return."
           ],
           "moons": [
             {
@@ -1660,7 +1829,8 @@
             }
           ]
         }
-      ]
+      ],
+      "history": "Utapau is a windswept world whose cities are built in the walls of enormous sinkholes. Two species share it: the tall Pau'ans and the short Utai. In 19 BBY the Separatist leadership hid here, and Obi-Wan Kenobi killed General Grievous in Pau City. The Empire later quietly mined kyber crystals from beneath the sinkholes."
     },
     {
       "id": "dagobah",
@@ -1694,10 +1864,17 @@
           "description": "Bogs, gnarled trees and fog so thick that sensors fail. Nothing of value, it seems, is here, and that is precisely why someone might hide on it.",
           "hooks": [
             "A ship's navicomputer insists on dropping out of hyperspace near Dagobah, every time.",
-            "A cave in the swamp shows each visitor something they fear; one crew member saw a face they know."
+            "A cave in the swamp shows each visitor something they fear; one crew member saw a face they know.",
+            "Strange dreams lead a Force-sensitive in the crew to Dagobah, and the swamp seems to want them to find the cave."
+          ],
+          "features": [
+            "Yoda's hut, small and half-overgrown",
+            "The dark-side cave beneath a gnarled tree",
+            "The bog where Luke Skywalker's X-wing sank"
           ]
         }
-      ]
+      ],
+      "history": "Dagobah is a swamp world so thick with life that sensors give up and pilots crash. That is why the Jedi Master Yoda chose it for his exile after the Order fell. Luke Skywalker was trained here, and a cave strong in the dark side tests anyone who enters it."
     },
     {
       "id": "mustafar",
@@ -1731,7 +1908,14 @@
           "description": "Squeezed by two gas giants, Mustafar boils with volcanoes. Mining guilds harvest precious ores from its lava rivers.",
           "hooks": [
             "A mining platform has gone silent, and its distress beacon uses a decades-old code.",
-            "A collector wants a sample of rare ore from a fortress no one is supposed to approach."
+            "A collector wants a sample of rare ore from a fortress no one is supposed to approach.",
+            "Mustafarian miners say a sealed door in Fortress Vader has started to open on its own."
+          ],
+          "features": [
+            "Fortress Vader",
+            "Techno Union mining complexes",
+            "The rivers of lava and the lava fleas that cross them",
+            "The Separatist bunker where the Council died"
           ]
         },
         {
@@ -1744,9 +1928,10 @@
             "period": 900,
             "phase": 0.5
           },
-          "description": "A gas giant whose gravity helps tear Mustafar's crust apart."
+          "description": "A massive gas giant whose gravity, along with a twin, tears at Mustafar's crust and keeps its volcanoes alive."
         }
-      ]
+      ],
+      "history": "Mustafar is a volcanic world caught between two gas giants. Its native Mustafarians mined it for the Techno Union. In 19 BBY Darth Vader killed the Separatist Council here and fought his former Master, Obi-Wan Kenobi, on the lava rivers. Vader later built a fortress over an ancient Sith cave on Mustafar."
     },
     {
       "id": "hoth",
@@ -1800,12 +1985,15 @@
           },
           "description": "Snowfields, glaciers and storms that kill an unprotected person by nightfall. Wampas and tauntauns are among the few things that live here.",
           "features": [
-            "Ice caves",
-            "Northern glaciers"
+            "Northern glaciers",
+            "Echo Base: the abandoned Rebel headquarters",
+            "The shield generator site and old trench lines",
+            "Wampa ice caves"
           ],
           "hooks": [
             "A crashed courier ship's black box is somewhere under the snow, and so is a wampa.",
-            "A scout found perfectly preserved ruins in the ice, older than any record of the system."
+            "A scout found perfectly preserved ruins in the ice, older than any record of the system.",
+            "Salvagers say the abandoned Echo Base still has a working ion cannon, and two buyers want it before the Empire returns."
           ],
           "moons": [
             {
@@ -1816,7 +2004,8 @@
               "orbit": {
                 "a": 3.0,
                 "period": 20
-              }
+              },
+              "description": "One of Hoth's three moons, cold and empty."
             }
           ]
         }
@@ -1827,7 +2016,8 @@
           "inner": 1.4,
           "outer": 1.9
         }
-      ]
+      ],
+      "history": "Hoth is an ice world in the Anoat system, ignored by nearly everyone except smugglers and wampas. The Rebel Alliance hid its Echo Base here after the Battle of Yavin. The Empire found and attacked the base in 3 ABY. The Rebels escaped through the dense asteroid field nearby, but suffered heavy losses."
     },
     {
       "id": "bespin",
@@ -1861,11 +2051,13 @@
           "description": "A rose-and-gold gas giant whose habitable band hosts floating cities harvesting tibanna gas.",
           "features": [
             "Cloud City",
-            "Tibanna refineries"
+            "Tibanna refineries",
+            "Cloud City and its carbon-freezing chamber"
           ],
           "hooks": [
             "Cloud City's administrator needs a quiet favour: an inspector must not see a certain refinery.",
-            "A sabacc game on Cloud City has a ship as its prize, and a cheat at the table."
+            "A sabacc game on Cloud City has a ship as its prize, and a cheat at the table.",
+            "A tibanna gas futures trader in Cloud City is losing money fast and wants someone to sabotage a rival colony."
           ],
           "moons": [
             {
@@ -1880,7 +2072,8 @@
             }
           ]
         }
-      ]
+      ],
+      "history": "Bespin is a gas giant whose narrow habitable layer supports floating mining colonies, chief among them Cloud City, which harvests tibanna gas. Under Baron Administrator Lando Calrissian, the city kept a careful independence until Darth Vader used it in 3 ABY to set a trap for Luke Skywalker and occupied it. After Lando's escape, the Empire tightened its grip."
     },
     {
       "id": "felucia",
@@ -1914,10 +2107,18 @@
           "description": "Towering fungi and translucent plants glow in shades of red and blue. Much of the life here eats whatever stays still too long.",
           "hooks": [
             "A medical company has a remote research outpost that stopped responding after a breakthrough.",
-            "A farmer village is being squeezed by pirates and wants protection without paying in credits."
+            "A farmer village is being squeezed by pirates and wants protection without paying in credits.",
+            "Felucian shamans ask the crew to escort a dying Jedi's lightsaber to a sacred pool deep in the jungle."
+          ],
+          "features": [
+            "Fungal forests the height of towers",
+            "Felucian shaman villages",
+            "Ruined Commerce Guild outposts reclaimed by the jungle",
+            "The grove where Aayla Secura fell"
           ]
         }
-      ]
+      ],
+      "history": "Felucia is a humid world of giant fungi, translucent plants and dangerous wildlife. The Commerce Guild held it during the Clone Wars, and fighting there was long and gruelling. When Order 66 was given, Jedi Master Aayla Secura was killed by her own clone troopers on Felucia."
     },
     {
       "id": "endor",
@@ -1963,6 +2164,12 @@
               "hooks": [
                 "An Ewok village believes the crew's droid is a god and refuses to let it leave.",
                 "Bits of a wrecked starship have scattered across the forest, and several groups want the same piece."
+              ],
+              "history": "The Ewoks are small, fierce and resourceful, and the redwoods hide many tribes besides them. After the Battle of Endor, salvagers and Imperial holdouts both came looking for debris.",
+              "features": [
+                "Bright Tree Village, the Ewoks' treetop home",
+                "Ruins of the Imperial shield generator bunker",
+                "Scout trooper outposts lost in the forest"
               ]
             },
             {
@@ -1973,11 +2180,20 @@
               "orbit": {
                 "a": 4.6,
                 "period": 12
-              }
+              },
+              "description": "An ocean moon of violent seas. The wreckage of the second Death Star lies on its coast.",
+              "features": [
+                "Death Star wreckage",
+                "Coastal salvage camps"
+              ],
+              "hooks": [
+                "Somewhere in the Death Star wreck there is a vault the Emperor's servants still want opened."
+              ]
             }
           ]
         }
-      ]
+      ],
+      "history": "Endor is a remote gas giant with nine moons. Its forest moon was chosen by the Empire to protect the second Death Star with a shield generator. In 4 ABY, Rebel commandos and the native Ewoks destroyed the generator, and the Rebel fleet destroyed the Death Star and Emperor Palpatine with it. Debris rained down on the forest moon and the ocean moon of Kef Bir."
     },
     {
       "id": "raxus",
@@ -2010,10 +2226,113 @@
           },
           "description": "Clean, ordered and green. Its parliament halls project an image of peace that its war councils do not share.",
           "hooks": [
-            "A parliament delegate secretly wants to open peace talks and needs a neutral courier."
+            "A parliament delegate secretly wants to open peace talks and needs a neutral courier.",
+            "A former Separatist senator wants to hand the crew evidence that the war was arranged from the start, and the Empire knows she has it."
+          ],
+          "features": [
+            "The Separatist Parliament building",
+            "Formal gardens and ministry plazas",
+            "Embassy row of the Confederacy's member worlds"
           ]
         }
-      ]
+      ],
+      "history": "Raxus was chosen as the capital of the Confederacy of Independent Systems. Its peaceful, ordered parks and plazas hosted the Separatist Parliament, where Separatist senators genuinely believed they were saving the galaxy from a corrupt Republic. Meanwhile Count Dooku and the war council fought the war elsewhere."
+    },
+    {
+      "id": "lehon",
+      "name": "Lehon",
+      "aliases": [
+        "Rakata Prime"
+      ],
+      "grid": "G-11",
+      "offset": [
+        0.55,
+        0.45
+      ],
+      "region": "Unknown Regions",
+      "summary": "The lost homeworld of the Rakata, makers of the Infinite Empire, and the resting place of the Star Forge.",
+      "history": "Some 30,000 years before the Empire, the Rakata ruled a vast Infinite Empire from Lehon. Their hyperdrives drew on the Force, and they enslaved hundreds of worlds. A plague cut them off from the Force, their slaves rose up, and the empire collapsed, leaving Lehon forgotten in the Unknown Regions. The Rakata left Star Maps on worlds such as Dantooine, Kashyyyk, Tatooine, Manaan and Korriban, and these led Revan and Malak to the Star Forge in orbit. The Forge fuelled the Sith fleets of the Jedi Civil War until it was destroyed in the Battle of Rakata Prime in 3956 BBY. A disruptor field around the planet brings down any ship that approaches without the right key.",
+      "stars": [
+        {
+          "name": "Lehon",
+          "class": "F",
+          "color": "#fff4dc",
+          "size": 1.05
+        }
+      ],
+      "bodies": [
+        {
+          "id": "lehon-i",
+          "name": "Lehon I",
+          "type": "lava",
+          "size": 0.28,
+          "orbit": {
+            "a": 0.5,
+            "period": 61
+          },
+          "description": "A small scorched inner world, mined bare in the age of the Infinite Empire."
+        },
+        {
+          "id": "lehon",
+          "name": "Lehon",
+          "type": "tropical",
+          "size": 0.62,
+          "orbit": {
+            "a": 1.15,
+            "period": 402
+          },
+          "main": true,
+          "description": "Blue lagoons, white beaches and jungle-clad hills, littered with the wrecks of ships brought down by the planet's ancient disruptor field. The last Rakata survive in two tribes: the Elders, who keep the old knowledge, and the warlike tribe of the One.",
+          "features": [
+            "Temple of the Ancients: the Rakatan temple that controls the disruptor field",
+            "The Elders' settlement in the hills",
+            "The One's encampment on the shore",
+            "Crash-site beaches strewn with wrecked starships",
+            "Hidden Rakatan computer cores beneath the jungle"
+          ],
+          "history": "Rakatan ruins cover the islands. Their technology fuses machinery with the Force, and their computers still answer anyone who speaks the old language. Most of the surviving Rakata have lost the Force and the knowledge of their ancestors, and blame each other for it.",
+          "hooks": [
+            "A Rakatan Star Map fragment surfaces at an auction, and the buyer who wins it will be able to find Lehon.",
+            "The disruptor field brings the crew's ship down beside a wreck that is far too new to be here.",
+            "The Elders ask the crew to carry a Rakatan archive away before the One's warriors destroy it."
+          ],
+          "moons": [
+            {
+              "id": "star-forge",
+              "name": "Star Forge",
+              "type": "station",
+              "size": 0.26,
+              "orbit": {
+                "a": 3.4,
+                "period": 11
+              },
+              "destroyed": true,
+              "description": "A colossal Rakatan factory station that drew power from Lehon's sun and the dark side to build endless warships and droids. It was destroyed in 3956 BBY; its wreckage still drifts in orbit.",
+              "features": [
+                "The central core, which once drew power from the star",
+                "Assembly bays and droid foundries",
+                "The command chamber where Revan confronted Malak"
+              ],
+              "hooks": [
+                "A piece of the Star Forge's core still draws on the dark side, and anyone who stays near it too long starts to hear it."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lehon-gas",
+          "name": "Lehon IV",
+          "type": "gas",
+          "size": 1.0,
+          "orbit": {
+            "a": 2.6,
+            "period": 1700
+          },
+          "description": "A pale gas giant with a thin ring, once harvested by Rakatan orbital refineries.",
+          "rings": true
+        }
+      ],
+      "belts": []
     }
   ]
 }

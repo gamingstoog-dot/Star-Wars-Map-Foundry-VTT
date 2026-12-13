@@ -385,26 +385,32 @@ export class GalaxyRenderer {
     const store = this.store;
     const gm = store.isGM;
     const showFactions = this.layers.overlay === "factions";
-    const minorAlpha = Math.min(1, 0.35 + s / 120);
-    const minorLabels = this.layers.labels && s > 150;
+    // minor systems shrink and fade as you zoom out, by importance tier:
+    // 0 off the lanes, 1 on a minor hyperlane, 2 on a major hyperlane
+    const k = Math.max(0, Math.min(1, (s - 18) / 150));
+    const tierDot = [0.45, 0.85, 1.4].map((r0) => r0 + (2.6 - r0) * k);
+    const tierAlpha = [0.14, 0.4, 0.8].map((a0) => a0 + (1 - a0) * k);
+    const tierLabelAt = [150, 105, 65];
     const majorLabels = this.layers.labels && s > 26;
     const labels = [];
     ctx.save();
 
     // catalogue systems: small dots, more visible as you zoom in
-    const dot = s < 40 ? 1.2 : s < 120 ? 1.8 : 2.6;
+    const dot = tierDot[0];
     for (const sys of store.systems) {
       if (!sys.minor) continue;
+      const tier = Math.min(2, sys.tier ?? 0);
       const [sx, sy] = this.toScreen(sys.x, sys.y, w, h);
       if (sx < -10 || sy < -10 || sx > w + 10 || sy > h + 10) continue;
       const hidden = store.isHidden(sys.id);
       if (hidden && !gm) continue;
       const isHover = this.hover === sys.id;
       const isSel = this.selected === sys.id;
-      ctx.globalAlpha = hidden ? 0.45 : minorAlpha;
-      ctx.fillStyle = isHover ? "#ffe9a8" : hidden ? "#8a93b0" : "#d8e2ff";
+      const r = tierDot[tier];
+      ctx.globalAlpha = hidden ? Math.min(0.45, tierAlpha[tier]) : tierAlpha[tier];
+      ctx.fillStyle = isHover ? "#ffe9a8" : hidden ? "#8a93b0" : tier === 2 ? "#eef3ff" : "#d8e2ff";
       ctx.beginPath();
-      ctx.arc(sx, sy, isHover ? dot + 1.5 : dot, 0, Math.PI * 2);
+      ctx.arc(sx, sy, isHover ? Math.max(r, 1.5) + 1.5 : r, 0, Math.PI * 2);
       ctx.fill();
       if (hidden && s > 60) {
         ctx.globalAlpha = 0.7;
@@ -412,12 +418,13 @@ export class GalaxyRenderer {
         ctx.strokeStyle = "#ff9d7a";
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.arc(sx, sy, dot + 3, 0, Math.PI * 2);
+        ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
         ctx.stroke();
         ctx.setLineDash([]);
       }
-      if (isSel) this._selectionRing(ctx, sx, sy, dot + 4, time);
-      if (minorLabels || isHover || isSel) labels.push({ sys, sx, sy, r: dot, priority: isHover || isSel ? 2 : 0, hidden });
+      if (isSel) this._selectionRing(ctx, sx, sy, r + 4, time);
+      const labelled = this.layers.labels && s > tierLabelAt[tier];
+      if (labelled || isHover || isSel) labels.push({ sys, sx, sy, r, priority: isHover || isSel ? 2 : tier > 0 ? 0.5 : 0, hidden });
     }
     ctx.globalAlpha = 1;
 

@@ -11,7 +11,13 @@ const TYPE_LABELS = {
   grassland: "Temperate",
   tropical: "Tropical",
   fungal: "Fungal jungle",
-  toxic: "Polluted"
+  toxic: "Polluted",
+  station: "Space station"
+};
+/** Feature lines may be "Name: note"; show the name in bold. */
+const featureItem = (x) => {
+  const i = x.indexOf(": ");
+  return i > 0 ? `<li><b>${esc(x.slice(0, i))}</b>: ${esc(x.slice(i + 2))}</li>` : `<li>${esc(x)}</li>`;
 };
 const typeLabel = (t) => TYPE_LABELS[t] ?? (t ? t[0].toUpperCase() + t.slice(1) : "World");
 
@@ -949,6 +955,8 @@ export class GalaxyMapWindow {
             ? `<label class="swgm-inline swgm-visibility"><input type="checkbox" class="swgm-hidden-toggle" ${s.isHidden(sys.id) ? "checked" : ""}> Hidden from players</label>`
             : ""
         }
+        ${sys.aliases?.length ? `<div class="swgm-meta">Also known as ${sys.aliases.map(esc).join(", ")}</div>` : ""}
+        ${sys.history ? `<h3>History</h3><p>${esc(sys.history)}</p>` : ""}
         <div class="swgm-meta">Star${sys.stars.length > 1 ? "s" : ""}: ${sys.stars.map((st) => `${esc(st.name)} (${esc(st.class)}-class)`).join(", ")}</div>
       </section>
       <section class="swgm-section">
@@ -1027,7 +1035,8 @@ export class GalaxyMapWindow {
           <p>${esc(info.status)}</p>
         </div>
         <p>${esc(info.description)}</p>
-        ${info.features.length ? `<h3>Notable locations</h3><ul class="swgm-list">${info.features.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+        ${info.features.length ? `<h3>Notable locations</h3><ul class="swgm-list">${info.features.map(featureItem).join("")}</ul>` : ""}
+        ${info.history ? `<h3>Lore</h3><p>${esc(info.history)}</p>` : ""}
       </section>
       ${
         hooksVisible

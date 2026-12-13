@@ -71,10 +71,12 @@ export class DataStore {
 
     const detailed = systems.systems.map((s) => this._prepareDetailed(s));
     const ids = new Set(detailed.map((s) => s.id));
+    // catalogue entries that are another name for a featured system (e.g. Rakata Prime = Lehon)
+    const aliasGrid = new Set(detailed.flatMap((s) => [s.name, ...(s.aliases ?? [])].map((n) => `${n.toLowerCase()}|${s.grid}`)));
     const minor = [];
     for (const [name, sector, regionIdx, grid] of catalog.systems ?? []) {
       const g = parseGrid(grid);
-      if (!g) continue;
+      if (!g || aliasGrid.has(`${name.toLowerCase()}|${grid}`)) continue;
       let id = slug(name);
       if (ids.has(id)) id = `${id}-${grid.toLowerCase()}`;
       if (ids.has(id)) continue;
@@ -98,6 +100,13 @@ export class DataStore {
     this.systemById = new Map(this.systems.map((s) => [s.id, s]));
     this.regionMap = buildRegionMap(this.systems);
     for (const lane of this.hyperlanes) lane.route = routeLane(lane.points, this.systemById, this.systems);
+    // importance decides how prominent a system is when zoomed out:
+    // 3 featured, 2 on a major hyperlane, 1 on a minor one, 0 everything else
+    for (const s of this.systems) s.tier = s.detailed ? 3 : 0;
+    for (const lane of this.hyperlanes) {
+      const t = (lane.tier ?? "major") === "major" ? 2 : 1;
+      for (const p of lane.route) if (p.id && p.tier < t) p.tier = t;
+    }
 
     const presets = await Promise.all(presetIndex.presets.map((id) => get(`data/presets/${id}.json`)));
     for (const p of presets) this.presets[p.id] = p;
@@ -329,10 +338,11 @@ export class DataStore {
       faction,
       description,
       features: body.features ?? [],
+      history: body.history ?? "",
       status,
       hooks,
       gmNotes: edits.gmNotes ?? "",
-      destroyed: edits.destroyed ?? preset.destroyed ?? false,
+      destroyed: edits.destroyed ?? preset.destroyed ?? body.destroyed ?? false,
       edited: Object.keys(edits).length > 0
     };
   }
@@ -378,7 +388,7 @@ export class DataStore {
         faction: info.faction,
         rivals: this.rivalsNear(sys.id),
         lanes: this.lanesThrough(sys.id).map((l) => l.name),
-        features: info.features,
+        features: info.features.map((f) => f.split(": ")[0]),
         destroyed: info.destroyed,
         isMoon: !!info.parent,
         parent: info.parent?.name
@@ -413,7 +423,7 @@ export class DataStore {
     const starts = [];
     const contains = [];
     for (const s of this.visibleSystems()) {
-      const n = s.name.toLowerCase();
+      const n = [s.name, ...(s.aliases ?? [])].find((x) => x.toLowerCase().includes(q))?.toLowerCase() ?? s.name.toLowerCase();
       const entry = { kind: "system", system: s, label: `${s.name} · ${s.grid}` };
       if (n.startsWith(q)) starts.push(entry);
       else if (n.includes(q)) contains.push(entry);
