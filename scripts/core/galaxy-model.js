@@ -396,6 +396,7 @@ export function generateSystemDetail(sys, settings = GENERATOR_DEFAULTS, lore = 
         if (pop > 0) body.features.push(`Local trade: ${econ}`);
       }
       body.population = pop;
+      body.trade = econ;
       body.starport = "EDCBA"[port];
     }
     bodies.push(body);

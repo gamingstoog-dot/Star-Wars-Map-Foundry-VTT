@@ -26,6 +26,7 @@ import {
   buildLocalRoutes
 } from "./galaxy-model.js";
 import { generateHooks } from "./hook-generator.js";
+import { generateLore } from "./lore-generator.js";
 
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
@@ -152,6 +153,7 @@ export class DataStore {
     const sys = this.system(id);
     if (!sys) return null;
     const detail = generateSystemDetail(sys, this.generatorSettings, sys.hasLore ? this.lore[`${sys.name}|${sys.grid}`] : null);
+    generateLore(detail, { lanes: this.lanesThrough(sys.id).map((l) => l.name), seed: this.generatorSettings.seed, minorOnly: !!sys.hasLore });
     this._registerBodies(detail);
     this._details.set(id, detail);
     return detail;
