@@ -1,0 +1,852 @@
+import { GalaxyRenderer } from "../core/galaxy-renderer.js";
+import { SystemRenderer } from "../core/system-renderer.js";
+
+const esc = (s) =>
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const TYPE_LABELS = {
+  ecumenopolis: "City world",
+  gas: "Gas giant",
+  grassland: "Temperate",
+  tropical: "Tropical",
+  fungal: "Fungal jungle",
+  toxic: "Polluted"
+};
+const typeLabel = (t) => TYPE_LABELS[t] ?? (t ? t[0].toUpperCase() + t.slice(1) : "World");
+
+const lerp = (a, b, t) => a + (b - a) * t;
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/**
+ * The map window. Works as a floating window (Foundry) or filling a container
+ * (preview page). All Foundry-specific behaviour is injected through options.
+ */
+export class GalaxyMapWindow {
+  constructor(store, options = {}) {
+    this.store = store;
+    this.options = { embedded: false, title: "Galaxy Map", onShare: null, onClose: null, notify: null, confirm: null, exportText: null, ...options };
+    this.mode = "galaxy";
+    this.galaxy = new GalaxyRenderer(store);
+    this.system = null;
+    this.tween = null;
+    this.paint = { active: false, faction: null };
+    this.tab = "factions";
+    this.selectedBody = null;
+    this.editing = false;
+    this._unsub = store.onChange(() => this._onStoreChange());
+  }
+
+  /* ================= lifecycle ================= */
+
+  open(container = document.body) {
+    if (this.el) return this;
+    const el = document.createElement("div");
+    el.className = `swgm-window${this.options.embedded ? " swgm-embedded" : ""}`;
+    el.innerHTML = this._template();
+    container.appendChild(el);
+    this.el = el;
+    this.canvas = el.querySelector(".swgm-canvas");
+    this.ctx = this.canvas.getContext("2d");
+    this.stage = el.querySelector(".swgm-stage");
+    this.tooltip = el.querySelector(".swgm-tooltip");
+    this._bind();
+    this._resize(true);
+    this._ro = new ResizeObserver(() => this._resize());
+    this._ro.observe(this.stage);
+    this._renderSidebar();
+    this._renderHud();
+    this._last = performance.now();
+    const loop = (t) => {
+      if (!this.el) return;
+      this._frame(t);
+      this._raf = requestAnimationFrame(loop);
+    };
+    this._raf = requestAnimationFrame(loop);
+    return this;
+  }
+
+  close() {
+    if (!this.el) return;
+    cancelAnimationFrame(this._raf);
+    this._ro?.disconnect();
+    this._unsub?.();
+    this.el.remove();
+    this.el = null;
+    this.options.onClose?.();
+  }
+
+  get isOpen() {
+    return !!this.el;
+  }
+
+  bringToFront() {
+    if (!this.el || this.options.embedded) return;
+    const zs = [...document.querySelectorAll(".app, .application, .swgm-window")].map((e) => Number(getComputedStyle(e).zIndex) || 0);
+    this.el.style.zIndex = String(Math.max(100, ...zs) + 1);
+  }
+
+  _template() {
+    const gm = this.store.isGM;
+    return `
+      <header class="swgm-titlebar">
+        <span class="swgm-title"><i class="swgm-logo"></i>${esc(this.options.title)}</span>
+        <span class="swgm-title-actions">
+          ${gm && this.options.onShare ? `<button type="button" class="swgm-btn swgm-share" title="Open this view on every player's screen">Show to players</button>` : ""}
+          ${this.options.embedded ? "" : `<button type="button" class="swgm-icon-btn swgm-max" title="Maximise">▢</button><button type="button" class="swgm-icon-btn swgm-close" title="Close">✕</button>`}
+        </span>
+      </header>
+      <div class="swgm-body">
+        <div class="swgm-stage">
+          <canvas class="swgm-canvas"></canvas>
+          <div class="swgm-tooltip" hidden></div>
+          <nav class="swgm-crumbs"></nav>
+          <div class="swgm-zoom">
+            <button type="button" class="swgm-icon-btn" data-zoom="in" title="Zoom in">+</button>
+            <button type="button" class="swgm-icon-btn" data-zoom="out" title="Zoom out">−</button>
+            <button type="button" class="swgm-icon-btn" data-zoom="home" title="Reset view">⌂</button>
+          </div>
+          <div class="swgm-time" hidden>
+            <button type="button" class="swgm-icon-btn swgm-play" title="Pause / play">❚❚</button>
+            <input type="range" class="swgm-speed" min="0" max="100" value="45" title="Orbital speed">
+            <span class="swgm-clock"></span>
+          </div>
+          <div class="swgm-paint-banner" hidden></div>
+        </div>
+        <aside class="swgm-sidebar">
+          <div class="swgm-search">
+            <input type="search" placeholder="Search systems and planets…" aria-label="Search">
+            <ul class="swgm-search-results" hidden></ul>
+          </div>
+          <div class="swgm-tabs" role="tablist">
+            <button type="button" data-tab="factions" role="tab">Factions</button>
+            <button type="button" data-tab="details" role="tab">Details</button>
+          </div>
+          <div class="swgm-panel"></div>
+        </aside>
+      </div>
+      ${this.options.embedded ? "" : `<div class="swgm-resize" title="Resize"></div>`}`;
+  }
+
+  /* ================= events ================= */
+
+  _bind() {
+    const el = this.el;
+    el.addEventListener("pointerdown", () => this.bringToFront());
+    el.querySelector(".swgm-close")?.addEventListener("click", () => this.close());
+    el.querySelector(".swgm-max")?.addEventListener("click", () => el.classList.toggle("swgm-maximised"));
+    el.querySelector(".swgm-share")?.addEventListener("click", () => this.options.onShare?.(this.viewState()));
+    if (!this.options.embedded) {
+      this._makeDraggable(el.querySelector(".swgm-titlebar"));
+      this._makeResizable(el.querySelector(".swgm-resize"));
+    }
+
+    el.querySelectorAll("[data-zoom]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const { w, h } = this._size();
+        const z = b.dataset.zoom;
+        if (this.mode === "galaxy") {
+          if (z === "home") this._tweenGalaxy(this.galaxy.homeScale, 12.5, 10.5);
+          else this._tweenGalaxyZoom(z === "in" ? 1.8 : 1 / 1.8);
+        } else if (z === "home") this.system.resetView();
+        else if (z === "out" && this.system.zoom <= 0.6) this.exitSystem();
+        else this.system.zoomAt(z === "in" ? 1.5 : 1 / 1.5, w / 2, h / 2, w, h);
+      })
+    );
+
+    el.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => this._setTab(b.dataset.tab)));
+
+    const play = el.querySelector(".swgm-play");
+    play.addEventListener("click", () => {
+      if (!this.system) return;
+      this.system.paused = !this.system.paused;
+      play.textContent = this.system.paused ? "▶" : "❚❚";
+    });
+    el.querySelector(".swgm-speed").addEventListener("input", (ev) => {
+      if (this.system) this.system.speed = this._speedFromSlider(ev.target.value);
+    });
+
+    // search
+    const input = el.querySelector(".swgm-search input");
+    const results = el.querySelector(".swgm-search-results");
+    input.addEventListener("input", () => {
+      const found = this.store.search(input.value);
+      results.hidden = !found.length;
+      results.innerHTML = found
+        .map((r, i) => `<li><button type="button" data-i="${i}">${esc(r.label)}</button></li>`)
+        .join("");
+      results.querySelectorAll("button").forEach((b) =>
+        b.addEventListener("click", () => {
+          const r = found[Number(b.dataset.i)];
+          results.hidden = true;
+          input.value = "";
+          if (r.kind === "system") this.enterSystem(r.system.id);
+          else this.enterSystem(r.system.id, r.body.id);
+        })
+      );
+    });
+
+    // canvas interaction
+    const c = this.canvas;
+    let down = null;
+    const pinch = new Map();
+    c.addEventListener("pointerdown", (ev) => {
+      c.setPointerCapture(ev.pointerId);
+      pinch.set(ev.pointerId, { x: ev.offsetX, y: ev.offsetY });
+      down = { x: ev.offsetX, y: ev.offsetY, lx: ev.offsetX, ly: ev.offsetY, moved: false, button: ev.button };
+    });
+    c.addEventListener("pointermove", (ev) => {
+      const { w, h } = this._size();
+      if (pinch.has(ev.pointerId) && pinch.size === 2) {
+        const [a, b] = [...pinch.values()];
+        const before = Math.hypot(a.x - b.x, a.y - b.y);
+        pinch.set(ev.pointerId, { x: ev.offsetX, y: ev.offsetY });
+        const [a2, b2] = [...pinch.values()];
+        const after = Math.hypot(a2.x - b2.x, a2.y - b2.y);
+        if (before > 0) this._zoom(after / before, (a2.x + b2.x) / 2, (a2.y + b2.y) / 2);
+        down = null;
+        return;
+      }
+      if (down && down.button === 0) {
+        const dx = ev.offsetX - down.lx;
+        const dy = ev.offsetY - down.ly;
+        if (!down.moved && Math.hypot(ev.offsetX - down.x, ev.offsetY - down.y) > 4) down.moved = true;
+        if (down.moved) {
+          this.tween = null;
+          if (this.mode === "galaxy") this.galaxy.pan(dx, dy);
+          else this.system.pan(dx, dy);
+          c.classList.add("swgm-grabbing");
+        }
+        down.lx = ev.offsetX;
+        down.ly = ev.offsetY;
+        this.tooltip.hidden = true;
+        return;
+      }
+      this._hover(ev.offsetX, ev.offsetY, w, h);
+    });
+    const end = (ev) => {
+      pinch.delete(ev.pointerId);
+      c.classList.remove("swgm-grabbing");
+      if (down && !down.moved && down.button === 0) this._click(ev.offsetX, ev.offsetY);
+      down = null;
+    };
+    c.addEventListener("pointerup", end);
+    c.addEventListener("pointercancel", () => {
+      pinch.clear();
+      down = null;
+    });
+    c.addEventListener("pointerleave", () => {
+      this.tooltip.hidden = true;
+      this.galaxy.hover = null;
+      if (this.system) this.system.hover = null;
+    });
+    c.addEventListener("contextmenu", (ev) => {
+      ev.preventDefault();
+      if (this.mode !== "galaxy" || !this.paint.active || !this.store.isGM) return;
+      const { w, h } = this._size();
+      const sys = this.galaxy.hitTest(ev.offsetX, ev.offsetY, w, h);
+      if (sys) this.store.clearControlEdit(sys.id).then(() => this.galaxy.flash.set(sys.id, performance.now()));
+    });
+    c.addEventListener(
+      "wheel",
+      (ev) => {
+        ev.preventDefault();
+        const factor = Math.exp(-ev.deltaY * (ev.deltaMode === 1 ? 0.05 : 0.0015));
+        this._zoom(factor, ev.offsetX, ev.offsetY);
+      },
+      { passive: false }
+    );
+    c.addEventListener("dblclick", (ev) => {
+      if (this.mode === "galaxy" && !this.galaxy.hitTest(ev.offsetX, ev.offsetY, ...Object.values(this._size()))) {
+        this._tweenGalaxyZoom(2, ev.offsetX, ev.offsetY);
+      }
+    });
+  }
+
+  _zoom(factor, sx, sy) {
+    const { w, h } = this._size();
+    this.tween = null;
+    if (this.mode === "galaxy") {
+      const atMax = this.galaxy.cam.scale >= this.galaxy.maxScale * 0.98;
+      if (factor > 1 && atMax) {
+        const sys = this.galaxy.hitTest(sx, sy, w, h, 70) ?? this.galaxy.hitTest(w / 2, h / 2, w, h, 120);
+        if (sys) return this.enterSystem(sys.id);
+      }
+      this.galaxy.zoomAt(factor, sx, sy, w, h);
+    } else {
+      if (factor < 1 && this.system.zoom <= 0.56) return this.exitSystem();
+      this.system.zoomAt(factor, sx, sy, w, h);
+    }
+  }
+
+  _hover(x, y, w, h) {
+    const tip = this.tooltip;
+    if (this.mode === "galaxy") {
+      const sys = this.galaxy.hitTest(x, y, w, h);
+      this.galaxy.hover = sys?.id ?? null;
+      this.canvas.style.cursor = sys ? (this.paint.active ? "copy" : "pointer") : "";
+      if (!sys) return (tip.hidden = true);
+      const f = this.store.faction(this.store.controlOf(sys.id));
+      tip.innerHTML = `<strong>${esc(sys.name)}</strong><span>${esc(sys.grid)} · ${esc(sys.region)}</span>
+        <span class="swgm-chip" style="--c:${f?.color ?? "#666"}">${esc(f?.name ?? "Unclaimed")}</span>
+        <em>${this.paint.active ? "Click to paint, right-click to revert" : "Click to open system"}</em>`;
+    } else {
+      const hit = this.system.hitTest(x, y);
+      this.system.hover = hit?.id ?? null;
+      this.canvas.style.cursor = hit ? "pointer" : "";
+      if (!hit) return (tip.hidden = true);
+      tip.innerHTML = `<strong>${esc(hit.body.name)}</strong><span>${esc(typeLabel(hit.body.type))}${hit.moon ? " moon" : ""}</span>`;
+    }
+    tip.hidden = false;
+    const left = Math.min(x + 16, w - tip.offsetWidth - 6);
+    const top = Math.min(y + 14, h - tip.offsetHeight - 6);
+    tip.style.transform = `translate(${left}px, ${top}px)`;
+  }
+
+  async _click(x, y) {
+    const { w, h } = this._size();
+    if (this.mode === "galaxy") {
+      const sys = this.galaxy.hitTest(x, y, w, h);
+      if (!sys) return;
+      if (this.paint.active && this.store.isGM) {
+        await this.store.setControl(sys.id, this.paint.faction);
+        this.galaxy.flash.set(sys.id, performance.now());
+        return;
+      }
+      this.enterSystem(sys.id);
+    } else {
+      const hit = this.system.hitTest(x, y);
+      this.selectBody(hit?.id ?? null);
+    }
+  }
+
+  _makeDraggable(handle) {
+    handle.addEventListener("pointerdown", (ev) => {
+      if (ev.target.closest("button") || this.el.classList.contains("swgm-maximised")) return;
+      const rect = this.el.getBoundingClientRect();
+      const ox = ev.clientX - rect.left;
+      const oy = ev.clientY - rect.top;
+      const move = (e) => {
+        this.el.style.left = `${Math.max(0, e.clientX - ox)}px`;
+        this.el.style.top = `${Math.max(0, e.clientY - oy)}px`;
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    });
+  }
+
+  _makeResizable(handle) {
+    handle.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      const rect = this.el.getBoundingClientRect();
+      const sx = ev.clientX;
+      const sy = ev.clientY;
+      const move = (e) => {
+        this.el.style.width = `${Math.max(640, rect.width + e.clientX - sx)}px`;
+        this.el.style.height = `${Math.max(420, rect.height + e.clientY - sy)}px`;
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", move);
+        window.removeEventListener("pointerup", up);
+      };
+      window.addEventListener("pointermove", move);
+      window.addEventListener("pointerup", up);
+    });
+  }
+
+  /* ================= frame loop ================= */
+
+  _size() {
+    return { w: this._w, h: this._h };
+  }
+
+  _resize(initial = false) {
+    const rect = this.stage.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    this._w = Math.max(1, rect.width);
+    this._h = Math.max(1, rect.height);
+    this.canvas.width = Math.round(this._w * dpr);
+    this.canvas.height = Math.round(this._h * dpr);
+    this.canvas.style.width = `${this._w}px`;
+    this.canvas.style.height = `${this._h}px`;
+    this._dpr = dpr;
+    const reset = initial || !this._fitted;
+    this.galaxy.fit(this._w, this._h, reset);
+    if (reset) this._fitted = this._w > 50;
+  }
+
+  _frame(t) {
+    const dt = Math.min(100, t - this._last);
+    this._last = t;
+    const { w, h } = this._size();
+    if (this.tween) this._stepTween(t);
+    const ctx = this.ctx;
+    ctx.setTransform(this._dpr, 0, 0, this._dpr, 0, 0);
+    if (this.mode === "galaxy") this.galaxy.draw(ctx, w, h, t);
+    else {
+      this.system.update(dt);
+      this.system.draw(ctx, w, h, t);
+      const clock = this.el.querySelector(".swgm-clock");
+      const day = Math.floor(this.system.days);
+      if (clock._day !== day) {
+        clock._day = day;
+        clock.textContent = `Day ${day} · ${this._speedLabel(this.system.speed)}`;
+      }
+    }
+    if (this._fade) {
+      const k = (t - this._fade.start) / this._fade.ms;
+      if (k >= 1) this._fade = null;
+      else {
+        ctx.fillStyle = `rgba(200,230,255,${(1 - k) * 0.35})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+    }
+  }
+
+  _speedFromSlider(v) {
+    return 0.25 * Math.pow(10, (Number(v) / 100) * 3.2);
+  }
+
+  _speedLabel(s) {
+    return s < 1 ? `${(s * 24).toFixed(0)} hours/sec` : `${s.toFixed(s < 10 ? 1 : 0)} days/sec`;
+  }
+
+  /* ================= camera tweens ================= */
+
+  _tweenGalaxy(scale, x, y, ms = 650, then = null) {
+    const c = this.galaxy.cam;
+    this.tween = { from: { ...c }, to: { scale, x, y }, start: performance.now(), ms, then };
+  }
+
+  _tweenGalaxyZoom(f, sx, sy) {
+    const { w, h } = this._size();
+    sx ??= w / 2;
+    sy ??= h / 2;
+    const [wx, wy] = this.galaxy.toWorld(sx, sy, w, h);
+    const scale = Math.min(this.galaxy.maxScale, Math.max(this.galaxy.minScale, this.galaxy.cam.scale * f));
+    this._tweenGalaxy(scale, wx - (sx - w / 2) / scale, wy - (sy - h / 2) / scale, 350);
+  }
+
+  _stepTween(t) {
+    const tw = this.tween;
+    const k = Math.min(1, (t - tw.start) / tw.ms);
+    const e = easeInOut(k);
+    const c = this.galaxy.cam;
+    c.scale = Math.exp(lerp(Math.log(tw.from.scale), Math.log(tw.to.scale), e));
+    c.x = lerp(tw.from.x, tw.to.x, e);
+    c.y = lerp(tw.from.y, tw.to.y, e);
+    if (k >= 1) {
+      this.tween = null;
+      tw.then?.();
+    }
+  }
+
+  /* ================= navigation ================= */
+
+  enterSystem(systemId, bodyId = null) {
+    const sys = this.store.system(systemId);
+    if (!sys) return;
+    if (this.mode === "system") {
+      if (this.system.system.id === systemId) return bodyId && this.selectBody(bodyId);
+      this.mode = "galaxy";
+      this.system = null;
+    }
+    this._returnCam ??= { ...this.galaxy.cam };
+    this.galaxy.selected = sys.id;
+    this.tooltip.hidden = true;
+    this._tweenGalaxy(this.galaxy.maxScale, sys.x, sys.y, 750, () => {
+      this.mode = "system";
+      this.system = new SystemRenderer(this.store, sys);
+      this.system.speed = this._speedFromSlider(this.el.querySelector(".swgm-speed").value);
+      this.el.querySelector(".swgm-play").textContent = "❚❚";
+      this._fade = { start: performance.now(), ms: 450 };
+      this.selectedBody = null;
+      this.editing = false;
+      if (bodyId) this.selectBody(bodyId);
+      else {
+        this._setTab("details", false);
+        this._renderSidebar();
+      }
+      this._renderHud();
+    });
+  }
+
+  exitSystem() {
+    if (this.mode !== "system") return;
+    const sys = this.system.system;
+    this.mode = "galaxy";
+    this.system = null;
+    this.selectedBody = null;
+    this.editing = false;
+    this.galaxy.cam = { x: sys.x, y: sys.y, scale: this.galaxy.maxScale };
+    const back = this._returnCam ?? { scale: this.galaxy.homeScale, x: 12.5, y: 10.5 };
+    this._returnCam = null;
+    this._tweenGalaxy(Math.max(back.scale, 60), sys.x, sys.y, 600);
+    this._fade = { start: performance.now(), ms: 300 };
+    this._renderHud();
+    this._renderSidebar();
+  }
+
+  selectBody(bodyId) {
+    if (!this.system) return;
+    this.selectedBody = bodyId;
+    this.system.selected = bodyId;
+    this.editing = false;
+    this._setTab("details", false);
+    this._renderSidebar();
+  }
+
+  /** Serialisable view, used for "show to players". */
+  viewState() {
+    return { systemId: this.mode === "system" ? this.system.system.id : null, bodyId: this.selectedBody };
+  }
+
+  applyViewState(view) {
+    if (!view) return;
+    if (view.systemId) this.enterSystem(view.systemId, view.bodyId ?? null);
+    else if (this.mode === "system") this.exitSystem();
+  }
+
+  /* ================= HUD ================= */
+
+  _renderHud() {
+    const crumbs = this.el.querySelector(".swgm-crumbs");
+    const time = this.el.querySelector(".swgm-time");
+    if (this.mode === "galaxy") {
+      crumbs.innerHTML = `<span class="swgm-crumb-current">Galaxy</span>`;
+      time.hidden = true;
+    } else {
+      const s = this.system.system;
+      crumbs.innerHTML = `<button type="button" class="swgm-crumb-back">◂ Galaxy</button>
+        <span class="swgm-crumb-sep">›</span><span>${esc(s.region)}</span>
+        <span class="swgm-crumb-sep">›</span><span>${esc(s.sector)} sector</span>
+        <span class="swgm-crumb-sep">›</span><span class="swgm-crumb-current">${esc(s.name)} system</span>`;
+      crumbs.querySelector(".swgm-crumb-back").addEventListener("click", () => this.exitSystem());
+      time.hidden = false;
+    }
+    const banner = this.el.querySelector(".swgm-paint-banner");
+    const showBanner = this.paint.active && this.mode === "galaxy";
+    banner.hidden = !showBanner;
+    if (showBanner) {
+      const f = this.store.faction(this.paint.faction);
+      banner.innerHTML = `Painting: <span class="swgm-chip" style="--c:${f?.color ?? "#666"}">${esc(f?.name ?? "Unclaimed")}</span> click systems to assign · right-click reverts`;
+    }
+  }
+
+  /* ================= sidebar ================= */
+
+  _setTab(tab, render = true) {
+    this.tab = tab;
+    this.el.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    if (render) this._renderSidebar();
+  }
+
+  _onStoreChange() {
+    if (!this.el) return;
+    if (this.editing) return; // don't blow away a form the GM is typing in
+    this._renderSidebar();
+    this._renderHud();
+  }
+
+  _renderSidebar() {
+    if (!this.el) return;
+    this.el.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === this.tab));
+    const panel = this.el.querySelector(".swgm-panel");
+    const scroll = panel.scrollTop;
+    if (this.tab === "factions") this._renderFactions(panel);
+    else this._renderDetails(panel);
+    panel.scrollTop = scroll;
+  }
+
+  _renderFactions(panel) {
+    const s = this.store;
+    const gm = s.isGM;
+    const preset = s.activePreset;
+    const counts = s.countByFaction();
+    const unclaimed = s.systems.length - Object.values(counts).reduce((a, b) => a + b, 0);
+    const edits = Object.keys(s.state.presets[s.activePresetId]?.control ?? {}).length +
+      Object.keys(s.state.presets[s.activePresetId]?.planets ?? {}).length;
+    const L = this.galaxy.layers;
+    const factions = s.factions.filter((f) => counts[f.id] || gm);
+
+    panel.innerHTML = `
+      <section class="swgm-section">
+        <h3>Era preset</h3>
+        ${
+          gm
+            ? `<select class="swgm-preset">${s.presetOrder
+                .map((id) => `<option value="${esc(id)}" ${id === s.activePresetId ? "selected" : ""}>${esc(s.presets[id].name)}</option>`)
+                .join("")}</select>`
+            : `<div class="swgm-preset-name">${esc(preset?.name)}</div>`
+        }
+        <p class="swgm-muted">${esc(preset?.description)}</p>
+        ${gm && edits ? `<p class="swgm-muted">${edits} GM change${edits === 1 ? "" : "s"} on this preset.</p>` : ""}
+      </section>
+      <section class="swgm-section">
+        <h3>Factions ${gm ? `<button type="button" class="swgm-btn swgm-paint-toggle ${this.paint.active ? "active" : ""}">${this.paint.active ? "Stop painting" : "Paint territory"}</button>` : ""}</h3>
+        <ul class="swgm-legend ${this.paint.active ? "painting" : ""}">
+          ${factions
+            .map(
+              (f) => `<li class="${this.paint.active && this.paint.faction === f.id ? "selected" : ""}" data-faction="${esc(f.id)}">
+                <span class="swgm-swatch" style="--c:${f.color}"></span>
+                <span class="swgm-fname">${esc(f.name)}</span>
+                <span class="swgm-count">${counts[f.id] ?? 0}</span>
+                ${gm && f.custom ? `<button type="button" class="swgm-icon-btn swgm-remove-faction" title="Remove faction">✕</button>` : ""}
+              </li>`
+            )
+            .join("")}
+          <li class="${this.paint.active && this.paint.faction === null ? "selected" : ""}" data-faction="">
+            <span class="swgm-swatch swgm-swatch-empty"></span><span class="swgm-fname">Unclaimed</span><span class="swgm-count">${unclaimed}</span>
+          </li>
+        </ul>
+        ${
+          gm
+            ? `<details class="swgm-add-faction"><summary>Add a faction</summary>
+                <form>
+                  <input name="name" placeholder="Faction name" required maxlength="60">
+                  <input name="color" type="color" value="#e0c040" title="Colour">
+                  <input name="status" placeholder="Status line, e.g. Held by the Pyke Syndicate" maxlength="120">
+                  <button type="submit" class="swgm-btn">Add</button>
+                </form></details>`
+            : ""
+        }
+      </section>
+      <section class="swgm-section">
+        <h3>Layers</h3>
+        <div class="swgm-layers">
+          ${[
+            ["territory", "Territory"],
+            ["hyperlanes", "Hyperlanes"],
+            ["regions", "Regions"],
+            ["grid", "Grid"],
+            ["labels", "Labels"]
+          ]
+            .map(([k, label]) => `<label><input type="checkbox" data-layer="${k}" ${L[k] ? "checked" : ""}> ${label}</label>`)
+            .join("")}
+        </div>
+      </section>
+      ${
+        gm
+          ? `<section class="swgm-section">
+              <h3>GM tools</h3>
+              <div class="swgm-row">
+                <button type="button" class="swgm-btn swgm-export">Export</button>
+                <label class="swgm-btn">Import<input type="file" accept="application/json,.json" class="swgm-import" hidden></label>
+                <button type="button" class="swgm-btn swgm-danger swgm-reset" ${edits ? "" : "disabled"}>Reset preset</button>
+              </div>
+            </section>`
+          : ""
+      }`;
+
+    panel.querySelector(".swgm-preset")?.addEventListener("change", (ev) => s.setActivePreset(ev.target.value));
+    panel.querySelectorAll("[data-layer]").forEach((cb) =>
+      cb.addEventListener("change", () => (this.galaxy.layers[cb.dataset.layer] = cb.checked))
+    );
+    panel.querySelector(".swgm-paint-toggle")?.addEventListener("click", () => {
+      this.paint.active = !this.paint.active;
+      if (this.paint.active && this.paint.faction === null) this.paint.faction = s.factions[0]?.id ?? null;
+      if (this.paint.active && this.mode === "system") this.exitSystem();
+      this._renderSidebar();
+      this._renderHud();
+    });
+    panel.querySelectorAll(".swgm-legend li").forEach((li) =>
+      li.addEventListener("click", (ev) => {
+        if (ev.target.closest(".swgm-remove-faction")) return;
+        if (!gm) return;
+        this.paint.faction = li.dataset.faction || null;
+        if (!this.paint.active) {
+          this.paint.active = true;
+          if (this.mode === "system") this.exitSystem();
+        }
+        this._renderSidebar();
+        this._renderHud();
+      })
+    );
+    panel.querySelectorAll(".swgm-remove-faction").forEach((b) =>
+      b.addEventListener("click", () => {
+        const id = b.closest("li").dataset.faction;
+        if (this._confirm(`Remove ${s.faction(id)?.name}? Systems it holds become unclaimed.`)) s.removeFaction(id);
+      })
+    );
+    panel.querySelector(".swgm-add-faction form")?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(ev.target);
+      const id = await s.addFaction({ name: fd.get("name").trim(), color: fd.get("color"), status: fd.get("status").trim() });
+      this.paint.faction = id;
+      this.paint.active = true;
+      this._renderSidebar();
+      this._renderHud();
+    });
+    panel.querySelector(".swgm-export")?.addEventListener("click", () =>
+      (this.options.exportText ?? downloadText)("galaxy-map-state.json", s.exportState())
+    );
+    panel.querySelector(".swgm-import")?.addEventListener("change", async (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      try {
+        await s.importState(await file.text());
+        this._notify("Galaxy map state imported.");
+      } catch (err) {
+        this._notify(err.message, "error");
+      }
+    });
+    panel.querySelector(".swgm-reset")?.addEventListener("click", () => {
+      if (this._confirm("Discard every GM change to this preset and restore its defaults?")) s.resetActivePreset();
+    });
+  }
+
+  _renderDetails(panel) {
+    if (this.mode !== "system") {
+      panel.innerHTML = `<section class="swgm-section"><p class="swgm-muted">Click a system on the map, or zoom right into it, to open its system view. Then click a planet for details.</p>
+        <h3>Systems</h3><ul class="swgm-bodies">${[...this.store.systems]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((sys) => {
+            const f = this.store.faction(this.store.controlOf(sys.id));
+            return `<li><button type="button" data-system="${esc(sys.id)}"><span class="swgm-swatch" style="--c:${f?.color ?? "transparent"}"></span>${esc(sys.name)} <small>${esc(sys.grid)}</small></button></li>`;
+          })
+          .join("")}</ul></section>`;
+      panel.querySelectorAll("[data-system]").forEach((b) => b.addEventListener("click", () => this.enterSystem(b.dataset.system)));
+      return;
+    }
+    if (this.selectedBody) return this._renderPlanet(panel, this.selectedBody);
+    this._renderSystemInfo(panel, this.system.system);
+  }
+
+  _renderSystemInfo(panel, sys) {
+    const s = this.store;
+    const gm = s.isGM;
+    const fid = s.controlOf(sys.id);
+    const f = s.faction(fid);
+    const bodyItem = (b, moon = false) => {
+      const info = s.planetInfo(b.id);
+      return `<li class="${moon ? "swgm-moon" : ""}"><button type="button" data-body="${esc(b.id)}">
+        <span class="swgm-dot swgm-type-${esc(b.type)}"></span>${esc(b.name)}
+        <small>${info.destroyed ? "Destroyed" : esc(typeLabel(b.type))}${moon ? " moon" : ""}</small></button></li>
+        ${(b.moons ?? []).map((m) => bodyItem(m, true)).join("")}`;
+    };
+    panel.innerHTML = `
+      <section class="swgm-section">
+        <h2>${esc(sys.name)} system</h2>
+        <div class="swgm-meta">${esc(sys.grid)} · ${esc(sys.sector)} sector · ${esc(sys.region)}</div>
+        <div class="swgm-status" style="--c:${f?.color ?? "#777"}">
+          <span class="swgm-chip" style="--c:${f?.color ?? "#777"}">${esc(f?.name ?? "Unclaimed")}</span>
+          ${
+            gm
+              ? `<select class="swgm-control">${[`<option value="">Unclaimed</option>`, ...s.factions.map((x) => `<option value="${esc(x.id)}" ${x.id === fid ? "selected" : ""}>${esc(x.name)}</option>`)].join("")}</select>
+                 ${s.isControlEdited(sys.id) ? `<button type="button" class="swgm-link swgm-revert-control" title="Use the preset's value">revert</button>` : ""}`
+              : ""
+          }
+        </div>
+        <p>${esc(sys.summary)}</p>
+        <div class="swgm-meta">Star${sys.stars.length > 1 ? "s" : ""}: ${sys.stars.map((st) => `${esc(st.name)} (${esc(st.class)}-class)`).join(", ")}</div>
+      </section>
+      <section class="swgm-section">
+        <h3>Bodies</h3>
+        <ul class="swgm-bodies">${sys.bodies.map((b) => bodyItem(b)).join("")}</ul>
+        ${sys.belts.length ? `<div class="swgm-meta">${sys.belts.map((b) => esc(b.name)).join(", ")}</div>` : ""}
+      </section>`;
+    panel.querySelectorAll("[data-body]").forEach((b) => b.addEventListener("click", () => this.selectBody(b.dataset.body)));
+    panel.querySelector(".swgm-control")?.addEventListener("change", (ev) => s.setControl(sys.id, ev.target.value || null));
+    panel.querySelector(".swgm-revert-control")?.addEventListener("click", () => s.clearControlEdit(sys.id));
+  }
+
+  _renderPlanet(panel, bodyId) {
+    const s = this.store;
+    const gm = s.isGM;
+    const info = s.planetInfo(bodyId);
+    if (!info) return this._renderSystemInfo(panel, this.system.system);
+    const color = info.destroyed ? "#8a8a8a" : info.faction?.color ?? "#777";
+    const hooksVisible = s.canSeeHooks;
+
+    if (this.editing && gm) {
+      panel.innerHTML = `
+        <section class="swgm-section">
+          <button type="button" class="swgm-link swgm-back">◂ Cancel</button>
+          <h2>Edit ${esc(info.name)}</h2>
+          <p class="swgm-muted">Changes apply to the <b>${esc(s.activePreset?.name)}</b> preset and sync to players.</p>
+          <form class="swgm-edit">
+            <label>Current status<textarea name="status" rows="3">${esc(info.status)}</textarea></label>
+            <label>Plot hooks <small>(one per line)</small><textarea name="hooks" rows="6">${esc(info.hooks.join("\n"))}</textarea></label>
+            <label>GM notes <small>(never shown to players)</small><textarea name="gmNotes" rows="3">${esc(info.gmNotes)}</textarea></label>
+            <label class="swgm-inline"><input type="checkbox" name="destroyed" ${info.destroyed ? "checked" : ""}> Destroyed (show as debris)</label>
+            <div class="swgm-row">
+              <button type="submit" class="swgm-btn swgm-primary">Save</button>
+              ${info.edited ? `<button type="button" class="swgm-btn swgm-danger swgm-reset-planet">Restore preset text</button>` : ""}
+            </div>
+          </form>
+        </section>`;
+      panel.querySelector(".swgm-back").addEventListener("click", () => {
+        this.editing = false;
+        this._renderSidebar();
+      });
+      panel.querySelector(".swgm-edit").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(ev.target);
+        this.editing = false;
+        await s.updatePlanet(bodyId, {
+          status: fd.get("status").trim(),
+          hooks: fd.get("hooks").split("\n").map((l) => l.trim()).filter(Boolean),
+          gmNotes: fd.get("gmNotes").trim() || undefined,
+          destroyed: fd.get("destroyed") === "on"
+        });
+      });
+      panel.querySelector(".swgm-reset-planet")?.addEventListener("click", async () => {
+        this.editing = false;
+        await s.resetPlanet(bodyId);
+      });
+      return;
+    }
+
+    panel.innerHTML = `
+      <section class="swgm-section">
+        <button type="button" class="swgm-link swgm-back">◂ ${esc(info.system.name)} system</button>
+        <h2>${esc(info.name)}</h2>
+        <div class="swgm-meta">${esc(typeLabel(info.type))}${info.parent ? ` moon of ${esc(info.parent.name)}` : ""} · ${esc(info.system.grid)} · ${esc(info.system.region)}</div>
+        <div class="swgm-status" style="--c:${color}">
+          <div class="swgm-status-head"><span>Current status</span>
+            <span class="swgm-chip" style="--c:${color}">${info.destroyed ? "Destroyed" : esc(info.faction?.name ?? "Unclaimed")}</span></div>
+          <p>${esc(info.status)}</p>
+        </div>
+        <p>${esc(info.description)}</p>
+        ${info.features.length ? `<h3>Notable locations</h3><ul class="swgm-list">${info.features.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      </section>
+      ${
+        hooksVisible
+          ? `<section class="swgm-section">
+              <h3>Plot hooks ${gm && !s.adapter.showHooksToPlayers ? `<small class="swgm-gm-tag">GM only</small>` : ""}</h3>
+              ${info.hooks.length ? `<ol class="swgm-hooks">${info.hooks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="swgm-muted">No hooks written yet.</p>`}
+            </section>`
+          : ""
+      }
+      ${gm && info.gmNotes ? `<section class="swgm-section"><h3>GM notes <small class="swgm-gm-tag">GM only</small></h3><p>${esc(info.gmNotes)}</p></section>` : ""}
+      ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit status and hooks</button></section>` : ""}`;
+
+    panel.querySelector(".swgm-back").addEventListener("click", () => this.selectBody(null));
+    panel.querySelector(".swgm-edit-btn")?.addEventListener("click", () => {
+      this.editing = true;
+      this._renderSidebar();
+    });
+  }
+
+  _confirm(message) {
+    return this.options.confirm ? this.options.confirm(message) : window.confirm(message);
+  }
+
+  _notify(msg, level = "info") {
+    if (this.options.notify) this.options.notify(msg, level);
+    else console[level === "error" ? "error" : "log"](msg);
+  }
+}
+
+function downloadText(filename, text) {
+  const blob = new Blob([text], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+

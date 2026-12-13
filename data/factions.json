@@ -1,0 +1,12 @@
+{
+  "factions": [
+    { "id": "galactic-empire", "name": "Galactic Empire", "color": "#d23b2f", "status": "Under Imperial rule" },
+    { "id": "rebel-alliance", "name": "Rebel Alliance", "color": "#f0a33a", "status": "Aligned with the Rebel Alliance" },
+    { "id": "galactic-republic", "name": "Galactic Republic", "color": "#3f86e6", "status": "Loyal to the Republic" },
+    { "id": "separatists", "name": "Confederacy of Independent Systems", "color": "#9a5bd6", "status": "Held by the Separatists" },
+    { "id": "hutt-cartel", "name": "Hutt Cartel", "color": "#86a83a", "status": "Controlled by the Hutt clans" },
+    { "id": "mandalorian", "name": "Mandalorian Clans", "color": "#3fb5a8", "status": "Held by Mandalorian clans" },
+    { "id": "black-sun", "name": "Black Sun", "color": "#b8336a", "status": "Run by the Black Sun syndicate" },
+    { "id": "independent", "name": "Independent / Neutral", "color": "#9aa1ab", "status": "Independent and officially neutral" }
+  ]
+}

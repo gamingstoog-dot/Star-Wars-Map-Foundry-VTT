@@ -1,0 +1,38 @@
+{
+  "id": "clone-wars",
+  "name": "Clone Wars (c. 21 BBY)",
+  "description": "The Republic and the Separatists fight across the galaxy. The Core holds for the Republic, while the Outer Rim is a patchwork of sieges.",
+  "zones": [
+    { "faction": "galactic-republic", "shape": "circle", "x": 12.5, "y": 10.5, "r": 5.6 },
+    { "faction": "separatists", "shape": "circle", "x": 19.0, "y": 16.5, "r": 2.4 },
+    { "faction": "separatists", "shape": "circle", "x": 10.6, "y": 4.8, "r": 2.0 },
+    { "faction": "separatists", "shape": "circle", "x": 17.0, "y": 5.4, "r": 1.6 },
+    { "faction": "hutt-cartel", "shape": "circle", "x": 18.4, "y": 12.6, "r": 1.4 }
+  ],
+  "control": {
+    "coruscant": "galactic-republic", "chandrila": "galactic-republic", "alderaan": "galactic-republic", "corellia": "galactic-republic",
+    "kuat": "galactic-republic", "ord-mantell": "independent", "kashyyyk": "galactic-republic", "mandalore": "independent",
+    "yavin": null, "dantooine": "galactic-republic", "mon-cala": "galactic-republic", "kessel": "independent",
+    "nal-hutta": "hutt-cartel", "lothal": "galactic-republic", "bothawui": "galactic-republic", "kamino": "galactic-republic",
+    "scarif": "galactic-republic", "geonosis": "separatists", "tatooine": "hutt-cartel", "ryloth": "separatists",
+    "christophsis": "galactic-republic", "naboo": "galactic-republic", "sullust": "separatists", "eriadu": "galactic-republic",
+    "utapau": "independent", "dagobah": null, "mustafar": "separatists", "hoth": null,
+    "bespin": "independent", "felucia": "separatists", "endor": null, "raxus": "separatists"
+  },
+  "planets": {
+    "coruscant": { "status": "Capital of the Republic. War rallies fill the plazas while the Senate grants ever more emergency powers." },
+    "kamino": { "status": "The Republic's cloning centre, producing clone troopers around the clock. Heavily guarded." },
+    "geonosis": { "status": "Separatist foundry world, still producing battle droids despite Republic assaults." },
+    "ryloth": { "status": "Occupied by Separatist droid armies. Resistance fighters and Republic forces fight to liberate Lessu." },
+    "christophsis": { "status": "Recently liberated by the Republic after a fierce siege; crystal cities lie half-ruined." },
+    "mandalore": { "status": "Ruled by a pacifist government leading the neutral systems, while radical clans plot in the shadows." },
+    "raxus": { "status": "Capital of the Confederacy and home of the Separatist Parliament." },
+    "mustafar": { "status": "Remote Separatist refuge with mining facilities used as a hidden bolt-hole." },
+    "tatooine": { "status": "Hutt territory, officially neutral. Both sides court the Hutts for access to their hyperlanes." },
+    "naboo": { "status": "Loyal Republic world still remembering its invasion; it sends delegates and aid rather than soldiers." },
+    "utapau": { "status": "Neutral, but frightened. Separatist agents have begun to visit the sinkhole cities." },
+    "felucia": { "status": "Contested jungle; Separatist forces hold the medical stations and farms." },
+    "kashyyyk": { "status": "Republic ally, with Wookiee warriors defending against Separatist raids on their coastline." },
+    "sullust": { "status": "SoroSuub has declared for the Confederacy, and its factories now build Separatist ships." }
+  }
+}
