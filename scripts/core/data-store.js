@@ -9,47 +9,26 @@
  *   loadState(): object            saved GM state (may be empty)
  *   saveState(state): Promise
  */
-
-export const GALAXY = {
-  // World coordinates are in grid squares. Column A is x 0-1, row 1 is y 0-1.
-  width: 24,
-  height: 22,
-  center: { x: 12.5, y: 10.5 },
-  radius: 11.2,
-  regions: [
-    { name: "Deep Core", r: 0.9 },
-    { name: "Core Worlds", r: 2.3 },
-    { name: "Colonies", r: 3.1 },
-    { name: "Inner Rim", r: 3.9 },
-    { name: "Expansion Region", r: 4.8 },
-    { name: "Mid Rim", r: 6.6 },
-    { name: "Outer Rim", r: 9.8 },
-    { name: "Wild Space", r: 11.2 }
-  ]
-};
-
-/** True when a galactic coordinate lies in the stylised Unknown Regions (the western fringe). */
-export function inUnknownRegions(x, y) {
-  return x < 4.6 + 0.9 * Math.sin(y * 0.45 + 0.6);
-}
-
-const COLUMNS = "ABCDEFGHIJKLMNOPQRSTUVWX";
-
-/** "R-16" -> { col: 17, row: 15 } (zero-based). */
-export function parseGrid(grid) {
-  const m = /^\s*([A-Xa-x])\s*-?\s*(\d{1,2})\s*$/.exec(grid ?? "");
-  if (!m) return null;
-  return { col: COLUMNS.indexOf(m[1].toUpperCase()), row: Number(m[2]) - 1 };
-}
-
-export function gridLabel(x, y) {
-  const c = COLUMNS[Math.floor(x)] ?? "?";
-  return `${c}-${Math.floor(y) + 1}`;
-}
-
-export const COLUMN_LETTERS = COLUMNS;
+import {
+  REGIONS,
+  REGION_INDEX,
+  UNKNOWN_REGIONS,
+  parseGrid,
+  hashString,
+  buildRegionMap,
+  buildOwnerMap,
+  rasterAt,
+  generateSystemDetail
+} from "./galaxy-model.js";
 
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
+const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
+const slug = (s) =>
+  s
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "") || "system";
 
 export class DataStore {
   constructor({ basePath = "", adapter, loader = null }) {
@@ -66,6 +45,7 @@ export class DataStore {
     this.version = 0;
     this._listeners = new Set();
     this._bodies = new Map();
+    this._details = new Map();
   }
 
   async init() {
@@ -75,15 +55,44 @@ export class DataStore {
       if (!res.ok) throw new Error(`Galaxy map: could not load ${p} (${res.status})`);
       return res.json();
     };
-    const [factions, systems, presetIndex] = await Promise.all([
+    const [factions, systems, catalog, presetIndex] = await Promise.all([
       get("data/factions.json"),
       get("data/systems.json"),
+      get("data/catalog.json").catch(() => ({ regions: [], systems: [] })),
       get("data/presets.json")
     ]);
     this.baseFactions = factions.factions;
     this.hyperlanes = systems.hyperlanes ?? [];
-    this.systems = systems.systems.map((s) => this._prepareSystem(s));
+
+    const detailed = systems.systems.map((s) => this._prepareDetailed(s));
+    const ids = new Set(detailed.map((s) => s.id));
+    const minor = [];
+    for (const [name, sector, regionIdx, grid] of catalog.systems ?? []) {
+      const g = parseGrid(grid);
+      if (!g) continue;
+      let id = slug(name);
+      if (ids.has(id)) id = `${id}-${grid.toLowerCase()}`;
+      if (ids.has(id)) continue;
+      ids.add(id);
+      const h = hashString(id);
+      const region = catalog.regions[regionIdx] ?? "Unknown";
+      minor.push({
+        id,
+        name,
+        sector,
+        region,
+        regionIndex: REGION_INDEX.get(region) ?? -1,
+        grid,
+        x: g.col + 0.04 + ((h & 0xffff) / 0xffff) * 0.92,
+        y: g.row + 0.04 + ((h >>> 16) / 0xffff) * 0.92,
+        minor: true
+      });
+    }
+    this.systems = [...detailed, ...minor];
+    this.detailedSystems = detailed;
     this.systemById = new Map(this.systems.map((s) => [s.id, s]));
+    this.regionMap = buildRegionMap(this.systems);
+
     const presets = await Promise.all(presetIndex.presets.map((id) => get(`data/presets/${id}.json`)));
     for (const p of presets) this.presets[p.id] = p;
     this.presetOrder = presetIndex.presets;
@@ -92,28 +101,57 @@ export class DataStore {
     return this;
   }
 
-  _prepareSystem(s) {
+  _prepareDetailed(s) {
     const g = parseGrid(s.grid) ?? { col: 0, row: 0 };
     const [ox, oy] = s.offset ?? [0.5, 0.5];
-    const sys = { ...s, x: g.col + ox, y: g.row + oy, stars: s.stars ?? [], bodies: s.bodies ?? [], belts: s.belts ?? [] };
+    const sys = {
+      ...s,
+      x: g.col + ox,
+      y: g.row + oy,
+      regionIndex: REGION_INDEX.get(s.region) ?? -1,
+      stars: s.stars ?? [],
+      bodies: s.bodies ?? [],
+      belts: s.belts ?? [],
+      detailed: true
+    };
+    this._registerBodies(sys);
+    this._details.set(sys.id, sys);
+    return sys;
+  }
+
+  _registerBodies(sys) {
     for (const b of sys.bodies) {
       this._bodies.set(b.id, { body: b, system: sys, parent: null });
       for (const m of b.moons ?? []) this._bodies.set(m.id, { body: m, system: sys, parent: b });
     }
-    return sys;
+  }
+
+  /** Full system (stars, planets) for the system view; generated for catalogue entries. */
+  systemDetail(id) {
+    if (this._details.has(id)) return this._details.get(id);
+    const sys = this.system(id);
+    if (!sys) return null;
+    const detail = generateSystemDetail(sys);
+    this._registerBodies(detail);
+    this._details.set(id, detail);
+    return detail;
   }
 
   /* ---------------- state ---------------- */
 
   reloadState() {
     this.state = clone(this.adapter.loadState() ?? {}) ?? {};
+    this._normaliseState();
+    this._changed();
+  }
+
+  _normaliseState() {
     this.state.presets ??= {};
     this.state.customFactions ??= [];
-    this.state.hiddenSystems ??= [];
+    this.state.visibility ??= {};
     if (!this.presets[this.state.activePreset]) this.state.activePreset = this.defaultPreset;
     this.factions = [...this.baseFactions, ...this.state.customFactions];
     this.factionById = new Map(this.factions.map((f) => [f.id, f]));
-    this._changed();
   }
 
   onChange(fn) {
@@ -123,12 +161,12 @@ export class DataStore {
 
   _changed() {
     this.version++;
+    this._owner = null;
     for (const fn of this._listeners) fn(this);
   }
 
   async _commit() {
-    this.factions = [...this.baseFactions, ...this.state.customFactions];
-    this.factionById = new Map(this.factions.map((f) => [f.id, f]));
+    this._normaliseState();
     this._changed();
     await this.adapter.saveState(clone(this.state));
   }
@@ -164,23 +202,73 @@ export class DataStore {
   }
 
   bodyEntry(id) {
+    if (!this._bodies.has(id)) {
+      // generated bodies are created on demand: "<system>--<n>[-m<k>]"
+      const sysId = id.split("--")[0];
+      if (this.system(sysId)) this.systemDetail(sysId);
+    }
     return this._bodies.get(id) ?? null;
   }
 
-  /** Faction id controlling a system under the active preset (GM edits win). */
-  controlOf(systemId) {
-    const ps = this.state.presets[this.state.activePreset];
-    if (ps && Object.prototype.hasOwnProperty.call(ps.control, systemId)) return ps.control[systemId];
-    return this.activePreset?.control?.[systemId] ?? null;
-  }
-
-  isControlEdited(systemId) {
-    const ps = this.state.presets[this.state.activePreset];
-    return !!ps && Object.prototype.hasOwnProperty.call(ps.control, systemId);
+  regionAt(x, y) {
+    const i = rasterAt(this.regionMap, x, y);
+    return i >= 0 ? REGIONS[i] : null;
   }
 
   zones() {
     return this.activePreset?.zones ?? [];
+  }
+
+  /** Systems with an owner set directly by the preset or the GM (null = explicitly unclaimed). */
+  _explicitControl() {
+    const out = new Map(Object.entries(this.activePreset?.control ?? {}));
+    for (const [k, v] of Object.entries(this.state.presets[this.state.activePreset]?.control ?? {})) out.set(k, v);
+    return out;
+  }
+
+  /** Faction territory raster for the active preset, rebuilt when anything changes. */
+  ownerMap() {
+    if (!this._owner) {
+      const explicit = [];
+      for (const [id, faction] of this._explicitControl()) {
+        const s = this.system(id);
+        if (s) explicit.push({ x: s.x, y: s.y, faction });
+      }
+      this._owner = buildOwnerMap(this.regionMap, this.factions, this.zones(), explicit);
+    }
+    return this._owner;
+  }
+
+  /** Faction id controlling a system: explicit control wins, otherwise the territory it sits in. */
+  controlOf(systemId) {
+    const ps = this.state.presets[this.state.activePreset];
+    if (ps && has(ps.control, systemId)) return ps.control[systemId];
+    if (has(this.activePreset?.control, systemId)) return this.activePreset.control[systemId];
+    const s = this.system(systemId);
+    if (!s) return null;
+    const map = this.ownerMap();
+    const i = rasterAt(map, s.x, s.y);
+    return i >= 0 ? map.factions[i] : null;
+  }
+
+  isControlEdited(systemId) {
+    return has(this.state.presets[this.state.activePreset]?.control, systemId);
+  }
+
+  /** Hidden from players? Unknown Regions systems start hidden; the GM can reveal or hide any system. */
+  isHidden(systemId) {
+    const v = this.state.visibility[systemId];
+    if (v !== undefined) return !v;
+    return this.system(systemId)?.regionIndex === UNKNOWN_REGIONS;
+  }
+
+  /** Systems the current user may see. */
+  visibleSystems() {
+    return this.isGM ? this.systems : this.systems.filter((s) => !this.isHidden(s.id));
+  }
+
+  canSee(systemId) {
+    return this.isGM || !this.isHidden(systemId);
   }
 
   /** Merged info for a planet or moon: description, status, hooks, notes. */
@@ -190,12 +278,15 @@ export class DataStore {
     const { body, system, parent } = entry;
     const preset = this.activePreset?.planets?.[bodyId] ?? {};
     const edits = this.state.presets[this.state.activePreset]?.planets?.[bodyId] ?? {};
-    const factionId = this.controlOf(system.id);
-    const faction = this.faction(factionId);
+    const faction = this.faction(this.controlOf(system.id));
     const status = edits.status ?? preset.status ?? (faction ? `${faction.status}.` : "No faction holds this world.");
-    const baseHooks = body.hooks ?? [];
-    const presetHooks = preset.hooks ?? [];
-    const hooks = edits.hooks ?? [...presetHooks, ...baseHooks];
+    const hooks = edits.hooks ?? [...(preset.hooks ?? []), ...(body.hooks ?? [])];
+    let description = edits.description ?? body.description;
+    if (!description) {
+      description = body.main
+        ? `The principal world of the ${system.name} system${system.sector ? `, in the ${system.sector} sector` : ""} of the ${system.region}. No detailed survey is on file yet.`
+        : `A ${body.type ?? "minor"} ${parent ? "moon" : "world"} in the ${system.name} system.`;
+    }
     return {
       id: body.id,
       name: body.name,
@@ -204,7 +295,7 @@ export class DataStore {
       system,
       parent,
       faction,
-      description: body.description ?? `A ${body.type ?? "minor"} world in the ${system.name} system.`,
+      description,
       features: body.features ?? [],
       status,
       hooks,
@@ -216,27 +307,45 @@ export class DataStore {
 
   countByFaction() {
     const counts = {};
-    for (const s of this.systems) {
+    for (const s of this.visibleSystems()) {
       const f = this.controlOf(s.id);
       if (f) counts[f] = (counts[f] ?? 0) + 1;
     }
     return counts;
   }
 
+  countByRegion() {
+    const counts = {};
+    for (const s of this.visibleSystems()) counts[s.regionIndex] = (counts[s.regionIndex] ?? 0) + 1;
+    return counts;
+  }
+
+  hiddenCount(regionIndex = null) {
+    return this.systems.filter((s) => (regionIndex === null || s.regionIndex === regionIndex) && this.isHidden(s.id)).length;
+  }
+
   search(text) {
     const q = text.trim().toLowerCase();
     if (!q) return [];
-    const out = [];
-    for (const s of this.systems) {
-      if (s.name.toLowerCase().includes(q)) out.push({ kind: "system", system: s, label: s.name });
+    const starts = [];
+    const contains = [];
+    for (const s of this.visibleSystems()) {
+      const n = s.name.toLowerCase();
+      const entry = { kind: "system", system: s, label: `${s.name} · ${s.grid}` };
+      if (n.startsWith(q)) starts.push(entry);
+      else if (n.includes(q)) contains.push(entry);
+      if (!s.detailed) continue;
       for (const b of s.bodies) {
-        if (b.name.toLowerCase().includes(q) && b.name !== s.name) out.push({ kind: "body", system: s, body: b, label: `${b.name} (${s.name})` });
-        for (const m of b.moons ?? []) {
-          if (m.name.toLowerCase().includes(q)) out.push({ kind: "body", system: s, body: m, label: `${m.name} (${s.name})` });
+        for (const it of [b, ...(b.moons ?? [])]) {
+          if (it.name !== s.name && it.name.toLowerCase().includes(q)) {
+            contains.push({ kind: "body", system: s, body: it, label: `${it.name} (${s.name})` });
+          }
         }
       }
     }
-    return out.slice(0, 12);
+    const rank = (r) => (r.system.detailed ? 0 : 1);
+    starts.sort((a, b) => rank(a) - rank(b) || a.system.name.length - b.system.name.length);
+    return [...starts, ...contains].slice(0, 14);
   }
 
   /* ---------------- GM edits ---------------- */
@@ -264,6 +373,27 @@ export class DataStore {
     await this._commit();
   }
 
+  _setVisibility(sys, hidden) {
+    const defaultHidden = sys.regionIndex === UNKNOWN_REGIONS;
+    if (hidden === defaultHidden) delete this.state.visibility[sys.id];
+    else this.state.visibility[sys.id] = !hidden;
+  }
+
+  async setHidden(systemId, hidden) {
+    this._requireGM();
+    const sys = this.system(systemId);
+    if (!sys) return;
+    this._setVisibility(sys, hidden);
+    await this._commit();
+  }
+
+  /** Reveal or hide every system in a region at once. */
+  async setRegionHidden(regionIndex, hidden) {
+    this._requireGM();
+    for (const s of this.systems) if (s.regionIndex === regionIndex) this._setVisibility(s, hidden);
+    await this._commit();
+  }
+
   async updatePlanet(bodyId, patch) {
     this._requireGM();
     const planets = this._presetState().planets;
@@ -288,7 +418,7 @@ export class DataStore {
 
   async addFaction({ name, color, status }) {
     this._requireGM();
-    const base = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "faction";
+    const base = slug(name) || "faction";
     let id = `custom-${base}`;
     let n = 2;
     while (this.factionById.has(id)) id = `custom-${base}-${n++}`;
@@ -317,9 +447,6 @@ export class DataStore {
       throw new Error("That file is not a galaxy map export.");
     }
     this.state = clone(data.state);
-    this.state.presets ??= {};
-    this.state.customFactions ??= [];
-    if (!this.presets[this.state.activePreset]) this.state.activePreset = this.defaultPreset;
     await this._commit();
   }
 }

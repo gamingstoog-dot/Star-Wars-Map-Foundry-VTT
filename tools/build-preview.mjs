@@ -11,8 +11,9 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 
 // Order matters: dependencies first. Imports/exports are stripped; names are unique.
 const modules = [
+  "scripts/core/galaxy-model.js",
   "scripts/core/data-store.js",
-  "scripts/core/territory.js",
+  "scripts/core/overlays.js",
   "scripts/core/galaxy-renderer.js",
   "scripts/core/planet-art.js",
   "scripts/core/system-renderer.js",
@@ -29,6 +30,7 @@ const code = modules.map((m) => `// ---- ${m}\n${strip(read(m))}`).join("\n");
 const data = {
   "data/factions.json": JSON.parse(read("data/factions.json")),
   "data/systems.json": JSON.parse(read("data/systems.json")),
+  "data/catalog.json": JSON.parse(read("data/catalog.json")),
   "data/presets.json": JSON.parse(read("data/presets.json"))
 };
 for (const f of readdirSync(join(root, "data/presets"))) data[`data/presets/${f}`] = JSON.parse(read(`data/presets/${f}`));

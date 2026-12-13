@@ -1,4 +1,4 @@
-import { rng } from "./galaxy-renderer.js";
+import { rng, hashString } from "./galaxy-model.js";
 
 /** Colour palettes per world type: [base, secondary, accent]. */
 export const PLANET_TYPES = {
@@ -21,15 +21,6 @@ export const PLANET_TYPES = {
 };
 
 const cache = new Map();
-
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
 
 /** Builds (and caches) an unlit planet sprite at a fixed resolution. */
 export function planetSprite(body) {

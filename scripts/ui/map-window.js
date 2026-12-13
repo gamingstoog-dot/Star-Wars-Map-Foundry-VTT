@@ -1,5 +1,6 @@
 import { GalaxyRenderer } from "../core/galaxy-renderer.js";
 import { SystemRenderer } from "../core/system-renderer.js";
+import { REGIONS, UNKNOWN_REGIONS } from "../core/galaxy-model.js";
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -286,8 +287,10 @@ export class GalaxyMapWindow {
       this.canvas.style.cursor = sys ? (this.paint.active ? "copy" : "pointer") : "";
       if (!sys) return (tip.hidden = true);
       const f = this.store.faction(this.store.controlOf(sys.id));
-      tip.innerHTML = `<strong>${esc(sys.name)}</strong><span>${esc(sys.grid)} · ${esc(sys.region)}</span>
+      const hidden = this.store.isHidden(sys.id);
+      tip.innerHTML = `<strong>${esc(sys.name)}</strong><span>${esc(sys.grid)} · ${esc(sys.sector ? `${sys.sector} · ` : "")}${esc(sys.region)}</span>
         <span class="swgm-chip" style="--c:${f?.color ?? "#666"}">${esc(f?.name ?? "Unclaimed")}</span>
+        ${hidden ? `<span class="swgm-gm-tag">Hidden from players</span>` : ""}
         <em>${this.paint.active ? "Click to paint, right-click to revert" : "Click to open system"}</em>`;
     } else {
       const hit = this.system.hitTest(x, y);
@@ -448,7 +451,7 @@ export class GalaxyMapWindow {
 
   enterSystem(systemId, bodyId = null) {
     const sys = this.store.system(systemId);
-    if (!sys) return;
+    if (!sys || !this.store.canSee(systemId)) return;
     if (this.mode === "system") {
       if (this.system.system.id === systemId) return bodyId && this.selectBody(bodyId);
       this.mode = "galaxy";
@@ -459,7 +462,7 @@ export class GalaxyMapWindow {
     this.tooltip.hidden = true;
     this._tweenGalaxy(this.galaxy.maxScale, sys.x, sys.y, 750, () => {
       this.mode = "system";
-      this.system = new SystemRenderer(this.store, sys);
+      this.system = new SystemRenderer(this.store, this.store.systemDetail(sys.id));
       this.system.speed = this._speedFromSlider(this.el.querySelector(".swgm-speed").value);
       this.el.querySelector(".swgm-play").textContent = "❚❚";
       this._fade = { start: performance.now(), ms: 450 };
@@ -522,7 +525,7 @@ export class GalaxyMapWindow {
       const s = this.system.system;
       crumbs.innerHTML = `<button type="button" class="swgm-crumb-back">◂ Galaxy</button>
         <span class="swgm-crumb-sep">›</span><span>${esc(s.region)}</span>
-        <span class="swgm-crumb-sep">›</span><span>${esc(s.sector)} sector</span>
+        ${s.sector ? `<span class="swgm-crumb-sep">›</span><span>${esc(s.sector)} sector</span>` : ""}
         <span class="swgm-crumb-sep">›</span><span class="swgm-crumb-current">${esc(s.name)} system</span>`;
       crumbs.querySelector(".swgm-crumb-back").addEventListener("click", () => this.exitSystem());
       time.hidden = false;
@@ -546,6 +549,10 @@ export class GalaxyMapWindow {
 
   _onStoreChange() {
     if (!this.el) return;
+    if (this.mode === "system" && !this.store.canSee(this.system.system.id)) {
+      this.exitSystem();
+      this.galaxy.selected = null;
+    }
     if (this.editing) return; // don't blow away a form the GM is typing in
     this._renderSidebar();
     this._renderHud();
@@ -570,6 +577,9 @@ export class GalaxyMapWindow {
     const edits = Object.keys(s.state.presets[s.activePresetId]?.control ?? {}).length +
       Object.keys(s.state.presets[s.activePresetId]?.planets ?? {}).length;
     const L = this.galaxy.layers;
+    const regionCounts = s.countByRegion();
+    const unknownTotal = s.systems.filter((x) => x.regionIndex === UNKNOWN_REGIONS).length;
+    const unknownHidden = s.hiddenCount(UNKNOWN_REGIONS);
     const factions = s.factions.filter((f) => counts[f.id] || gm);
 
     panel.innerHTML = `
@@ -615,12 +625,29 @@ export class GalaxyMapWindow {
         }
       </section>
       <section class="swgm-section">
-        <h3>Layers</h3>
+        <h3>Overlay</h3>
+        <div class="swgm-segmented" role="radiogroup">
+          ${[
+            ["factions", "Factions"],
+            ["regions", "Regions"],
+            ["none", "None"]
+          ]
+            .map(([k, label]) => `<button type="button" data-overlay="${k}" class="${L.overlay === k ? "active" : ""}" role="radio" aria-checked="${L.overlay === k}">${label}</button>`)
+            .join("")}
+        </div>
+        ${
+          L.overlay === "regions"
+            ? `<ul class="swgm-legend swgm-region-legend">${REGIONS.map((r, i) =>
+                regionCounts[i] || (gm && i === UNKNOWN_REGIONS)
+                  ? `<li><span class="swgm-swatch" style="--c:${r.color}"></span><span class="swgm-fname">${esc(r.name)}</span><span class="swgm-count">${regionCounts[i] ?? 0}</span></li>`
+                  : ""
+              ).join("")}</ul>`
+            : ""
+        }
         <div class="swgm-layers">
           ${[
-            ["territory", "Territory"],
+            ["regionBorders", "Region borders"],
             ["hyperlanes", "Hyperlanes"],
-            ["regions", "Regions"],
             ["grid", "Grid"],
             ["labels", "Labels"]
           ]
@@ -628,6 +655,18 @@ export class GalaxyMapWindow {
             .join("")}
         </div>
       </section>
+      ${
+        gm
+          ? `<section class="swgm-section">
+              <h3>Unknown Regions</h3>
+              <p class="swgm-muted">${unknownHidden} of ${unknownTotal} systems are hidden from players. Reveal single systems from their Details panel.</p>
+              <div class="swgm-row">
+                <button type="button" class="swgm-btn swgm-reveal-unknown" ${unknownHidden ? "" : "disabled"}>Reveal all</button>
+                <button type="button" class="swgm-btn swgm-hide-unknown" ${unknownHidden < unknownTotal ? "" : "disabled"}>Hide all</button>
+              </div>
+            </section>`
+          : ""
+      }
       ${
         gm
           ? `<section class="swgm-section">
@@ -645,8 +684,19 @@ export class GalaxyMapWindow {
     panel.querySelectorAll("[data-layer]").forEach((cb) =>
       cb.addEventListener("change", () => (this.galaxy.layers[cb.dataset.layer] = cb.checked))
     );
+    panel.querySelectorAll("[data-overlay]").forEach((b) =>
+      b.addEventListener("click", () => {
+        this.galaxy.layers.overlay = b.dataset.overlay;
+        if (b.dataset.overlay !== "factions" && this.paint.active) this.paint.active = false;
+        this._renderSidebar();
+        this._renderHud();
+      })
+    );
+    panel.querySelector(".swgm-reveal-unknown")?.addEventListener("click", () => s.setRegionHidden(UNKNOWN_REGIONS, false));
+    panel.querySelector(".swgm-hide-unknown")?.addEventListener("click", () => s.setRegionHidden(UNKNOWN_REGIONS, true));
     panel.querySelector(".swgm-paint-toggle")?.addEventListener("click", () => {
       this.paint.active = !this.paint.active;
+      if (this.paint.active) this.galaxy.layers.overlay = "factions";
       if (this.paint.active && this.paint.faction === null) this.paint.faction = s.factions[0]?.id ?? null;
       if (this.paint.active && this.mode === "system") this.exitSystem();
       this._renderSidebar();
@@ -656,7 +706,9 @@ export class GalaxyMapWindow {
       li.addEventListener("click", (ev) => {
         if (ev.target.closest(".swgm-remove-faction")) return;
         if (!gm) return;
+        if (li.closest(".swgm-region-legend")) return;
         this.paint.faction = li.dataset.faction || null;
+        this.galaxy.layers.overlay = "factions";
         if (!this.paint.active) {
           this.paint.active = true;
           if (this.mode === "system") this.exitSystem();
@@ -700,8 +752,9 @@ export class GalaxyMapWindow {
 
   _renderDetails(panel) {
     if (this.mode !== "system") {
-      panel.innerHTML = `<section class="swgm-section"><p class="swgm-muted">Click a system on the map, or zoom right into it, to open its system view. Then click a planet for details.</p>
-        <h3>Systems</h3><ul class="swgm-bodies">${[...this.store.systems]
+      panel.innerHTML = `<section class="swgm-section"><p class="swgm-muted">Click a system on the map, or zoom right into it, to open its system view. Then click a planet for details. The map lists ${this.store.visibleSystems().length.toLocaleString()} systems; use search to find any of them.</p>
+        <h3>Featured systems</h3><ul class="swgm-bodies">${this.store.detailedSystems
+          .filter((x) => this.store.canSee(x.id))
           .sort((a, b) => a.name.localeCompare(b.name))
           .map((sys) => {
             const f = this.store.faction(this.store.controlOf(sys.id));
@@ -730,7 +783,7 @@ export class GalaxyMapWindow {
     panel.innerHTML = `
       <section class="swgm-section">
         <h2>${esc(sys.name)} system</h2>
-        <div class="swgm-meta">${esc(sys.grid)} · ${esc(sys.sector)} sector · ${esc(sys.region)}</div>
+        <div class="swgm-meta">${esc(sys.grid)}${sys.sector ? ` · ${esc(sys.sector)} sector` : ""} · ${esc(sys.region)}</div>
         <div class="swgm-status" style="--c:${f?.color ?? "#777"}">
           <span class="swgm-chip" style="--c:${f?.color ?? "#777"}">${esc(f?.name ?? "Unclaimed")}</span>
           ${
@@ -740,7 +793,12 @@ export class GalaxyMapWindow {
               : ""
           }
         </div>
-        <p>${esc(sys.summary)}</p>
+        <p>${esc(sys.summary ?? (sys.generated ? `A system in the ${sys.region}${sys.sector ? ` (${sys.sector} sector)` : ""}. Its planets are generated from the system's name until the GM writes them up.` : ""))}</p>
+        ${
+          gm
+            ? `<label class="swgm-inline swgm-visibility"><input type="checkbox" class="swgm-hidden-toggle" ${s.isHidden(sys.id) ? "checked" : ""}> Hidden from players</label>`
+            : ""
+        }
         <div class="swgm-meta">Star${sys.stars.length > 1 ? "s" : ""}: ${sys.stars.map((st) => `${esc(st.name)} (${esc(st.class)}-class)`).join(", ")}</div>
       </section>
       <section class="swgm-section">
@@ -751,6 +809,7 @@ export class GalaxyMapWindow {
     panel.querySelectorAll("[data-body]").forEach((b) => b.addEventListener("click", () => this.selectBody(b.dataset.body)));
     panel.querySelector(".swgm-control")?.addEventListener("change", (ev) => s.setControl(sys.id, ev.target.value || null));
     panel.querySelector(".swgm-revert-control")?.addEventListener("click", () => s.clearControlEdit(sys.id));
+    panel.querySelector(".swgm-hidden-toggle")?.addEventListener("change", (ev) => s.setHidden(sys.id, ev.target.checked));
   }
 
   _renderPlanet(panel, bodyId) {
@@ -768,6 +827,7 @@ export class GalaxyMapWindow {
           <h2>Edit ${esc(info.name)}</h2>
           <p class="swgm-muted">Changes apply to the <b>${esc(s.activePreset?.name)}</b> preset and sync to players.</p>
           <form class="swgm-edit">
+            <label>Description<textarea name="description" rows="4">${esc(info.description)}</textarea></label>
             <label>Current status<textarea name="status" rows="3">${esc(info.status)}</textarea></label>
             <label>Plot hooks <small>(one per line)</small><textarea name="hooks" rows="6">${esc(info.hooks.join("\n"))}</textarea></label>
             <label>GM notes <small>(never shown to players)</small><textarea name="gmNotes" rows="3">${esc(info.gmNotes)}</textarea></label>
@@ -786,7 +846,9 @@ export class GalaxyMapWindow {
         ev.preventDefault();
         const fd = new FormData(ev.target);
         this.editing = false;
+        const description = fd.get("description").trim();
         await s.updatePlanet(bodyId, {
+          ...(description && description !== info.description ? { description } : {}),
           status: fd.get("status").trim(),
           hooks: fd.get("hooks").split("\n").map((l) => l.trim()).filter(Boolean),
           gmNotes: fd.get("gmNotes").trim() || undefined,
@@ -822,7 +884,7 @@ export class GalaxyMapWindow {
           : ""
       }
       ${gm && info.gmNotes ? `<section class="swgm-section"><h3>GM notes <small class="swgm-gm-tag">GM only</small></h3><p>${esc(info.gmNotes)}</p></section>` : ""}
-      ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit status and hooks</button></section>` : ""}`;
+      ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit planet</button></section>` : ""}`;
 
     panel.querySelector(".swgm-back").addEventListener("click", () => this.selectBody(null));
     panel.querySelector(".swgm-edit-btn")?.addEventListener("click", () => {

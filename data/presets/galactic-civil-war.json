@@ -3,8 +3,8 @@
   "name": "Galactic Civil War (c. 0-4 ABY)",
   "description": "The Empire at its height. The Rebel Alliance hides in the margins, the Hutts rule their own space, and Alderaan is gone.",
   "zones": [
-    { "faction": "galactic-empire", "shape": "circle", "x": 12.5, "y": 10.5, "r": 10.6 },
-    { "faction": "hutt-cartel", "shape": "circle", "x": 18.4, "y": 12.6, "r": 1.4 }
+    { "faction": "galactic-empire", "shape": "regions", "regions": ["Deep Core", "Core Worlds", "Colonies", "Inner Rim", "Expansion Region", "Mid Rim", "Outer Rim"] },
+    { "faction": "hutt-cartel", "shape": "regions", "regions": ["Hutt Space"] }
   ],
   "control": {
     "coruscant": "galactic-empire", "chandrila": "galactic-empire", "alderaan": null, "corellia": "galactic-empire",

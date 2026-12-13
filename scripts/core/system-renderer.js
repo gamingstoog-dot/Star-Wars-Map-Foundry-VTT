@@ -1,4 +1,4 @@
-import { rng } from "./galaxy-renderer.js";
+import { rng } from "./galaxy-model.js";
 import { drawPlanet, drawDebris } from "./planet-art.js";
 
 const TAU = Math.PI * 2;

@@ -3,7 +3,7 @@
   "hyperlanes": [
     { "id": "corellian-run", "name": "Corellian Run", "points": ["coruscant", "corellia", [13.2, 12.6], "christophsis", "ryloth", "tatooine"] },
     { "id": "perlemian", "name": "Perlemian Trade Route", "points": ["coruscant", "chandrila", [12.6, 7.2], "ord-mantell", [14.2, 5.0], "yavin"] },
-    { "id": "hydian-way", "name": "Hydian Way", "points": ["mon-cala", "kessel", "lothal", "bothawui", "kamino", "eriadu", "sullust", "bespin"] },
+    { "id": "hydian-way", "name": "Hydian Way", "points": ["mon-cala", "lothal", "kessel", "bothawui", "kamino", "eriadu", "sullust", "bespin"] },
     { "id": "rimma", "name": "Rimma Trade Route", "points": ["kuat", [12.2, 13.0], "sullust", "eriadu", "dagobah", "mustafar"] },
     { "id": "corellian-trade-spine", "name": "Corellian Trade Spine", "points": ["corellia", [12.4, 13.4], "naboo", "utapau"] },
     { "id": "triellus", "name": "Triellus Trade Route", "points": ["tatooine", "geonosis", "nal-hutta"] }
@@ -180,7 +180,7 @@
       ]
     },
     {
-      "id": "lothal", "name": "Lothal", "grid": "S-12", "offset": [0.2, 0.15], "region": "Outer Rim", "sector": "Lothal",
+      "id": "lothal", "name": "Lothal", "grid": "U-7", "offset": [0.2, 0.15], "region": "Outer Rim", "sector": "Lothal",
       "summary": "A backwater farming world of plains and stone spires, turned into an industrial hub.",
       "stars": [{ "name": "Lothal", "class": "G", "color": "#fff1c7", "size": 1 }],
       "bodies": [
@@ -271,7 +271,7 @@
       ]
     },
     {
-      "id": "christophsis", "name": "Christophsis", "grid": "R-17", "offset": [0.15, 0.1], "region": "Outer Rim", "sector": "Savareen",
+      "id": "christophsis", "name": "Christophsis", "grid": "Q-16", "offset": [0.15, 0.1], "region": "Outer Rim", "sector": "Savareen",
       "summary": "A glittering world of crystal formations and crystalline cities.",
       "stars": [{ "name": "Christophsis", "class": "F", "color": "#f3f6ff", "size": 1.1 }],
       "bodies": [
@@ -296,7 +296,7 @@
       ]
     },
     {
-      "id": "sullust", "name": "Sullust", "grid": "M-17", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Sullust",
+      "id": "sullust", "name": "Sullust", "grid": "M-17", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Brema",
       "summary": "A volcanic world whose people live in vast cave cities and build starships for half the galaxy.",
       "stars": [{ "name": "Sullust", "class": "K", "color": "#ffc98f", "size": 0.9 }],
       "bodies": [
@@ -316,7 +316,7 @@
       ]
     },
     {
-      "id": "utapau", "name": "Utapau", "grid": "O-20", "offset": [0.5, 0.3], "region": "Outer Rim", "sector": "Tarabba",
+      "id": "utapau", "name": "Utapau", "grid": "N-19", "offset": [0.5, 0.3], "region": "Outer Rim", "sector": "Tarabba",
       "summary": "A windswept world whose cities are built inside vast sinkholes.",
       "stars": [{ "name": "Utapau", "class": "K", "color": "#ffca90", "size": 0.9 }],
       "bodies": [
@@ -401,7 +401,7 @@
       ]
     },
     {
-      "id": "raxus", "name": "Raxus", "grid": "K-5", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Tion Cluster",
+      "id": "raxus", "name": "Raxus", "grid": "S-5", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Tion Hegemony",
       "summary": "A planned capital world of parks and formal plazas, once the seat of the Separatist Parliament.",
       "stars": [{ "name": "Raxus", "class": "G", "color": "#fff0bf", "size": 1 }],
       "bodies": [

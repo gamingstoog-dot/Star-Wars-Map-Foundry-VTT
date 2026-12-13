@@ -3,11 +3,11 @@
   "name": "Clone Wars (c. 21 BBY)",
   "description": "The Republic and the Separatists fight across the galaxy. The Core holds for the Republic, while the Outer Rim is a patchwork of sieges.",
   "zones": [
-    { "faction": "galactic-republic", "shape": "circle", "x": 12.5, "y": 10.5, "r": 5.6 },
-    { "faction": "separatists", "shape": "circle", "x": 19.0, "y": 16.5, "r": 2.4 },
-    { "faction": "separatists", "shape": "circle", "x": 10.6, "y": 4.8, "r": 2.0 },
-    { "faction": "separatists", "shape": "circle", "x": 17.0, "y": 5.4, "r": 1.6 },
-    { "faction": "hutt-cartel", "shape": "circle", "x": 18.4, "y": 12.6, "r": 1.4 }
+    { "faction": "galactic-republic", "shape": "regions", "regions": ["Deep Core", "Core Worlds", "Colonies", "Inner Rim", "Expansion Region"] },
+    { "faction": "separatists", "shape": "circle", "x": 18.4, "y": 5.4, "r": 2.3 },
+    { "faction": "separatists", "shape": "circle", "x": 18.8, "y": 17.0, "r": 1.9 },
+    { "faction": "separatists", "shape": "circle", "x": 11.8, "y": 18.9, "r": 1.4 },
+    { "faction": "hutt-cartel", "shape": "regions", "regions": ["Hutt Space"] }
   ],
   "control": {
     "coruscant": "galactic-republic", "chandrila": "galactic-republic", "alderaan": "galactic-republic", "corellia": "galactic-republic",

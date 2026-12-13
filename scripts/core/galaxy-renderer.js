@@ -1,17 +1,5 @@
-import { GALAXY, COLUMN_LETTERS, inUnknownRegions } from "./data-store.js";
-import { buildTerritory } from "./territory.js";
-
-/** Small deterministic PRNG so the galaxy looks the same for everyone. */
-export function rng(seed) {
-  let s = seed >>> 0;
-  return () => {
-    s = (s + 0x6d2b79f5) >>> 0;
-    let t = s;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { GALAXY, COLUMN_LETTERS, REGIONS, UNKNOWN_REGIONS, rng } from "./galaxy-model.js";
+import { buildTerritory, buildRegions, regionLabelPoints } from "./overlays.js";
 
 const TEX_SCALE = 64; // texture pixels per world unit
 
@@ -21,7 +9,9 @@ export class GalaxyRenderer {
     this.cam = { x: GALAXY.center.x, y: GALAXY.center.y, scale: 30 };
     this.minScale = 20;
     this.maxScale = 520;
-    this.layers = { territory: true, hyperlanes: true, grid: true, regions: true, labels: true };
+    this.layers = { overlay: "factions", regionBorders: true, hyperlanes: true, grid: true, labels: true };
+    this._regionCache = {};
+    this.regionLabels = regionLabelPoints(store, GALAXY.center);
     this.hover = null;
     this.selected = null;
     this.flash = new Map();
@@ -143,19 +133,23 @@ export class GalaxyRenderer {
     }
     ctx.globalCompositeOperation = "source-over";
 
-    // Unknown Regions haze
+    // Unknown Regions haze, plus fade outside the charted galaxy
     const img = ctx.getImageData(0, 0, W, H);
     const d = img.data;
-    for (let py = 0; py < H; py += 1) {
+    for (let py = 0; py < H; py += 2) {
       const y = py / TEX_SCALE;
-      const edge = 4.6 + 0.9 * Math.sin(y * 0.45 + 0.6);
-      for (let px = 0; px < Math.min(W, (edge + 1.2) * TEX_SCALE); px++) {
-        const x = px / TEX_SCALE;
-        const k = Math.min(1, Math.max(0, (edge + 1.2 - x) / 1.6));
-        const i = (py * W + px) * 4;
-        d[i] *= 1 - 0.55 * k;
-        d[i + 1] *= 1 - 0.5 * k;
-        d[i + 2] *= 1 - 0.3 * k;
+      for (let px = 0; px < W; px += 2) {
+        const reg = this.store.regionAt(px / TEX_SCALE, y);
+        const k = !reg ? 0.35 : reg === REGIONS[UNKNOWN_REGIONS] ? 0.55 : 0;
+        if (!k) continue;
+        for (let oy = 0; oy < 2; oy++) {
+          for (let ox = 0; ox < 2; ox++) {
+            const i = ((py + oy) * W + px + ox) * 4;
+            d[i] *= 1 - k;
+            d[i + 1] *= 1 - k * 0.9;
+            d[i + 2] *= 1 - k * 0.6;
+          }
+        }
       }
     }
     ctx.putImageData(img, 0, 0);
@@ -208,44 +202,43 @@ export class GalaxyRenderer {
       ctx.globalAlpha = 1;
     }
 
-    if (this.layers.regions) this._drawRegions(ctx, w, h);
-    if (this.layers.territory) this._drawTerritory(ctx, w, h);
+    if (this.layers.overlay === "regions") this._drawRegionOverlay(ctx, w, h, false);
+    else if (this.layers.regionBorders) this._drawRegionOverlay(ctx, w, h, true);
+    if (this.layers.overlay === "factions") this._drawTerritory(ctx, w, h);
     if (this.layers.grid) this._drawGrid(ctx, w, h);
     if (this.layers.hyperlanes) this._drawHyperlanes(ctx, w, h);
     this._drawSystems(ctx, w, h, time);
     ctx.restore();
   }
 
-  _drawRegions(ctx, w, h) {
-    const { center } = GALAXY;
-    const [cx, cy] = this.toScreen(center.x, center.y, w, h);
+  _drawRegionOverlay(ctx, w, h, borderOnly) {
+    const key = borderOnly ? "border" : "fill";
+    this._regionCache[key] ??= buildRegions(this.store, { borderOnly });
+    const [ox, oy] = this.toScreen(0, 0, w, h);
     ctx.save();
-    ctx.setLineDash([4, 6]);
-    ctx.lineWidth = 1;
-    ctx.strokeStyle = "rgba(150,190,255,0.18)";
-    ctx.font = `600 ${Math.max(9, Math.min(13, this.cam.scale * 0.22))}px var(--swgm-font, sans-serif)`;
-    ctx.fillStyle = "rgba(170,200,255,0.42)";
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(this._regionCache[key].canvas, ox, oy, GALAXY.width * this.cam.scale, GALAXY.height * this.cam.scale);
+    // region names
+    const size = Math.max(9, Math.min(14, this.cam.scale * 0.24));
+    ctx.font = `700 ${size}px var(--swgm-font, sans-serif)`;
     ctx.textAlign = "center";
-    let prev = 0;
-    for (const reg of GALAXY.regions) {
-      const r = reg.r * this.cam.scale;
-      ctx.beginPath();
-      ctx.ellipse(cx, cy, r, r / 1.04, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      const mid = ((reg.r + prev) / 2) * this.cam.scale;
-      if (this.cam.scale * (reg.r - prev) > 26 && reg.r > 1) {
-        ctx.fillText(reg.name.toUpperCase(), cx, cy - mid / 1.04 + 4);
-      }
-      prev = reg.r;
+    ctx.textBaseline = "middle";
+    const placed = [];
+    for (const p of this.regionLabels) {
+      if (borderOnly && p.idx !== UNKNOWN_REGIONS && p.idx !== 6 && p.idx !== 5) continue;
+      const [sx, sy] = this.toScreen(p.x, p.y, w, h);
+      if (sx < -100 || sy < -20 || sx > w + 100 || sy > h + 20) continue;
+      const text = p.name.toUpperCase();
+      const tw = ctx.measureText(text).width;
+      const box = { x: sx - tw / 2, y: sy - size / 2, w: tw, h: size };
+      if (placed.some((b) => b.x < box.x + box.w && box.x < b.x + b.w && b.y < box.y + box.h && box.y < b.y + b.h)) continue;
+      placed.push(box);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(0,0,0,0.75)";
+      ctx.fillStyle = borderOnly ? "rgba(185,210,255,0.55)" : REGIONS[p.idx].color;
+      ctx.strokeText(text, sx, sy);
+      ctx.fillText(text, sx, sy);
     }
-    ctx.setLineDash([]);
-    const [ux, uy] = this.toScreen(2.6, 10.5, w, h);
-    ctx.fillStyle = "rgba(170,200,255,0.35)";
-    ctx.save();
-    ctx.translate(ux, uy);
-    ctx.rotate(-Math.PI / 2);
-    ctx.fillText("UNKNOWN REGIONS", 0, 0);
-    ctx.restore();
     ctx.restore();
   }
 
@@ -346,88 +339,145 @@ export class GalaxyRenderer {
 
   _drawSystems(ctx, w, h, time) {
     const s = this.cam.scale;
-    const showAllLabels = this.layers.labels && s > 26;
-    ctx.save();
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    const placed = [];
+    const store = this.store;
+    const gm = store.isGM;
+    const showFactions = this.layers.overlay === "factions";
+    const minorAlpha = Math.min(1, 0.35 + s / 120);
+    const minorLabels = this.layers.labels && s > 150;
+    const majorLabels = this.layers.labels && s > 26;
     const labels = [];
-    for (const sys of this.store.systems) {
+    ctx.save();
+
+    // catalogue systems: small dots, more visible as you zoom in
+    const dot = s < 40 ? 1.2 : s < 120 ? 1.8 : 2.6;
+    for (const sys of store.systems) {
+      if (!sys.minor) continue;
+      const [sx, sy] = this.toScreen(sys.x, sys.y, w, h);
+      if (sx < -10 || sy < -10 || sx > w + 10 || sy > h + 10) continue;
+      const hidden = store.isHidden(sys.id);
+      if (hidden && !gm) continue;
+      const isHover = this.hover === sys.id;
+      const isSel = this.selected === sys.id;
+      ctx.globalAlpha = hidden ? 0.45 : minorAlpha;
+      ctx.fillStyle = isHover ? "#ffe9a8" : hidden ? "#8a93b0" : "#d8e2ff";
+      ctx.beginPath();
+      ctx.arc(sx, sy, isHover ? dot + 1.5 : dot, 0, Math.PI * 2);
+      ctx.fill();
+      if (hidden && s > 60) {
+        ctx.globalAlpha = 0.7;
+        ctx.setLineDash([2, 2]);
+        ctx.strokeStyle = "#ff9d7a";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(sx, sy, dot + 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      if (isSel) this._selectionRing(ctx, sx, sy, dot + 4, time);
+      if (minorLabels || isHover || isSel) labels.push({ sys, sx, sy, r: dot, priority: isHover || isSel ? 2 : 0, hidden });
+    }
+    ctx.globalAlpha = 1;
+
+    // detailed systems: glowing stars with a faction ring
+    for (const sys of store.detailedSystems) {
       const [sx, sy] = this.toScreen(sys.x, sys.y, w, h);
       if (sx < -40 || sy < -40 || sx > w + 40 || sy > h + 40) continue;
-      const faction = this.store.faction(this.store.controlOf(sys.id));
+      const hidden = store.isHidden(sys.id);
+      if (hidden && !gm) continue;
       const isHover = this.hover === sys.id;
       const isSel = this.selected === sys.id;
       const r = Math.max(2.5, Math.min(6, s / 22)) * (isHover ? 1.35 : 1);
-
-      // faction ring
-      if (faction && this.layers.territory) {
+      const faction = showFactions ? store.faction(store.controlOf(sys.id)) : null;
+      ctx.globalAlpha = hidden ? 0.5 : 1;
+      if (faction) {
         ctx.beginPath();
         ctx.arc(sx, sy, r + 3, 0, Math.PI * 2);
         ctx.strokeStyle = faction.color;
         ctx.lineWidth = 2;
         ctx.stroke();
       }
-      // star
       const glow = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 3);
-      const col = sys.stars[0]?.color ?? "#ffffff";
       glow.addColorStop(0, "#ffffff");
-      glow.addColorStop(0.3, col);
+      glow.addColorStop(0.3, sys.stars[0]?.color ?? "#ffffff");
       glow.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(sx, sy, r * 3, 0, Math.PI * 2);
       ctx.fill();
-
-      const flashT = this.flash.get(sys.id);
-      if (flashT !== undefined) {
-        const k = (time - flashT) / 900;
-        if (k >= 1) this.flash.delete(sys.id);
-        else {
-          ctx.beginPath();
-          ctx.arc(sx, sy, r + 4 + k * 26, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(255,255,255,${1 - k})`;
-          ctx.lineWidth = 2;
-          ctx.stroke();
-        }
-      }
-      if (isSel) {
-        const pulse = (Math.sin(time / 300) + 1) / 2;
-        ctx.beginPath();
-        ctx.arc(sx, sy, r + 7 + pulse * 3, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(255,230,140,0.9)";
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-
-      if (showAllLabels || isHover || isSel) labels.push({ sys, sx, sy, r, priority: isHover || isSel });
+      ctx.globalAlpha = 1;
+      if (isSel) this._selectionRing(ctx, sx, sy, r + 7, time);
+      if (majorLabels || isHover || isSel) labels.push({ sys, sx, sy, r, priority: isHover || isSel ? 2 : 1, hidden });
     }
-    // labels last, skipping any that would collide with one already drawn
+
+    // flashes after painting
+    for (const [id, t0] of this.flash) {
+      const sys = store.system(id);
+      const k = (time - t0) / 900;
+      if (!sys || k >= 1) {
+        this.flash.delete(id);
+        continue;
+      }
+      const [sx, sy] = this.toScreen(sys.x, sys.y, w, h);
+      ctx.beginPath();
+      ctx.arc(sx, sy, 6 + k * 26, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(255,255,255,${1 - k})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
+    // labels last, highest priority first, skipping any that would collide
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
     labels.sort((a, b) => b.priority - a.priority);
-    for (const { sys, sx, sy, r, priority } of labels) {
+    const placed = [];
+    for (const { sys, sx, sy, r, priority, hidden } of labels) {
       const isHover = this.hover === sys.id;
-      const size = Math.max(10, Math.min(14, s / 9));
-      ctx.font = `${isHover ? 700 : 600} ${size}px var(--swgm-font, sans-serif)`;
-      const tw = ctx.measureText(sys.name).width;
+      const size = sys.minor ? Math.max(9, Math.min(12, s / 22)) : Math.max(10, Math.min(14, s / 9));
+      ctx.font = `${isHover || !sys.minor ? 700 : 500} ${size}px var(--swgm-font, sans-serif)`;
+      const text = hidden ? `${sys.name} (hidden)` : sys.name;
+      const tw = ctx.measureText(text).width;
       const box = { x: sx - tw / 2 - 2, y: sy + r + 4, w: tw + 4, h: size + 2 };
-      if (!priority && placed.some((b) => b.x < box.x + box.w && box.x < b.x + b.w && b.y < box.y + box.h && box.y < b.y + b.h)) continue;
+      if (priority < 2 && placed.some((b) => b.x < box.x + box.w && box.x < b.x + b.w && b.y < box.y + box.h && box.y < b.y + b.h)) continue;
       placed.push(box);
       ctx.lineWidth = 3;
       ctx.strokeStyle = "rgba(0,0,0,0.85)";
-      ctx.strokeText(sys.name, sx, sy + r + 5);
-      ctx.fillStyle = isHover ? "#ffe9a8" : "#e6ecff";
-      ctx.fillText(sys.name, sx, sy + r + 5);
+      ctx.strokeText(text, sx, sy + r + 5);
+      ctx.fillStyle = isHover ? "#ffe9a8" : hidden ? "#ffb39a" : sys.minor ? "#b9c6e6" : "#eef2ff";
+      ctx.fillText(text, sx, sy + r + 5);
     }
     ctx.restore();
   }
 
+  _selectionRing(ctx, sx, sy, r, time) {
+    const pulse = (Math.sin(time / 300) + 1) / 2;
+    ctx.beginPath();
+    ctx.arc(sx, sy, r + pulse * 3, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,230,140,0.9)";
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+  }
+
+  /** Detailed systems win within 14px; catalogue systems need a closer hit and some zoom. */
   hitTest(sx, sy, w, h, radius = 14) {
+    const store = this.store;
     let best = null;
     let bestD = radius;
-    for (const sys of this.store.systems) {
+    for (const sys of store.detailedSystems) {
+      if (!store.canSee(sys.id)) continue;
       const [x, y] = this.toScreen(sys.x, sys.y, w, h);
       const d = Math.hypot(x - sx, y - sy);
       if (d < bestD) {
+        bestD = d;
+        best = sys;
+      }
+    }
+    if (best || this.cam.scale < 45) return best;
+    bestD = Math.min(radius, 9);
+    for (const sys of store.systems) {
+      if (!sys.minor) continue;
+      const [x, y] = this.toScreen(sys.x, sys.y, w, h);
+      const d = Math.hypot(x - sx, y - sy);
+      if (d < bestD && store.canSee(sys.id)) {
         bestD = d;
         best = sys;
       }
