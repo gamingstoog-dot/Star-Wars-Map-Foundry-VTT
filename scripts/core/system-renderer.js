@@ -1,5 +1,5 @@
 import { rng } from "./galaxy-model.js";
-import { drawPlanet, drawDebris } from "./planet-art.js";
+import { drawPlanet, drawDebris, drawPartyMarker } from "./planet-art.js";
 
 const TAU = Math.PI * 2;
 
@@ -204,6 +204,12 @@ export class SystemRenderer {
 
       if (this.selected === b.id || this.hover === b.id) this._highlight(ctx, x, y, pr, time);
       this._label(ctx, b.name, x, y + pr + 5, 12, this.hover === b.id ? "#ffe9a8" : "#e6ecff");
+    }
+    const party = this.store.party;
+    if (party?.systemId === this.system.id) {
+      const at = party.bodyId && this._positions.find((p) => p.id === party.bodyId);
+      if (at) drawPartyMarker(ctx, at.x, at.y, at.r, time);
+      else drawPartyMarker(ctx, cx, cy, starR, time);
     }
     ctx.restore();
   }

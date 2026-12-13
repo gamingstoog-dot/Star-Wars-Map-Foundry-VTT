@@ -305,3 +305,179 @@ export function generateSystemDetail(sys) {
   }
   return { ...sys, stars, bodies, belts: rand() < 0.25 ? [{ name: "Asteroid belt", inner: a * 0.55, outer: a * 0.66 }] : [], generated: true };
 }
+
+/* ================= hyperlane routing ================= */
+
+/**
+ * Turn a lane's waypoints into a route that actually runs through systems.
+ * Grid-point waypoints snap to a system nearby, and systems lying almost on a
+ * straight leg are threaded onto it, so the drawn lane passes through the
+ * dots it crosses instead of missing them by a hair.
+ */
+export function routeLane(points, systemById, allSystems, buckets = null) {
+  const index = buckets ?? bucketIndex(allSystems);
+  const way = [];
+  for (const p of points) {
+    if (Array.isArray(p)) {
+      const snap = nearest(index, p[0], p[1], 0.35);
+      way.push(snap ?? { x: p[0], y: p[1] });
+    } else {
+      const s = systemById.get(p);
+      if (s) way.push(s);
+    }
+  }
+  untangle(way);
+  const route = [];
+  const used = new Set();
+  for (let i = 0; i < way.length; i++) {
+    const a = way[i];
+    if (!route.length || route[route.length - 1] !== a) route.push(a);
+    if (a.id) used.add(a.id);
+    const b = way[i + 1];
+    if (!b) break;
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy;
+    const len = Math.sqrt(len2);
+    if (len < 0.05) continue;
+    const tol = 0.06;
+    const between = [];
+    const x0 = Math.floor(Math.min(a.x, b.x) - 1);
+    const x1 = Math.floor(Math.max(a.x, b.x) + 1);
+    const y0 = Math.floor(Math.min(a.y, b.y) - 1);
+    const y1 = Math.floor(Math.max(a.y, b.y) + 1);
+    for (let gy = y0; gy <= y1; gy++) {
+      for (let gx = x0; gx <= x1; gx++) {
+        for (const s of index.get(`${gx},${gy}`) ?? []) {
+          if (s === a || s === b || used.has(s.id)) continue;
+          const t = ((s.x - a.x) * dx + (s.y - a.y) * dy) / len2;
+          if (t <= 0.04 || t >= 0.96) continue;
+          const off = Math.abs((s.x - a.x) * dy - (s.y - a.y) * dx) / len;
+          if (off < tol) between.push({ s, t });
+        }
+      }
+    }
+    between.sort((p, q) => p.t - q.t);
+    let lastT = 0;
+    for (const { s, t } of between) {
+      if ((t - lastT) * len < 0.25) continue; // keep the line from jittering through clumps
+      route.push(s);
+      used.add(s.id);
+      lastT = t;
+    }
+  }
+  return route;
+}
+
+/**
+ * Lane waypoints come from lore, but catalogue positions are only accurate to
+ * a grid square, so listed stops can make a route double back on itself.
+ * Reorder the inner stops (2-opt, endpoints fixed) so the route runs straight.
+ */
+function untangle(way) {
+  const d = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  let improved = true;
+  for (let pass = 0; improved && pass < 20; pass++) {
+    improved = false;
+    for (let i = 0; i < way.length - 3; i++) {
+      for (let j = i + 2; j < way.length - 1; j++) {
+        const before = d(way[i], way[i + 1]) + d(way[j], way[j + 1]);
+        const after = d(way[i], way[j]) + d(way[i + 1], way[j + 1]);
+        if (after < before - 1e-6) {
+          way.splice(i + 1, j - i, ...way.slice(i + 1, j + 1).reverse());
+          improved = true;
+        }
+      }
+    }
+    // an open route may also start or end at a different stop
+    const n = way.length;
+    for (let j = 1; j < n - 1; j++) {
+      if (d(way[0], way[j + 1]) < d(way[j], way[j + 1]) - 1e-6) {
+        way.splice(0, j + 1, ...way.slice(0, j + 1).reverse());
+        improved = true;
+      }
+      if (d(way[j - 1], way[n - 1]) < d(way[j - 1], way[j]) - 1e-6) {
+        way.splice(j, n - j, ...way.slice(j).reverse());
+        improved = true;
+      }
+    }
+  }
+  return way;
+}
+
+/**
+ * Smooth screen-space path through every point (centripetal Catmull-Rom),
+ * which never overshoots into loops the way midpoint curves can.
+ */
+export function traceSpline(ctx, pts) {
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  if (pts.length === 2) {
+    ctx.lineTo(pts[1][0], pts[1][1]);
+    return;
+  }
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] ?? pts[i];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2] ?? p2;
+    const d1 = Math.sqrt(Math.hypot(p1[0] - p0[0], p1[1] - p0[1])) || 1e-4;
+    const d2 = Math.sqrt(Math.hypot(p2[0] - p1[0], p2[1] - p1[1])) || 1e-4;
+    const d3 = Math.sqrt(Math.hypot(p3[0] - p2[0], p3[1] - p2[1])) || 1e-4;
+    const c1 = (k) => (d1 * d1 * p2[k] - d2 * d2 * p0[k] + (2 * d1 * d1 + 3 * d1 * d2 + d2 * d2) * p1[k]) / (3 * d1 * (d1 + d2));
+    const c2 = (k) => (d3 * d3 * p1[k] - d2 * d2 * p3[k] + (2 * d3 * d3 + 3 * d3 * d2 + d2 * d2) * p2[k]) / (3 * d3 * (d3 + d2));
+    const first = p0 === p1;
+    const last = p3 === p2;
+    const ax = first ? p1[0] + (p2[0] - p1[0]) / 3 : c1(0);
+    const ay = first ? p1[1] + (p2[1] - p1[1]) / 3 : c1(1);
+    const bx = last ? p2[0] - (p2[0] - p1[0]) / 3 : c2(0);
+    const by = last ? p2[1] - (p2[1] - p1[1]) / 3 : c2(1);
+    ctx.bezierCurveTo(ax, ay, bx, by, p2[0], p2[1]);
+  }
+}
+
+/**
+ * Local routes: a sparse, deterministic network linking each system to its
+ * natural neighbours (a relative neighbourhood graph capped at 1.1 squares),
+ * standing in for the countless unnamed lanes shown at close zoom.
+ */
+export function buildLocalRoutes(systems, maxLen = 1.1) {
+  const index = bucketIndex(systems);
+  const K = 7;
+  const near = new Map();
+  for (const s of systems) {
+    const list = [];
+    const cx = Math.floor(s.x);
+    const cy = Math.floor(s.y);
+    for (let gy = cy - 2; gy <= cy + 2; gy++) {
+      for (let gx = cx - 2; gx <= cx + 2; gx++) {
+        for (const o of index.get(`${gx},${gy}`) ?? []) {
+          if (o === s) continue;
+          const d = Math.hypot(o.x - s.x, o.y - s.y);
+          if (d <= maxLen) list.push([o, d]);
+        }
+      }
+    }
+    list.sort((p, q) => p[1] - q[1]);
+    near.set(s, list.slice(0, K));
+  }
+  const edges = [];
+  const seen = new Set();
+  const dist = (p, q) => Math.hypot(p.x - q.x, p.y - q.y);
+  for (const s of systems) {
+    for (const [o, d] of near.get(s)) {
+      const key = s.id < o.id ? `${s.id}|${o.id}` : `${o.id}|${s.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      let blocked = false;
+      for (const [c] of [...near.get(s), ...near.get(o)]) {
+        if (c === s || c === o) continue;
+        if (Math.max(dist(s, c), dist(o, c)) < d) {
+          blocked = true;
+          break;
+        }
+      }
+      if (!blocked) edges.push([s, o]);
+    }
+  }
+  return edges;
+}

@@ -8,6 +8,8 @@
  *   showHooksToPlayers: boolean
  *   loadState(): object            saved GM state (may be empty)
  *   saveState(state): Promise
+ *   listScenes?(): [{id, name, active}]   optional: scenes the GM can attach
+ *   viewScene?(id), activateScene?(id)    optional: open / activate a scene
  */
 import {
   REGIONS,
@@ -18,7 +20,9 @@ import {
   buildRegionMap,
   buildOwnerMap,
   rasterAt,
-  generateSystemDetail
+  generateSystemDetail,
+  routeLane,
+  buildLocalRoutes
 } from "./galaxy-model.js";
 import { generateHooks } from "./hook-generator.js";
 
@@ -93,6 +97,7 @@ export class DataStore {
     this.detailedSystems = detailed;
     this.systemById = new Map(this.systems.map((s) => [s.id, s]));
     this.regionMap = buildRegionMap(this.systems);
+    for (const lane of this.hyperlanes) lane.route = routeLane(lane.points, this.systemById, this.systems);
 
     const presets = await Promise.all(presetIndex.presets.map((id) => get(`data/presets/${id}.json`)));
     for (const p of presets) this.presets[p.id] = p;
@@ -152,6 +157,7 @@ export class DataStore {
     this.state.visibility ??= {};
     this.state.factionEdits ??= {};
     this.state.removedFactions ??= [];
+    this.state.scenes ??= {};
     if (!this.presets[this.state.activePreset]) this.state.activePreset = this.defaultPreset;
     const removed = new Set(this.state.removedFactions);
     this.factions = [
@@ -371,7 +377,7 @@ export class DataStore {
         region: sys.region,
         faction: info.faction,
         rivals: this.rivalsNear(sys.id),
-        lanes: this.hyperlanes.filter((l) => l.points.includes(sys.id)).map((l) => l.name),
+        lanes: this.lanesThrough(sys.id).map((l) => l.name),
         features: info.features,
         destroyed: info.destroyed,
         isMoon: !!info.parent,
@@ -426,6 +432,66 @@ export class DataStore {
   }
 
   /* ---------------- GM edits ---------------- */
+
+  /* ---------- hyperlanes ---------- */
+
+  /** Named lanes whose route runs through a system. */
+  lanesThrough(systemId) {
+    return this.hyperlanes.filter((l) => (l.route ?? []).some((p) => p.id === systemId));
+  }
+
+  /** Unnamed local routes between neighbouring systems, built on first use. */
+  get localRoutes() {
+    this._localRoutes ??= buildLocalRoutes(this.systems);
+    return this._localRoutes;
+  }
+
+  /* ---------- scenes and the party ---------- */
+
+  get hasScenes() {
+    return typeof this.adapter.listScenes === "function";
+  }
+
+  listScenes() {
+    return this.hasScenes ? this.adapter.listScenes() ?? [] : [];
+  }
+
+  /** Scenes attached to a system or planet id, with names resolved where possible. */
+  scenesFor(targetId) {
+    const known = new Map(this.listScenes().map((sc) => [sc.id, sc]));
+    return (this.state.scenes?.[targetId] ?? []).map((sc) => ({ ...sc, ...(known.get(sc.id) ?? {}), missing: this.hasScenes && !known.has(sc.id) }));
+  }
+
+  async attachScene(targetId, scene) {
+    this._requireGM();
+    const list = (this.state.scenes[targetId] ??= []);
+    if (list.some((x) => x.id === scene.id)) return;
+    list.push({ id: scene.id, name: scene.name });
+    await this._commit();
+  }
+
+  async detachScene(targetId, sceneId) {
+    this._requireGM();
+    const list = (this.state.scenes[targetId] ?? []).filter((x) => x.id !== sceneId);
+    if (list.length) this.state.scenes[targetId] = list;
+    else delete this.state.scenes[targetId];
+    await this._commit();
+  }
+
+  /** Where the party is: { systemId, bodyId|null } or null. Players only see it if they can see the system. */
+  get party() {
+    const p = this.state.party;
+    if (!p?.systemId || !this.system(p.systemId)) return null;
+    if (!this.canSee(p.systemId)) return null;
+    return p;
+  }
+
+  async setParty(systemId, bodyId = null) {
+    this._requireGM();
+    if (systemId) this.state.party = { systemId, bodyId: bodyId ?? null };
+    else delete this.state.party;
+    await this._commit();
+  }
 
   _requireGM() {
     if (!this.isGM) throw new Error("Galaxy map: only the GM can change the map.");

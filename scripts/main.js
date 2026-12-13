@@ -26,6 +26,17 @@ const adapter = {
   },
   saveState(state) {
     return game.settings.set(MODULE_ID, "state", state);
+  },
+  listScenes() {
+    return (game.scenes?.contents ?? [])
+      .map((s) => ({ id: s.id, name: s.name, active: s.active }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  },
+  viewScene(id) {
+    return game.scenes?.get(id)?.view();
+  },
+  activateScene(id) {
+    return game.scenes?.get(id)?.activate();
   }
 };
 
@@ -115,6 +126,8 @@ Hooks.once("ready", () => {
   });
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = { open, close, toggle, showToPlayers, getStore };
+  // keep scene names and "active" tags in the map current
+  for (const hook of ["createScene", "updateScene", "deleteScene"]) Hooks.on(hook, () => store?._changed());
 });
 
 Hooks.on("getSceneControlButtons", (controls) => {

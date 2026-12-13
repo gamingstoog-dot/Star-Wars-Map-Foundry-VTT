@@ -123,6 +123,7 @@ export class GalaxyMapWindow {
             <button type="button" class="swgm-icon-btn" data-zoom="in" title="Zoom in">+</button>
             <button type="button" class="swgm-icon-btn" data-zoom="out" title="Zoom out">−</button>
             <button type="button" class="swgm-icon-btn" data-zoom="home" title="Reset view">⌂</button>
+            <button type="button" class="swgm-icon-btn swgm-goto-party" title="Go to the party" hidden>⚑</button>
           </div>
           <div class="swgm-time" hidden>
             <button type="button" class="swgm-icon-btn swgm-play" title="Pause / play">❚❚</button>
@@ -154,6 +155,7 @@ export class GalaxyMapWindow {
     el.querySelector(".swgm-close")?.addEventListener("click", () => this.close());
     el.querySelector(".swgm-max")?.addEventListener("click", () => el.classList.toggle("swgm-maximised"));
     el.querySelector(".swgm-share")?.addEventListener("click", () => this.options.onShare?.(this.viewState()));
+    el.querySelector(".swgm-goto-party")?.addEventListener("click", () => this.gotoParty());
     if (!this.options.embedded) {
       this._makeDraggable(el.querySelector(".swgm-titlebar"));
       this._makeResizable(el.querySelector(".swgm-resize"));
@@ -533,7 +535,19 @@ export class GalaxyMapWindow {
 
   /* ================= HUD ================= */
 
+  /** Fly to wherever the GM has put the party. */
+  gotoParty() {
+    const p = this.store.party;
+    if (!p) return;
+    if (this.mode === "system" && this.system.system.id === p.systemId) return this.selectBody(p.bodyId ?? null);
+    this.enterSystem(p.systemId, p.bodyId ?? null);
+  }
+
   _renderHud() {
+    const partyBtn = this.el.querySelector(".swgm-goto-party");
+    const party = this.store.party;
+    partyBtn.hidden = !party;
+    if (party) partyBtn.title = `Go to the party (${this._placeName(party)})`;
     const crumbs = this.el.querySelector(".swgm-crumbs");
     const time = this.el.querySelector(".swgm-time");
     if (this.mode === "galaxy") {
@@ -664,6 +678,7 @@ export class GalaxyMapWindow {
             ["regionBorders", "Region borders"],
             ["hyperlanes", "Major hyperlanes"],
             ["minorLanes", "Minor hyperlanes"],
+            ["localLanes", "Local routes (close zoom)"],
             ["grid", "Grid"],
             ["labels", "Labels"]
           ]
@@ -940,7 +955,9 @@ export class GalaxyMapWindow {
         <h3>Bodies</h3>
         <ul class="swgm-bodies">${sys.bodies.map((b) => bodyItem(b)).join("")}</ul>
         ${sys.belts.length ? `<div class="swgm-meta">${sys.belts.map((b) => esc(b.name)).join(", ")}</div>` : ""}
-      </section>`;
+      </section>
+      ${this._scenesSection(sys.id, null)}`;
+    this._bindScenes(panel, sys.id, null);
     panel.querySelectorAll("[data-body]").forEach((b) => b.addEventListener("click", () => this.selectBody(b.dataset.body)));
     panel.querySelector(".swgm-control")?.addEventListener("change", (ev) => s.setControl(sys.id, ev.target.value || null));
     panel.querySelector(".swgm-revert-control")?.addEventListener("click", () => s.clearControlEdit(sys.id));
@@ -1030,8 +1047,10 @@ export class GalaxyMapWindow {
           : ""
       }
       ${gm && info.gmNotes ? `<section class="swgm-section"><h3>GM notes <small class="swgm-gm-tag">GM only</small></h3><p>${esc(info.gmNotes)}</p></section>` : ""}
+      ${this._scenesSection(bodyId, info)}
       ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit planet</button></section>` : ""}`;
 
+    this._bindScenes(panel, bodyId, info);
     panel.querySelector(".swgm-back").addEventListener("click", () => this.selectBody(null));
     panel.querySelector(".swgm-reroll")?.addEventListener("click", () => {
       this._hookSeeds[bodyId] = (this._hookSeeds[bodyId] ?? 0) + 1;
@@ -1043,6 +1062,108 @@ export class GalaxyMapWindow {
     panel.querySelector(".swgm-edit-btn")?.addEventListener("click", () => {
       this.editing = true;
       this._renderSidebar();
+    });
+  }
+
+  /* ================= scenes and party ================= */
+
+  _placeName(p) {
+    const sys = this.store.system(p.systemId);
+    const body = p.bodyId ? this.store.planetInfo(p.bodyId) : null;
+    return body ? `${body.name}, ${sys?.name ?? ""} system` : `${sys?.name ?? "?"} system`;
+  }
+
+  /** Party location and attached Foundry scenes for a system (info = null) or a planet. */
+  _scenesSection(targetId, info) {
+    const s = this.store;
+    const gm = s.isGM;
+    const sys = this.system.system;
+    const bodyId = info ? targetId : null;
+    const party = s.party;
+    const here = party && party.systemId === sys.id && (info ? party.bodyId === bodyId : !party.bodyId);
+    const inSystem = party && party.systemId === sys.id && !here && !info && party.bodyId;
+    const partyHtml = here
+      ? `<p class="swgm-party-here">⚑ The party is ${info ? "on" : "in"} ${esc(info?.name ?? `the ${sys.name} system`)}.</p>`
+      : inSystem
+        ? `<p class="swgm-party-here">⚑ The party is on <button type="button" class="swgm-link" data-body="${esc(party.bodyId)}">${esc(s.planetInfo(party.bodyId)?.name ?? "a world here")}</button>.</p>`
+        : "";
+    if (!gm) return partyHtml ? `<section class="swgm-section">${partyHtml}</section>` : "";
+
+    const attached = s.scenesFor(targetId);
+    const available = s.listScenes().filter((sc) => !attached.some((a) => a.id === sc.id));
+    return `
+      <section class="swgm-section swgm-scenes" data-target="${esc(targetId)}">
+        <h3>Party &amp; scenes <small class="swgm-gm-tag">GM only</small></h3>
+        ${partyHtml}
+        <div class="swgm-row">
+          ${here
+            ? `<button type="button" class="swgm-btn swgm-party-clear">Clear party location</button>`
+            : `<button type="button" class="swgm-btn swgm-party-set">⚑ Party is ${info ? "on this world" : "in this system"}</button>`}
+        </div>
+        ${attached.length
+          ? `<ul class="swgm-scene-list">${attached
+              .map(
+                (sc) => `<li data-scene="${esc(sc.id)}">
+                  <span class="swgm-scene-name">${esc(sc.name)}${sc.missing ? ` <small>(deleted)</small>` : sc.active ? ` <small class="swgm-tag">active</small>` : ""}</span>
+                  ${sc.missing ? "" : `<button type="button" class="swgm-link swgm-scene-view" title="Open this scene for you only">View</button>
+                  <button type="button" class="swgm-link swgm-scene-activate" title="Activate for everyone and move the party marker here">Activate</button>`}
+                  <button type="button" class="swgm-link swgm-scene-remove" title="Detach this scene">✕</button>
+                </li>`
+              )
+              .join("")}</ul>`
+          : `<p class="swgm-muted">No scenes attached yet.</p>`}
+        ${s.hasScenes
+          ? `<select class="swgm-scene-pick"><option value="">Attach a scene…</option>${available
+              .map((sc) => `<option value="${esc(sc.id)}">${esc(sc.name)}</option>`)
+              .join("")}</select>
+             <p class="swgm-muted swgm-drop-hint">Or drag a scene from the Scenes directory onto this box.</p>`
+          : `<p class="swgm-muted">Scenes can be attached when the map runs inside Foundry.</p>`}
+      </section>`;
+  }
+
+  _bindScenes(panel, targetId, info) {
+    const s = this.store;
+    const sysId = this.system.system.id;
+    const bodyId = info ? targetId : null;
+    panel.querySelectorAll(".swgm-party-here [data-body]").forEach((b) => b.addEventListener("click", () => this.selectBody(b.dataset.body)));
+    const box = panel.querySelector(".swgm-scenes");
+    if (!box) return;
+    const find = (id) => s.listScenes().find((sc) => sc.id === id);
+    box.querySelector(".swgm-party-set")?.addEventListener("click", () => s.setParty(sysId, bodyId));
+    box.querySelector(".swgm-party-clear")?.addEventListener("click", () => s.setParty(null));
+    box.querySelector(".swgm-scene-pick")?.addEventListener("change", (ev) => {
+      const sc = find(ev.target.value);
+      if (sc) s.attachScene(targetId, sc);
+    });
+    box.querySelectorAll("[data-scene]").forEach((li) => {
+      const id = li.dataset.scene;
+      li.querySelector(".swgm-scene-view")?.addEventListener("click", () => s.adapter.viewScene?.(id));
+      li.querySelector(".swgm-scene-activate")?.addEventListener("click", async () => {
+        await s.adapter.activateScene?.(id);
+        await s.setParty(sysId, bodyId);
+      });
+      li.querySelector(".swgm-scene-remove")?.addEventListener("click", () => s.detachScene(targetId, id));
+    });
+    // accept scenes dragged from Foundry's Scenes directory
+    box.addEventListener("dragover", (ev) => {
+      ev.preventDefault();
+      box.classList.add("swgm-drop");
+    });
+    box.addEventListener("dragleave", () => box.classList.remove("swgm-drop"));
+    box.addEventListener("drop", (ev) => {
+      ev.preventDefault();
+      box.classList.remove("swgm-drop");
+      let data = null;
+      try {
+        data = JSON.parse(ev.dataTransfer.getData("text/plain"));
+      } catch {
+        return;
+      }
+      if (data?.type !== "Scene") return;
+      const id = data.id ?? String(data.uuid ?? "").split(".").pop();
+      const sc = find(id);
+      if (sc) s.attachScene(targetId, sc);
+      else this._notify("That scene could not be found in this world.", "error");
     });
   }
 

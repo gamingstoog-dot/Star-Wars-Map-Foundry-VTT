@@ -1,5 +1,6 @@
-import { GALAXY, COLUMN_LETTERS, REGIONS, UNKNOWN_REGIONS, rng } from "./galaxy-model.js";
+import { GALAXY, COLUMN_LETTERS, REGIONS, UNKNOWN_REGIONS, rng, traceSpline } from "./galaxy-model.js";
 import { buildTerritory, buildRegions, regionLabelPoints } from "./overlays.js";
+import { drawPartyMarker } from "./planet-art.js";
 
 const TEX_SCALE = 64; // texture pixels per world unit
 
@@ -9,7 +10,7 @@ export class GalaxyRenderer {
     this.cam = { x: GALAXY.center.x, y: GALAXY.center.y, scale: 30 };
     this.minScale = 20;
     this.maxScale = 520;
-    this.layers = { overlay: "factions", regionBorders: true, hyperlanes: true, minorLanes: true, grid: true, labels: true };
+    this.layers = { overlay: "factions", regionBorders: true, hyperlanes: true, minorLanes: true, localLanes: true, grid: true, labels: true };
     this._regionCache = {};
     this.regionLabels = regionLabelPoints(store, GALAXY.center);
     this.hover = null;
@@ -293,11 +294,33 @@ export class GalaxyRenderer {
 
   _drawHyperlanes(ctx, w, h) {
     const store = this.store;
-    const tiers = [
-      ["minor", this.layers.minorLanes, "rgba(120,200,255,0.28)", Math.max(0.8, Math.min(1.5, this.cam.scale / 70)), 0],
-      ["major", this.layers.hyperlanes, "rgba(120,210,255,0.55)", Math.max(1.2, Math.min(2.8, this.cam.scale / 36)), 6]
-    ];
+    const gm = store.isGM;
+    const scale = this.cam.scale;
     ctx.save();
+    // unnamed local routes fade in as you zoom towards individual systems
+    if (this.layers.localLanes && scale >= 70) {
+      ctx.globalAlpha = Math.min(1, (scale - 70) / 60);
+      ctx.strokeStyle = "rgba(160,200,255,0.42)";
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      const pad = 20;
+      for (const [a, b] of store.localRoutes) {
+        if (!gm && (store.isHidden(a.id) || store.isHidden(b.id))) continue;
+        const [ax, ay] = this.toScreen(a.x, a.y, w, h);
+        const [bx, by] = this.toScreen(b.x, b.y, w, h);
+        if ((ax < -pad && bx < -pad) || (ax > w + pad && bx > w + pad) || (ay < -pad && by < -pad) || (ay > h + pad && by > h + pad)) continue;
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+    }
+    const tiers = [
+      ["minor", this.layers.minorLanes, "rgba(120,200,255,0.32)", Math.max(0.8, Math.min(1.6, scale / 70)), 0],
+      ["major", this.layers.hyperlanes, "rgba(120,210,255,0.55)", Math.max(1.2, Math.min(2.8, scale / 36)), 6]
+    ];
     for (const [tier, on, color, width, blur] of tiers) {
       if (!on) continue;
       ctx.lineWidth = width;
@@ -306,20 +329,13 @@ export class GalaxyRenderer {
       ctx.shadowBlur = blur;
       for (const lane of store.hyperlanes) {
         if ((lane.tier ?? "major") !== tier) continue;
-        const pts = lane.points
-          .map((p) => (Array.isArray(p) ? { x: p[0], y: p[1] } : store.system(p)))
-          .filter((p) => p && (Array.isArray(p) || !p.id || store.canSee(p.id)))
+        const pts = (lane.route ?? [])
+          .filter((p) => !p.id || store.canSee(p.id))
           .map((p) => this.toScreen(p.x, p.y, w, h));
         lane._screen = pts;
         if (pts.length < 2) continue;
         ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length - 1; i++) {
-          const mx = (pts[i][0] + pts[i + 1][0]) / 2;
-          const my = (pts[i][1] + pts[i + 1][1]) / 2;
-          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
-        }
-        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+        traceSpline(ctx, pts);
         ctx.stroke();
       }
     }
@@ -334,7 +350,22 @@ export class GalaxyRenderer {
         if (!pts || pts.length < 2) continue;
         ctx.fillStyle = major ? "rgba(140,215,255,0.75)" : "rgba(140,200,240,0.55)";
         ctx.font = `italic ${major ? 11 : 10}px var(--swgm-font, sans-serif)`;
-        const i = Math.floor((pts.length - 1) / 2);
+        // label the longest leg that is on screen, so it sits along the line
+        let i = -1;
+        let best = 0;
+        for (let k = 0; k < pts.length - 1; k++) {
+          const mx = (pts[k][0] + pts[k + 1][0]) / 2;
+          const my = (pts[k][1] + pts[k + 1][1]) / 2;
+          if (mx < 40 || my < 20 || mx > w - 40 || my > h - 20) continue;
+          const len = Math.hypot(pts[k + 1][0] - pts[k][0], pts[k + 1][1] - pts[k][1]);
+          if (len > best) {
+            best = len;
+            i = k;
+          }
+        }
+        if (i < 0) continue;
+        ctx.font = `italic ${major ? 11 : 10}px var(--swgm-font, sans-serif)`;
+        if (best < ctx.measureText(lane.name).width + 16) continue;
         const [x1, y1] = pts[i];
         const [x2, y2] = pts[i + 1];
         ctx.save();
@@ -419,6 +450,14 @@ export class GalaxyRenderer {
       ctx.globalAlpha = 1;
       if (isSel) this._selectionRing(ctx, sx, sy, r + 7, time);
       if (majorLabels || isHover || isSel) labels.push({ sys, sx, sy, r, priority: isHover || isSel ? 2 : 1, hidden });
+    }
+
+    // where the party is
+    const party = store.party;
+    const psys = party && store.system(party.systemId);
+    if (psys) {
+      const [px, py] = this.toScreen(psys.x, psys.y, w, h);
+      if (px > -30 && py > -30 && px < w + 30 && py < h + 30) drawPartyMarker(ctx, px, py, psys.minor ? dot + 1 : 5, time);
     }
 
     // flashes after painting

@@ -162,3 +162,32 @@ export function drawDebris(ctx, body, x, y, radius, time) {
   }
   ctx.restore();
 }
+
+/** The party marker: a gold chevron pin with a soft pulse, drawn above a point. */
+export function drawPartyMarker(ctx, x, y, r, time, label = "PARTY") {
+  const pulse = (Math.sin(time / 350) + 1) / 2;
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r + 4 + pulse * 5, 0, Math.PI * 2);
+  ctx.strokeStyle = `rgba(255,200,90,${0.35 + 0.4 * (1 - pulse)})`;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  const top = y - r - 8;
+  ctx.beginPath();
+  ctx.moveTo(x, top);
+  ctx.lineTo(x - 6, top - 9);
+  ctx.lineTo(x + 6, top - 9);
+  ctx.closePath();
+  ctx.fillStyle = "#ffc85a";
+  ctx.strokeStyle = "rgba(0,0,0,0.8)";
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.fill();
+  ctx.font = "800 10px var(--swgm-font, sans-serif)";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "bottom";
+  ctx.lineWidth = 3;
+  ctx.strokeText(label, x, top - 11);
+  ctx.fillText(label, x, top - 11);
+  ctx.restore();
+}

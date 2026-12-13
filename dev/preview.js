@@ -8,6 +8,21 @@ import { GalaxyMapWindow } from "../scripts/ui/map-window.js";
 const KEY = "swgm-preview-state";
 const ROLE_KEY = "swgm-preview-role";
 
+// stand-ins for a world's scenes, so attaching can be tried outside Foundry
+const PREVIEW_SCENES = [
+  "Mos Eisley Cantina",
+  "Docking Bay 94",
+  "Jundland Wastes",
+  "Imperial Star Destroyer: Detention Block",
+  "Cloud City Landing Platform",
+  "Hoth: Echo Base",
+  "Dagobah Swamp",
+  "Smuggler's Hideout",
+  "Asteroid Field Chase",
+  "Coruscant Underworld"
+].map((name, i) => ({ id: `scene${i + 1}`, name }));
+let activeScene = null;
+
 export async function startPreview({ basePath = "../", loader = null } = {}) {
   let memory = {};
   const adapter = {
@@ -19,6 +34,16 @@ export async function startPreview({ basePath = "../", loader = null } = {}) {
       } catch {
         return memory;
       }
+    },
+    listScenes() {
+      return PREVIEW_SCENES.map((sc) => ({ ...sc, active: sc.id === activeScene }));
+    },
+    viewScene(id) {
+      alertish(`In Foundry this opens the scene "${PREVIEW_SCENES.find((x) => x.id === id)?.name}" for you.`);
+    },
+    activateScene(id) {
+      activeScene = id;
+      alertish(`In Foundry this activates "${PREVIEW_SCENES.find((x) => x.id === id)?.name}" and pulls the players to it.`);
     },
     async saveState(state) {
       memory = state;
