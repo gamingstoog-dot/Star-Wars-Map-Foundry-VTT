@@ -20,6 +20,7 @@ import {
   rasterAt,
   generateSystemDetail
 } from "./galaxy-model.js";
+import { generateHooks } from "./hook-generator.js";
 
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 const has = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
@@ -268,6 +269,25 @@ export class DataStore {
     return this.system(systemId)?.regionIndex === UNKNOWN_REGIONS;
   }
 
+  /**
+   * Can the current user see this raster cell? Players don't see territory
+   * around hidden systems, or uncharted Unknown Regions space with no revealed
+   * system nearby.
+   */
+  cellVisibility() {
+    if (this.isGM) return null;
+    if (this._cellVis?.version === this.version) return this._cellVis.mask;
+    const hidden = this.systems.map((sys) => this.isHidden(sys.id));
+    const { data, nearestSys } = this.regionMap;
+    const mask = new Uint8Array(data.length);
+    for (let i = 0; i < data.length; i++) {
+      const n = nearestSys[i];
+      mask[i] = n >= 0 ? (hidden[n] ? 0 : 1) : data[i] === UNKNOWN_REGIONS ? 0 : 1;
+    }
+    this._cellVis = { version: this.version, mask };
+    return mask;
+  }
+
   /** Systems the current user may see. */
   visibleSystems() {
     return this.isGM ? this.systems : this.systems.filter((s) => !this.isHidden(s.id));
@@ -309,6 +329,57 @@ export class DataStore {
       destroyed: edits.destroyed ?? preset.destroyed ?? false,
       edited: Object.keys(edits).length > 0
     };
+  }
+
+  /** Factions holding territory near a system, other than its own. */
+  rivalsNear(systemId) {
+    const sys = this.system(systemId);
+    if (!sys) return [];
+    const own = this.controlOf(systemId);
+    const map = this.ownerMap();
+    const vis = this.cellVisibility();
+    const found = new Set();
+    for (const r of [0.8, 1.5]) {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2;
+        const x = sys.x + Math.cos(a) * r;
+        const y = sys.y + Math.sin(a) * r;
+        if (vis) {
+          const cell = Math.floor(y / map.res) * map.w + Math.floor(x / map.res);
+          if (!vis[cell]) continue;
+        }
+        const i = rasterAt(map, x, y);
+        const f = i >= 0 ? map.factions[i] : null;
+        if (f && f !== own && f !== "independent") found.add(f);
+      }
+    }
+    return [...found].map((id) => this.faction(id)).filter(Boolean);
+  }
+
+  /** Generated plot hooks for a planet or moon, built from what the map knows about it. */
+  suggestedHooks(bodyId, seed = 0, count = 3) {
+    const info = this.planetInfo(bodyId);
+    if (!info) return [];
+    const sys = info.system;
+    return generateHooks(
+      {
+        id: bodyId,
+        preset: this.activePresetId,
+        planet: info.name,
+        system: sys.name,
+        type: info.type,
+        region: sys.region,
+        faction: info.faction,
+        rivals: this.rivalsNear(sys.id),
+        lanes: this.hyperlanes.filter((l) => l.points.includes(sys.id)).map((l) => l.name),
+        features: info.features,
+        destroyed: info.destroyed,
+        isMoon: !!info.parent,
+        parent: info.parent?.name
+      },
+      seed,
+      count
+    );
   }
 
   countByFaction() {

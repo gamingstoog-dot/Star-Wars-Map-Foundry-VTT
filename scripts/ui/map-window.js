@@ -954,6 +954,8 @@ export class GalaxyMapWindow {
     if (!info) return this._renderSystemInfo(panel, this.system.system);
     const color = info.destroyed ? "#8a8a8a" : info.faction?.color ?? "#777";
     const hooksVisible = s.canSeeHooks;
+    this._hookSeeds ??= {};
+    const suggested = hooksVisible ? s.suggestedHooks(bodyId, this._hookSeeds[bodyId] ?? 0, 3).filter((h) => !info.hooks.includes(h)) : [];
 
     if (this.editing && gm) {
       panel.innerHTML = `
@@ -1014,7 +1016,16 @@ export class GalaxyMapWindow {
         hooksVisible
           ? `<section class="swgm-section">
               <h3>Plot hooks ${gm && !s.adapter.showHooksToPlayers ? `<small class="swgm-gm-tag">GM only</small>` : ""}</h3>
-              ${info.hooks.length ? `<ol class="swgm-hooks">${info.hooks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="swgm-muted">No hooks written yet.</p>`}
+              ${info.hooks.length ? `<ol class="swgm-hooks">${info.hooks.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+              <div class="swgm-suggested">
+                <div class="swgm-suggested-head"><span>Generated from this world's terrain, rulers, neighbours and routes</span>
+                  ${gm ? `<button type="button" class="swgm-btn swgm-reroll" title="Generate different hooks">↻ New ideas</button>` : ""}</div>
+                <ul>${suggested
+                  .map(
+                    (x, i) => `<li><span>${esc(x)}</span>${gm ? `<button type="button" class="swgm-link swgm-keep" data-i="${i}" title="Add to this planet's hooks">+ Keep</button>` : ""}</li>`
+                  )
+                  .join("")}</ul>
+              </div>
             </section>`
           : ""
       }
@@ -1022,6 +1033,13 @@ export class GalaxyMapWindow {
       ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit planet</button></section>` : ""}`;
 
     panel.querySelector(".swgm-back").addEventListener("click", () => this.selectBody(null));
+    panel.querySelector(".swgm-reroll")?.addEventListener("click", () => {
+      this._hookSeeds[bodyId] = (this._hookSeeds[bodyId] ?? 0) + 1;
+      this._renderSidebar();
+    });
+    panel.querySelectorAll(".swgm-keep").forEach((b) =>
+      b.addEventListener("click", () => s.updatePlanet(bodyId, { hooks: [...info.hooks, suggested[Number(b.dataset.i)]] }))
+    );
     panel.querySelector(".swgm-edit-btn")?.addEventListener("click", () => {
       this.editing = true;
       this._renderSidebar();

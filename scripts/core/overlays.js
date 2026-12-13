@@ -76,7 +76,13 @@ function paintRaster({ w, h, data }, palette, fillAlpha, edgeAlpha) {
 
 /** Faction territory for the active preset. */
 export function buildTerritory(store) {
-  const map = store.ownerMap();
+  let map = store.ownerMap();
+  const vis = store.cellVisibility();
+  if (vis) {
+    const data = map.data.slice();
+    for (let i = 0; i < data.length; i++) if (!vis[i]) data[i] = -1;
+    map = { ...map, data };
+  }
   const palette = map.factions.map((id) => store.faction(id)?.color ?? "#888888");
   return { canvas: paintRaster(map, palette, 46, 190), res: map.res };
 }

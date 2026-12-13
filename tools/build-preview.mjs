@@ -12,6 +12,7 @@ const read = (p) => readFileSync(join(root, p), "utf8");
 // Order matters: dependencies first. Imports/exports are stripped; names are unique.
 const modules = [
   "scripts/core/galaxy-model.js",
+  "scripts/core/hook-generator.js",
   "scripts/core/data-store.js",
   "scripts/core/overlays.js",
   "scripts/core/galaxy-renderer.js",
