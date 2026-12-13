@@ -9,7 +9,7 @@ export class GalaxyRenderer {
     this.cam = { x: GALAXY.center.x, y: GALAXY.center.y, scale: 30 };
     this.minScale = 20;
     this.maxScale = 520;
-    this.layers = { overlay: "factions", regionBorders: true, hyperlanes: true, grid: true, labels: true };
+    this.layers = { overlay: "factions", regionBorders: true, hyperlanes: true, minorLanes: true, grid: true, labels: true };
     this._regionCache = {};
     this.regionLabels = regionLabelPoints(store, GALAXY.center);
     this.hover = null;
@@ -206,7 +206,7 @@ export class GalaxyRenderer {
     else if (this.layers.regionBorders) this._drawRegionOverlay(ctx, w, h, true);
     if (this.layers.overlay === "factions") this._drawTerritory(ctx, w, h);
     if (this.layers.grid) this._drawGrid(ctx, w, h);
-    if (this.layers.hyperlanes) this._drawHyperlanes(ctx, w, h);
+    if (this.layers.hyperlanes || this.layers.minorLanes) this._drawHyperlanes(ctx, w, h);
     this._drawSystems(ctx, w, h, time);
     ctx.restore();
   }
@@ -292,36 +292,48 @@ export class GalaxyRenderer {
   }
 
   _drawHyperlanes(ctx, w, h) {
+    const store = this.store;
+    const tiers = [
+      ["minor", this.layers.minorLanes, "rgba(120,200,255,0.28)", Math.max(0.8, Math.min(1.5, this.cam.scale / 70)), 0],
+      ["major", this.layers.hyperlanes, "rgba(120,210,255,0.55)", Math.max(1.2, Math.min(2.8, this.cam.scale / 36)), 6]
+    ];
     ctx.save();
-    ctx.lineWidth = Math.max(1, Math.min(2.5, this.cam.scale / 40));
-    ctx.strokeStyle = "rgba(120,210,255,0.45)";
-    ctx.shadowColor = "rgba(90,180,255,0.8)";
-    ctx.shadowBlur = 6;
-    for (const lane of this.store.hyperlanes) {
-      const pts = lane.points
-        .map((p) => (Array.isArray(p) ? { x: p[0], y: p[1] } : this.store.system(p)))
-        .filter(Boolean)
-        .map((p) => this.toScreen(p.x, p.y, w, h));
-      if (pts.length < 2) continue;
-      ctx.beginPath();
-      ctx.moveTo(pts[0][0], pts[0][1]);
-      for (let i = 1; i < pts.length - 1; i++) {
-        const mx = (pts[i][0] + pts[i + 1][0]) / 2;
-        const my = (pts[i][1] + pts[i + 1][1]) / 2;
-        ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+    for (const [tier, on, color, width, blur] of tiers) {
+      if (!on) continue;
+      ctx.lineWidth = width;
+      ctx.strokeStyle = color;
+      ctx.shadowColor = "rgba(90,180,255,0.8)";
+      ctx.shadowBlur = blur;
+      for (const lane of store.hyperlanes) {
+        if ((lane.tier ?? "major") !== tier) continue;
+        const pts = lane.points
+          .map((p) => (Array.isArray(p) ? { x: p[0], y: p[1] } : store.system(p)))
+          .filter((p) => p && (Array.isArray(p) || !p.id || store.canSee(p.id)))
+          .map((p) => this.toScreen(p.x, p.y, w, h));
+        lane._screen = pts;
+        if (pts.length < 2) continue;
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length - 1; i++) {
+          const mx = (pts[i][0] + pts[i + 1][0]) / 2;
+          const my = (pts[i][1] + pts[i + 1][1]) / 2;
+          ctx.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+        }
+        ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
+        ctx.stroke();
       }
-      ctx.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]);
-      ctx.stroke();
-      lane._screen = pts;
     }
     ctx.shadowBlur = 0;
-    if (this.cam.scale > 70 && this.layers.labels) {
-      ctx.fillStyle = "rgba(140,215,255,0.6)";
-      ctx.font = "italic 10px var(--swgm-font, sans-serif)";
+    if (this.layers.labels) {
       ctx.textAlign = "center";
-      for (const lane of this.store.hyperlanes) {
+      for (const lane of store.hyperlanes) {
+        const major = (lane.tier ?? "major") === "major";
+        if (!(major ? this.layers.hyperlanes : this.layers.minorLanes)) continue;
+        if (this.cam.scale < (major ? 60 : 110)) continue;
         const pts = lane._screen;
-        if (!pts) continue;
+        if (!pts || pts.length < 2) continue;
+        ctx.fillStyle = major ? "rgba(140,215,255,0.75)" : "rgba(140,200,240,0.55)";
+        ctx.font = `italic ${major ? 11 : 10}px var(--swgm-font, sans-serif)`;
         const i = Math.floor((pts.length - 1) / 2);
         const [x1, y1] = pts[i];
         const [x2, y2] = pts[i + 1];

@@ -1,413 +1,2018 @@
 {
-  "_comment": "Grid squares follow the familiar lettered/numbered galactic grid. 'offset' nudges a system inside its square (0-1). Orbit 'a' is a display distance in AU-like units, 'period' is in standard days. Moon orbits use 'a' in planet radii.",
+  "_comment": "Grid squares follow the familiar lettered/numbered galactic grid. 'offset' nudges a system inside its square (0-1). Orbit 'a' is a display distance in AU-like units, 'period' is in standard days. Moon orbits use 'a' in planet radii. Hyperlanes: 'tier' is major or minor; routes pass through listed systems and are approximate.",
   "hyperlanes": [
-    { "id": "corellian-run", "name": "Corellian Run", "points": ["coruscant", "corellia", [13.2, 12.6], "christophsis", "ryloth", "tatooine"] },
-    { "id": "perlemian", "name": "Perlemian Trade Route", "points": ["coruscant", "chandrila", [12.6, 7.2], "ord-mantell", [14.2, 5.0], "yavin"] },
-    { "id": "hydian-way", "name": "Hydian Way", "points": ["mon-cala", "lothal", "kessel", "bothawui", "kamino", "eriadu", "sullust", "bespin"] },
-    { "id": "rimma", "name": "Rimma Trade Route", "points": ["kuat", [12.2, 13.0], "sullust", "eriadu", "dagobah", "mustafar"] },
-    { "id": "corellian-trade-spine", "name": "Corellian Trade Spine", "points": ["corellia", [12.4, 13.4], "naboo", "utapau"] },
-    { "id": "triellus", "name": "Triellus Trade Route", "points": ["tatooine", "geonosis", "nal-hutta"] }
+    {
+      "id": "perlemian",
+      "name": "Perlemian Trade Route",
+      "tier": "major",
+      "points": [
+        "coruscant",
+        "chandrila",
+        "brentaal",
+        "obroa-skai",
+        "lantillies",
+        "ossus",
+        "ession"
+      ]
+    },
+    {
+      "id": "corellian-run",
+      "name": "Corellian Run",
+      "tier": "major",
+      "points": [
+        "coruscant",
+        "corellia",
+        "nubia",
+        "denon",
+        "tynna",
+        "kalarba",
+        "christophsis",
+        "ryloth",
+        "tatooine"
+      ]
+    },
+    {
+      "id": "hydian-way",
+      "name": "Hydian Way",
+      "tier": "major",
+      "points": [
+        "bonadan",
+        "ession",
+        "celanon",
+        "taris",
+        "brentaal",
+        "denon",
+        "malastare",
+        "eriadu",
+        "terminus"
+      ]
+    },
+    {
+      "id": "rimma",
+      "name": "Rimma Trade Route",
+      "tier": "major",
+      "points": [
+        "abregado",
+        "fondor",
+        "thyferra",
+        "yag-dhul",
+        "wroona",
+        "sullust",
+        "eriadu",
+        "clak-dor",
+        "sluis-van",
+        "mustafar"
+      ]
+    },
+    {
+      "id": "corellian-trade-spine",
+      "name": "Corellian Trade Spine",
+      "tier": "major",
+      "points": [
+        "corellia",
+        "duro",
+        "rendili",
+        "exodeen",
+        "bestine",
+        "woostri",
+        "gerrenthum",
+        "bespin"
+      ]
+    },
+    {
+      "id": "triellus",
+      "name": "Triellus Trade Route",
+      "tier": "minor",
+      "points": [
+        "tatooine",
+        "geonosis",
+        "ord-pardron",
+        "bothawui",
+        "nal-hutta"
+      ]
+    },
+    {
+      "id": "kessel-run",
+      "name": "Kessel Run",
+      "tier": "minor",
+      "points": [
+        "kessel",
+        "oba-diah",
+        "nal-hutta"
+      ]
+    },
+    {
+      "id": "pabol-hutta",
+      "name": "Pabol Hutta",
+      "tier": "minor",
+      "points": [
+        "nal-hutta",
+        "toydaria",
+        "nar-kreeta",
+        "ylesia"
+      ]
+    },
+    {
+      "id": "gamor-run",
+      "name": "Gamor Run",
+      "tier": "minor",
+      "points": [
+        "ylesia",
+        "cyrkon",
+        "gamorr",
+        "rothana"
+      ]
+    },
+    {
+      "id": "llanic-spice-run",
+      "name": "Llanic Spice Run",
+      "tier": "minor",
+      "points": [
+        "llanic",
+        "herdessa",
+        "kothlis",
+        "bothawui"
+      ]
+    },
+    {
+      "id": "celanon-spur",
+      "name": "Celanon Spur",
+      "tier": "minor",
+      "points": [
+        "celanon",
+        "ord-cestus",
+        "vjun",
+        "ossus"
+      ]
+    },
+    {
+      "id": "braxant-run",
+      "name": "Braxant Run",
+      "tier": "minor",
+      "points": [
+        "alsakan",
+        "vortex",
+        "ord-mynock",
+        "mygeeto",
+        "bastion"
+      ]
+    },
+    {
+      "id": "namadii",
+      "name": "Namadii Corridor",
+      "tier": "minor",
+      "points": [
+        "coruscant",
+        "shili",
+        "ord-mantell",
+        "ithor",
+        "agamar",
+        "ord-biniir"
+      ]
+    },
+    {
+      "id": "sisar-run",
+      "name": "Sisar Run",
+      "tier": "minor",
+      "points": [
+        "taris",
+        "ploo",
+        "myrkr",
+        "wayland",
+        "ord-sigatt"
+      ]
+    },
+    {
+      "id": "lesser-lantillian",
+      "name": "Lesser Lantillian Route",
+      "tier": "minor",
+      "points": [
+        "lantillies",
+        "uyter",
+        "togoria",
+        "kashyyyk",
+        "bracca"
+      ]
+    },
+    {
+      "id": "uhanna",
+      "name": "Uhanna Corridor",
+      "tier": "minor",
+      "points": [
+        "reecee",
+        "dorin",
+        "glee-anselm",
+        "iridonia"
+      ]
+    },
+    {
+      "id": "harrin",
+      "name": "Harrin Trade Corridor",
+      "tier": "minor",
+      "points": [
+        "thule",
+        "ord-radama",
+        "mirial",
+        "telos"
+      ]
+    },
+    {
+      "id": "shaltin",
+      "name": "Shaltin Tunnels",
+      "tier": "minor",
+      "points": [
+        "tion",
+        "shaltin",
+        "murkhana",
+        "lianna"
+      ]
+    },
+    {
+      "id": "koros-trunk",
+      "name": "Koros Trunk Line",
+      "tier": "minor",
+      "points": [
+        "coruscant",
+        "ixtlar",
+        "empress-teta"
+      ]
+    },
+    {
+      "id": "byss-run",
+      "name": "Byss Run",
+      "tier": "minor",
+      "points": [
+        "empress-teta",
+        "tython",
+        "byss"
+      ]
+    },
+    {
+      "id": "duros-space-run",
+      "name": "Duros Space Run",
+      "tier": "minor",
+      "points": [
+        "duro",
+        "neimoidia",
+        "cato-neimoidia",
+        "commenor"
+      ]
+    },
+    {
+      "id": "nanthri",
+      "name": "Nanth'ri Route",
+      "tier": "minor",
+      "points": [
+        "malastare",
+        "druckenwell",
+        "ando",
+        "vandor"
+      ]
+    },
+    {
+      "id": "great-gran-run",
+      "name": "Great Gran Run",
+      "tier": "minor",
+      "points": [
+        "malastare",
+        "kinyen",
+        "sanbra",
+        "naboo"
+      ]
+    },
+    {
+      "id": "outer-rim-south",
+      "name": "Ootmian Pabol",
+      "tier": "minor",
+      "points": [
+        "nal-hutta",
+        "kwenn",
+        "charros",
+        "bimmisaari",
+        "kijimi"
+      ]
+    }
   ],
   "systems": [
     {
-      "id": "coruscant", "name": "Coruscant", "grid": "L-9", "offset": [0.55, 0.55], "region": "Core Worlds", "sector": "Corusca",
+      "id": "coruscant",
+      "name": "Coruscant",
+      "grid": "L-9",
+      "offset": [
+        0.55,
+        0.55
+      ],
+      "region": "Core Worlds",
+      "sector": "Corusca",
       "summary": "The galactic capital: a planet-wide city that has hosted every major government of the age.",
-      "stars": [{ "name": "Coruscant Prime", "class": "G", "color": "#fff1c4", "size": 1.1 }],
+      "stars": [
+        {
+          "name": "Coruscant Prime",
+          "class": "G",
+          "color": "#fff1c4",
+          "size": 1.1
+        }
+      ],
       "bodies": [
-        { "id": "coruscant-1", "name": "Revisse", "type": "barren", "size": 0.35, "orbit": { "a": 0.4, "period": 88 }, "description": "A scorched inner world used for heavy industry and mining platforms." },
-        { "id": "coruscant", "name": "Coruscant", "type": "ecumenopolis", "size": 0.75, "orbit": { "a": 1.2, "period": 368, "phase": 0.2 },
+        {
+          "id": "coruscant-1",
+          "name": "Revisse",
+          "type": "barren",
+          "size": 0.35,
+          "orbit": {
+            "a": 0.4,
+            "period": 88
+          },
+          "description": "A scorched inner world used for heavy industry and mining platforms."
+        },
+        {
+          "id": "coruscant",
+          "name": "Coruscant",
+          "type": "ecumenopolis",
+          "size": 0.75,
+          "orbit": {
+            "a": 1.2,
+            "period": 368,
+            "phase": 0.2
+          },
           "description": "Every continent is buried under kilometres of towers, skylanes and undercity levels. Trillions live here, from senators in their spires to the forgotten in the lowest levels where sunlight never reaches.",
-          "features": ["Senate District", "Jedi Temple / Imperial Palace", "The Works industrial zone", "Undercity levels 1313 and below"],
+          "features": [
+            "Senate District",
+            "Jedi Temple / Imperial Palace",
+            "The Works industrial zone",
+            "Undercity levels 1313 and below"
+          ],
           "hooks": [
             "A data courier vanished between level 1200 and 1313; three factions want what was in her head.",
             "A senator's aide quietly asks for help moving a family off-world before a vote that will make them enemies.",
             "Something is killing maintenance droids in an abandoned stretch of the old Works, and it leaves claw marks."
           ],
           "moons": [
-            { "id": "centax-1", "name": "Centax-1", "type": "barren", "size": 0.25, "orbit": { "a": 3.0, "period": 9 } },
-            { "id": "hesperidium", "name": "Hesperidium", "type": "grassland", "size": 0.22, "orbit": { "a": 4.4, "period": 16 }, "description": "A playground moon of resorts and private villas for the capital's elite." }
+            {
+              "id": "centax-1",
+              "name": "Centax-1",
+              "type": "barren",
+              "size": 0.25,
+              "orbit": {
+                "a": 3.0,
+                "period": 9
+              }
+            },
+            {
+              "id": "hesperidium",
+              "name": "Hesperidium",
+              "type": "grassland",
+              "size": 0.22,
+              "orbit": {
+                "a": 4.4,
+                "period": 16
+              },
+              "description": "A playground moon of resorts and private villas for the capital's elite."
+            }
           ]
         },
-        { "id": "coruscant-gas", "name": "Muscave", "type": "gas", "size": 1.3, "orbit": { "a": 4.6, "period": 2900, "phase": 0.6 }, "rings": true, "description": "A banded gas giant mined for tibanna by automated skimmers." }
+        {
+          "id": "coruscant-gas",
+          "name": "Muscave",
+          "type": "gas",
+          "size": 1.3,
+          "orbit": {
+            "a": 4.6,
+            "period": 2900,
+            "phase": 0.6
+          },
+          "rings": true,
+          "description": "A banded gas giant mined for tibanna by automated skimmers."
+        }
       ]
     },
     {
-      "id": "chandrila", "name": "Chandrila", "grid": "L-9", "offset": [0.2, 0.2], "region": "Core Worlds", "sector": "Bormea",
+      "id": "chandrila",
+      "name": "Chandrila",
+      "grid": "L-9",
+      "offset": [
+        0.2,
+        0.2
+      ],
+      "region": "Core Worlds",
+      "sector": "Bormea",
       "summary": "A pastoral Core world of rolling hills, shallow seas and a long tradition of democratic idealism.",
-      "stars": [{ "name": "Chandrila", "class": "G", "color": "#fff0c0", "size": 1 }],
+      "stars": [
+        {
+          "name": "Chandrila",
+          "class": "G",
+          "color": "#fff0c0",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "chandrila", "name": "Chandrila", "type": "grassland", "size": 0.7, "orbit": { "a": 1.1, "period": 368 },
+        {
+          "id": "chandrila",
+          "name": "Chandrila",
+          "type": "grassland",
+          "size": 0.7,
+          "orbit": {
+            "a": 1.1,
+            "period": 368
+          },
           "description": "Gentle grasslands and silver lakes surround Hanna City. Politics is a local sport, and every village has a debating hall.",
-          "hooks": ["A beloved local politician is being watched by the security bureau; someone wants her to slip up publicly.", "Farmers report strange lights on the Silver Sea at night: smugglers, or something worse."] }
+          "hooks": [
+            "A beloved local politician is being watched by the security bureau; someone wants her to slip up publicly.",
+            "Farmers report strange lights on the Silver Sea at night: smugglers, or something worse."
+          ]
+        }
       ]
     },
     {
-      "id": "alderaan", "name": "Alderaan", "grid": "M-10", "offset": [0.3, 0.3], "region": "Core Worlds", "sector": "Alderaan",
+      "id": "alderaan",
+      "name": "Alderaan",
+      "grid": "M-10",
+      "offset": [
+        0.3,
+        0.3
+      ],
+      "region": "Core Worlds",
+      "sector": "Alderaan",
       "summary": "A cultured, peaceful Core world famed for its art, universities and mountain cities.",
-      "stars": [{ "name": "Alderaan", "class": "G", "color": "#fff3cf", "size": 1 }],
+      "stars": [
+        {
+          "name": "Alderaan",
+          "class": "G",
+          "color": "#fff3cf",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "avirandel", "name": "Avirandel", "type": "barren", "size": 0.3, "orbit": { "a": 0.5, "period": 120 } },
-        { "id": "alderaan", "name": "Alderaan", "type": "grassland", "size": 0.7, "orbit": { "a": 1.1, "period": 364, "phase": 0.4 },
+        {
+          "id": "avirandel",
+          "name": "Avirandel",
+          "type": "barren",
+          "size": 0.3,
+          "orbit": {
+            "a": 0.5,
+            "period": 120
+          }
+        },
+        {
+          "id": "alderaan",
+          "name": "Alderaan",
+          "type": "grassland",
+          "size": 0.7,
+          "orbit": {
+            "a": 1.1,
+            "period": 364,
+            "phase": 0.4
+          },
           "description": "Snow-capped mountains, grass plains and cities built to sit lightly on the land. Alderaan's royal house is known for diplomacy and its people for quiet resistance to tyranny.",
-          "features": ["Aldera, the royal city", "The Grasslands", "Castle Lake"],
-          "hooks": ["A royal courier needs a discreet crew to carry 'humanitarian supplies' that rattle suspiciously.", "An art collector wants a painting recovered before it is seized as 'seditious material'."] },
-        { "id": "delaya", "name": "Delaya", "type": "ocean", "size": 0.45, "orbit": { "a": 1.9, "period": 690 }, "description": "A sister world of fishing towns, shipwrights and windswept archipelagos." }
+          "features": [
+            "Aldera, the royal city",
+            "The Grasslands",
+            "Castle Lake"
+          ],
+          "hooks": [
+            "A royal courier needs a discreet crew to carry 'humanitarian supplies' that rattle suspiciously.",
+            "An art collector wants a painting recovered before it is seized as 'seditious material'."
+          ]
+        },
+        {
+          "id": "delaya",
+          "name": "Delaya",
+          "type": "ocean",
+          "size": 0.45,
+          "orbit": {
+            "a": 1.9,
+            "period": 690
+          },
+          "description": "A sister world of fishing towns, shipwrights and windswept archipelagos."
+        }
       ]
     },
     {
-      "id": "corellia", "name": "Corellia", "grid": "M-11", "offset": [0.45, 0.4], "region": "Core Worlds", "sector": "Corellian",
+      "id": "corellia",
+      "name": "Corellia",
+      "grid": "M-11",
+      "offset": [
+        0.45,
+        0.4
+      ],
+      "region": "Core Worlds",
+      "sector": "Corellian",
       "summary": "Home of famous shipyards and even more famous pilots, rogues and smugglers.",
-      "stars": [{ "name": "Corell", "class": "G", "color": "#ffe9b0", "size": 1 }],
+      "stars": [
+        {
+          "name": "Corell",
+          "class": "G",
+          "color": "#ffe9b0",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "corellia", "name": "Corellia", "type": "grassland", "size": 0.7, "orbit": { "a": 1.0, "period": 329, "phase": 0.1 },
+        {
+          "id": "corellia",
+          "name": "Corellia",
+          "type": "grassland",
+          "size": 0.7,
+          "orbit": {
+            "a": 1.0,
+            "period": 329,
+            "phase": 0.1
+          },
           "description": "Industrial Coronet City sprawls around vast orbital and ground shipyards. Corellians are proud, independent and famously stubborn.",
-          "features": ["Coronet City", "Corellian Engineering Corporation yards", "Treasure Ship Row"],
-          "hooks": ["A shipyard foreman will 'misplace' a prototype hyperdrive for the right price, and for the right risk.", "Street gangs in Coronet are recruiting kids as scrumrats; one of them stole something they shouldn't have."] },
-        { "id": "drall", "name": "Drall", "type": "forest", "size": 0.45, "orbit": { "a": 1.5, "period": 520, "phase": 0.3 }, "description": "Cool, forested and orderly, home of the scholarly Drall." },
-        { "id": "selonia", "name": "Selonia", "type": "ocean", "size": 0.5, "orbit": { "a": 1.9, "period": 640, "phase": 0.7 }, "description": "A world of countless islands, burrowed into by the reclusive Selonians." },
-        { "id": "talus", "name": "Talus", "type": "rocky", "size": 0.42, "orbit": { "a": 2.5, "period": 980, "phase": 0.15 }, "description": "Twinned with Tralus, the two worlds orbit a shared centre of mass." },
-        { "id": "tralus", "name": "Tralus", "type": "grassland", "size": 0.42, "orbit": { "a": 2.65, "period": 980, "phase": 0.65 }, "description": "Talus's twin, settled with farms and quiet resort towns." }
+          "features": [
+            "Coronet City",
+            "Corellian Engineering Corporation yards",
+            "Treasure Ship Row"
+          ],
+          "hooks": [
+            "A shipyard foreman will 'misplace' a prototype hyperdrive for the right price, and for the right risk.",
+            "Street gangs in Coronet are recruiting kids as scrumrats; one of them stole something they shouldn't have."
+          ]
+        },
+        {
+          "id": "drall",
+          "name": "Drall",
+          "type": "forest",
+          "size": 0.45,
+          "orbit": {
+            "a": 1.5,
+            "period": 520,
+            "phase": 0.3
+          },
+          "description": "Cool, forested and orderly, home of the scholarly Drall."
+        },
+        {
+          "id": "selonia",
+          "name": "Selonia",
+          "type": "ocean",
+          "size": 0.5,
+          "orbit": {
+            "a": 1.9,
+            "period": 640,
+            "phase": 0.7
+          },
+          "description": "A world of countless islands, burrowed into by the reclusive Selonians."
+        },
+        {
+          "id": "talus",
+          "name": "Talus",
+          "type": "rocky",
+          "size": 0.42,
+          "orbit": {
+            "a": 2.5,
+            "period": 980,
+            "phase": 0.15
+          },
+          "description": "Twinned with Tralus, the two worlds orbit a shared centre of mass."
+        },
+        {
+          "id": "tralus",
+          "name": "Tralus",
+          "type": "grassland",
+          "size": 0.42,
+          "orbit": {
+            "a": 2.65,
+            "period": 980,
+            "phase": 0.65
+          },
+          "description": "Talus's twin, settled with farms and quiet resort towns."
+        }
       ]
     },
     {
-      "id": "kuat", "name": "Kuat", "grid": "M-10", "offset": [0.8, 0.75], "region": "Core Worlds", "sector": "Kuat",
+      "id": "kuat",
+      "name": "Kuat",
+      "grid": "M-10",
+      "offset": [
+        0.8,
+        0.75
+      ],
+      "region": "Core Worlds",
+      "sector": "Kuat",
       "summary": "Ringed by the largest orbital shipyards in the galaxy, where warships are born by the hundred.",
-      "stars": [{ "name": "Kuat", "class": "F", "color": "#fbf7ff", "size": 1.1 }],
+      "stars": [
+        {
+          "name": "Kuat",
+          "class": "F",
+          "color": "#fbf7ff",
+          "size": 1.1
+        }
+      ],
       "bodies": [
-        { "id": "kuat", "name": "Kuat", "type": "grassland", "size": 0.65, "orbit": { "a": 1.3, "period": 365 }, "rings": true,
+        {
+          "id": "kuat",
+          "name": "Kuat",
+          "type": "grassland",
+          "size": 0.65,
+          "orbit": {
+            "a": 1.3,
+            "period": 365
+          },
+          "rings": true,
           "description": "A manicured garden world for the ruling engineering families, encircled by a vast artificial ring of drydocks.",
-          "features": ["Kuat Drive Yards orbital ring", "Family estates"],
-          "hooks": ["A dockworker has evidence of sabotage in a capital ship's reactor, and nobody wants to hear it.", "One of the old Kuati houses is feuding; each side wants deniable spacers to embarrass the other."] }
+          "features": [
+            "Kuat Drive Yards orbital ring",
+            "Family estates"
+          ],
+          "hooks": [
+            "A dockworker has evidence of sabotage in a capital ship's reactor, and nobody wants to hear it.",
+            "One of the old Kuati houses is feuding; each side wants deniable spacers to embarrass the other."
+          ]
+        }
       ]
     },
     {
-      "id": "ord-mantell", "name": "Ord Mantell", "grid": "L-7", "offset": [0.6, 0.6], "region": "Mid Rim", "sector": "Bright Jewel",
+      "id": "ord-mantell",
+      "name": "Ord Mantell",
+      "grid": "L-7",
+      "offset": [
+        0.6,
+        0.6
+      ],
+      "region": "Mid Rim",
+      "sector": "Bright Jewel",
       "summary": "A rough, rowdy waypoint known for gambling, junk dealers and bounty postings.",
-      "stars": [{ "name": "Bright Jewel", "class": "K", "color": "#ffcf8f", "size": 0.9 }],
+      "stars": [
+        {
+          "name": "Bright Jewel",
+          "class": "K",
+          "color": "#ffcf8f",
+          "size": 0.9
+        }
+      ],
       "bodies": [
-        { "id": "ord-mantell", "name": "Ord Mantell", "type": "rocky", "size": 0.6, "orbit": { "a": 0.9, "period": 334 },
+        {
+          "id": "ord-mantell",
+          "name": "Ord Mantell",
+          "type": "rocky",
+          "size": 0.6,
+          "orbit": {
+            "a": 0.9,
+            "period": 334
+          },
           "description": "Scrapyards, old battle scars and casinos. If you need a job, a ship part or a fight, Worlport has it.",
-          "hooks": ["A bounty posting names one of the crew, with a picture that is suspiciously recent.", "A junk dealer has found an intact military droid brain and is auctioning it tonight."] }
+          "hooks": [
+            "A bounty posting names one of the crew, with a picture that is suspiciously recent.",
+            "A junk dealer has found an intact military droid brain and is auctioning it tonight."
+          ]
+        }
       ]
     },
     {
-      "id": "kashyyyk", "name": "Kashyyyk", "grid": "P-9", "offset": [0.5, 0.5], "region": "Mid Rim", "sector": "Mytaranor",
+      "id": "kashyyyk",
+      "name": "Kashyyyk",
+      "grid": "P-9",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Mid Rim",
+      "sector": "Mytaranor",
       "summary": "A forest world of colossal wroshyr trees, homeworld of the Wookiees.",
-      "stars": [{ "name": "Kashyyyk", "class": "G", "color": "#ffefb8", "size": 1 }],
+      "stars": [
+        {
+          "name": "Kashyyyk",
+          "class": "G",
+          "color": "#ffefb8",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "kashyyyk", "name": "Kashyyyk", "type": "forest", "size": 0.7, "orbit": { "a": 1.2, "period": 381 },
+        {
+          "id": "kashyyyk",
+          "name": "Kashyyyk",
+          "type": "forest",
+          "size": 0.7,
+          "orbit": {
+            "a": 1.2,
+            "period": 381
+          },
           "description": "Wookiee cities are built high in trees kilometres tall, above forest floors few dare to visit. The deeper levels hide predators and older secrets.",
-          "features": ["Kachirho", "Shadowlands (lower forest levels)", "Wawaatt Archipelago"],
-          "hooks": ["A Wookiee elder asks the crew to find a clan member taken from a labour camp transport.", "A logging operation cut too deep, and something from the Shadowlands followed the workers home."],
-          "moons": [{ "id": "alaris-prime", "name": "Alaris Prime", "type": "forest", "size": 0.2, "orbit": { "a": 3.5, "period": 21 } }] },
-        { "id": "trandosha", "name": "Trandosha", "type": "rocky", "size": 0.55, "orbit": { "a": 1.6, "period": 371, "phase": 0.5 }, "description": "Home of the Trandoshans, hunters with a bitter history with their Wookiee neighbours." }
-      ]
-    },
-    {
-      "id": "mandalore", "name": "Mandalore", "grid": "O-7", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Mandalore",
-      "summary": "Homeworld of the Mandalorians, a warrior culture with a long and scarred history.",
-      "stars": [{ "name": "Mandalore", "class": "G", "color": "#ffe6aa", "size": 1 }],
-      "bodies": [
-        { "id": "mandalore", "name": "Mandalore", "type": "desert", "size": 0.65, "orbit": { "a": 1.1, "period": 366 },
-          "description": "Ancient wars left much of the surface a white desert; the population lives in great domed cities. Clan loyalties run deeper than any government.",
-          "features": ["Sundari domed city", "Old beskar mines"],
-          "hooks": ["A clan offers a priceless suit of armour in exchange for retrieving a stolen heirloom.", "Two clans meet for negotiations; one wants outsiders present as witnesses, the other wants them gone."],
-          "moons": [{ "id": "concordia", "name": "Concordia", "type": "forest", "size": 0.2, "orbit": { "a": 3.4, "period": 24 }, "description": "A mining moon with a reputation as a refuge for hardliners." }] }
-      ]
-    },
-    {
-      "id": "yavin", "name": "Yavin", "grid": "P-6", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Gordian Reach",
-      "summary": "A remote gas giant whose jungle fourth moon hides ancient temples.",
-      "stars": [{ "name": "Yavin", "class": "K", "color": "#ffc98a", "size": 0.9 }],
-      "bodies": [
-        { "id": "fiddanl", "name": "Fiddanl", "type": "lava", "size": 0.3, "orbit": { "a": 0.4, "period": 64 } },
-        { "id": "yavin-prime", "name": "Yavin", "type": "gas", "size": 1.6, "orbit": { "a": 2.4, "period": 4818, "phase": 0.1 },
-          "description": "An orange gas giant streaked with storms, ringed by dozens of moons. Its deep atmosphere hides compressed crystals worth a fortune to brave miners.",
-          "hooks": ["A prospector claims a gem harvester went down in Yavin's storms with a full hold."],
+          "features": [
+            "Kachirho",
+            "Shadowlands (lower forest levels)",
+            "Wawaatt Archipelago"
+          ],
+          "hooks": [
+            "A Wookiee elder asks the crew to find a clan member taken from a labour camp transport.",
+            "A logging operation cut too deep, and something from the Shadowlands followed the workers home."
+          ],
           "moons": [
-            { "id": "yavin-4", "name": "Yavin 4", "type": "jungle", "size": 0.3, "orbit": { "a": 3.0, "period": 4.8 },
+            {
+              "id": "alaris-prime",
+              "name": "Alaris Prime",
+              "type": "forest",
+              "size": 0.2,
+              "orbit": {
+                "a": 3.5,
+                "period": 21
+              }
+            }
+          ]
+        },
+        {
+          "id": "trandosha",
+          "name": "Trandosha",
+          "type": "rocky",
+          "size": 0.55,
+          "orbit": {
+            "a": 1.6,
+            "period": 371,
+            "phase": 0.5
+          },
+          "description": "Home of the Trandoshans, hunters with a bitter history with their Wookiee neighbours."
+        }
+      ]
+    },
+    {
+      "id": "mandalore",
+      "name": "Mandalore",
+      "grid": "O-7",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Mandalore",
+      "summary": "Homeworld of the Mandalorians, a warrior culture with a long and scarred history.",
+      "stars": [
+        {
+          "name": "Mandalore",
+          "class": "G",
+          "color": "#ffe6aa",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "mandalore",
+          "name": "Mandalore",
+          "type": "desert",
+          "size": 0.65,
+          "orbit": {
+            "a": 1.1,
+            "period": 366
+          },
+          "description": "Ancient wars left much of the surface a white desert; the population lives in great domed cities. Clan loyalties run deeper than any government.",
+          "features": [
+            "Sundari domed city",
+            "Old beskar mines"
+          ],
+          "hooks": [
+            "A clan offers a priceless suit of armour in exchange for retrieving a stolen heirloom.",
+            "Two clans meet for negotiations; one wants outsiders present as witnesses, the other wants them gone."
+          ],
+          "moons": [
+            {
+              "id": "concordia",
+              "name": "Concordia",
+              "type": "forest",
+              "size": 0.2,
+              "orbit": {
+                "a": 3.4,
+                "period": 24
+              },
+              "description": "A mining moon with a reputation as a refuge for hardliners."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yavin",
+      "name": "Yavin",
+      "grid": "P-6",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Gordian Reach",
+      "summary": "A remote gas giant whose jungle fourth moon hides ancient temples.",
+      "stars": [
+        {
+          "name": "Yavin",
+          "class": "K",
+          "color": "#ffc98a",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "fiddanl",
+          "name": "Fiddanl",
+          "type": "lava",
+          "size": 0.3,
+          "orbit": {
+            "a": 0.4,
+            "period": 64
+          }
+        },
+        {
+          "id": "yavin-prime",
+          "name": "Yavin",
+          "type": "gas",
+          "size": 1.6,
+          "orbit": {
+            "a": 2.4,
+            "period": 4818,
+            "phase": 0.1
+          },
+          "description": "An orange gas giant streaked with storms, ringed by dozens of moons. Its deep atmosphere hides compressed crystals worth a fortune to brave miners.",
+          "hooks": [
+            "A prospector claims a gem harvester went down in Yavin's storms with a full hold."
+          ],
+          "moons": [
+            {
+              "id": "yavin-4",
+              "name": "Yavin 4",
+              "type": "jungle",
+              "size": 0.3,
+              "orbit": {
+                "a": 3.0,
+                "period": 4.8
+              },
               "description": "Humid jungle crowded with life and the stepped pyramids of a vanished civilisation. Its isolation makes it a perfect hiding place.",
-              "features": ["Great Temple", "Massassi ruins"],
-              "hooks": ["Scouts found a sealed chamber beneath one of the smaller temples; whispers are heard there at night.", "A supply runner to the moon has stopped reporting, and their last transmission was cut off mid-word."] },
-            { "id": "yavin-8", "name": "Yavin 8", "type": "ice", "size": 0.22, "orbit": { "a": 4.2, "period": 9 } },
-            { "id": "yavin-13", "name": "Yavin 13", "type": "desert", "size": 0.22, "orbit": { "a": 5.2, "period": 14 } }
-          ] }
+              "features": [
+                "Great Temple",
+                "Massassi ruins"
+              ],
+              "hooks": [
+                "Scouts found a sealed chamber beneath one of the smaller temples; whispers are heard there at night.",
+                "A supply runner to the moon has stopped reporting, and their last transmission was cut off mid-word."
+              ]
+            },
+            {
+              "id": "yavin-8",
+              "name": "Yavin 8",
+              "type": "ice",
+              "size": 0.22,
+              "orbit": {
+                "a": 4.2,
+                "period": 9
+              }
+            },
+            {
+              "id": "yavin-13",
+              "name": "Yavin 13",
+              "type": "desert",
+              "size": 0.22,
+              "orbit": {
+                "a": 5.2,
+                "period": 14
+              }
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "dantooine", "name": "Dantooine", "grid": "L-4", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Raioballo",
+      "id": "dantooine",
+      "name": "Dantooine",
+      "grid": "L-4",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Raioballo",
       "summary": "A quiet world of grassy plains, sleepy settlements and old abandoned outposts.",
-      "stars": [{ "name": "Dantooine", "class": "G", "color": "#fff1c2", "size": 1 }],
+      "stars": [
+        {
+          "name": "Dantooine",
+          "class": "G",
+          "color": "#fff1c2",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "dantooine", "name": "Dantooine", "type": "grassland", "size": 0.6, "orbit": { "a": 1.1, "period": 378 },
+        {
+          "id": "dantooine",
+          "name": "Dantooine",
+          "type": "grassland",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.1,
+            "period": 378
+          },
           "description": "Endless grasslands, slow rivers and blue-leafed trees. Its few settlers are ranchers who prefer to be left alone.",
-          "hooks": ["An abandoned base still has a functional comms array, and someone keeps sending signals from it.", "A rancher found ancient ruins on her land and has been offered too much money for it."],
-          "moons": [{ "id": "dantooine-moon", "name": "Lunar Dantooine", "type": "barren", "size": 0.18, "orbit": { "a": 3.2, "period": 30 } }] }
+          "hooks": [
+            "An abandoned base still has a functional comms array, and someone keeps sending signals from it.",
+            "A rancher found ancient ruins on her land and has been offered too much money for it."
+          ],
+          "moons": [
+            {
+              "id": "dantooine-moon",
+              "name": "Lunar Dantooine",
+              "type": "barren",
+              "size": 0.18,
+              "orbit": {
+                "a": 3.2,
+                "period": 30
+              }
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "mon-cala", "name": "Mon Cala", "grid": "U-6", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Calamari",
+      "id": "mon-cala",
+      "name": "Mon Cala",
+      "grid": "U-6",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Calamari",
       "summary": "An ocean world of floating cities, home of the Mon Calamari and Quarren shipbuilders.",
-      "stars": [{ "name": "Mon Calamari", "class": "G", "color": "#fff4d0", "size": 1 }],
+      "stars": [
+        {
+          "name": "Mon Calamari",
+          "class": "G",
+          "color": "#fff4d0",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "mon-cala", "name": "Mon Cala", "type": "ocean", "size": 0.75, "orbit": { "a": 1.2, "period": 398 },
+        {
+          "id": "mon-cala",
+          "name": "Mon Cala",
+          "type": "ocean",
+          "size": 0.75,
+          "orbit": {
+            "a": 1.2,
+            "period": 398
+          },
           "description": "A water world of floating and sunken cities. Its people build elegant starships that look grown more than made.",
-          "features": ["Coral Depths", "Floating shipyards"],
-          "hooks": ["A Quarren and Mon Calamari crew dispute who owns a wreck discovered in the deep trenches.", "A shipwright smuggles cruiser schematics, but the courier is being followed."] }
+          "features": [
+            "Coral Depths",
+            "Floating shipyards"
+          ],
+          "hooks": [
+            "A Quarren and Mon Calamari crew dispute who owns a wreck discovered in the deep trenches.",
+            "A shipwright smuggles cruiser schematics, but the courier is being followed."
+          ]
+        }
       ]
     },
     {
-      "id": "kessel", "name": "Kessel", "grid": "T-10", "offset": [0.5, 0.4], "region": "Outer Rim", "sector": "Kessel",
+      "id": "kessel",
+      "name": "Kessel",
+      "grid": "T-10",
+      "offset": [
+        0.5,
+        0.4
+      ],
+      "region": "Outer Rim",
+      "sector": "Kessel",
       "summary": "A miserable mining world famous for spice, slave labour and a deadly cluster of black holes.",
-      "stars": [{ "name": "Kessel", "class": "M", "color": "#ffb07a", "size": 0.8 }],
+      "stars": [
+        {
+          "name": "Kessel",
+          "class": "M",
+          "color": "#ffb07a",
+          "size": 0.8
+        }
+      ],
       "bodies": [
-        { "id": "kessel", "name": "Kessel", "type": "barren", "size": 0.5, "orbit": { "a": 0.8, "period": 322 },
+        {
+          "id": "kessel",
+          "name": "Kessel",
+          "type": "barren",
+          "size": 0.5,
+          "orbit": {
+            "a": 0.8,
+            "period": 322
+          },
           "description": "A thin-aired world of mines and processing plants where prisoners and debtors dig spice. The nearby Maw makes approaches dangerous.",
-          "features": ["Spice mines", "The Maw black hole cluster"],
-          "hooks": ["A shipment of refined spice must leave before an inspector arrives, and every fast route crosses the Maw.", "Miners plan a breakout and need a ship waiting at the right minute."] }
+          "features": [
+            "Spice mines",
+            "The Maw black hole cluster"
+          ],
+          "hooks": [
+            "A shipment of refined spice must leave before an inspector arrives, and every fast route crosses the Maw.",
+            "Miners plan a breakout and need a ship waiting at the right minute."
+          ]
+        }
       ],
-      "belts": [{ "name": "Maw debris", "inner": 1.4, "outer": 1.9 }]
+      "belts": [
+        {
+          "name": "Maw debris",
+          "inner": 1.4,
+          "outer": 1.9
+        }
+      ]
     },
     {
-      "id": "nal-hutta", "name": "Nal Hutta", "grid": "S-12", "offset": [0.5, 0.5], "region": "Mid Rim", "sector": "Hutt Space",
+      "id": "nal-hutta",
+      "name": "Nal Hutta",
+      "grid": "S-12",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Mid Rim",
+      "sector": "Hutt Space",
       "summary": "The polluted throneworld of the Hutt clans, heart of Hutt Space.",
-      "stars": [{ "name": "Y'Toub", "class": "G", "color": "#ffe9a8", "size": 1 }],
-      "bodies": [
-        { "id": "nal-hutta", "name": "Nal Hutta", "type": "swamp", "size": 0.75, "orbit": { "a": 1.3, "period": 413 },
-          "description": "Fetid swamps, oil-slicked rivers and gaudy palaces. The Hutt kajidics rule from here and their moon Nar Shaddaa.",
-          "hooks": ["A Hutt crime lord's heir wants the crew to arrange an 'accident' for a sibling.", "A shipment of rare animals for a Hutt menagerie has escaped into the swamp."],
-          "moons": [{ "id": "nar-shaddaa", "name": "Nar Shaddaa", "type": "ecumenopolis", "size": 0.3, "orbit": { "a": 3.4, "period": 13 }, "description": "The Smuggler's Moon: a vertical city of vice, debt and opportunity.", "hooks": ["A smuggler owes money to three different kajidics and offers the crew a cut to escape."] }] }
-      ]
-    },
-    {
-      "id": "lothal", "name": "Lothal", "grid": "U-7", "offset": [0.2, 0.15], "region": "Outer Rim", "sector": "Lothal",
-      "summary": "A backwater farming world of plains and stone spires, turned into an industrial hub.",
-      "stars": [{ "name": "Lothal", "class": "G", "color": "#fff1c7", "size": 1 }],
-      "bodies": [
-        { "id": "lothal", "name": "Lothal", "type": "grassland", "size": 0.62, "orbit": { "a": 1.1, "period": 333 },
-          "description": "Tall grass, rock formations and farm communities sit uneasily beside factories and new spaceports. Wolves of uncommon size roam the plains.",
-          "hooks": ["Farmers are being forced off their land for a new factory; one family refuses to leave.", "A local kid who 'hears things' has been taken in for questioning."],
-          "moons": [{ "id": "lothal-moon", "name": "Lothal moon", "type": "barren", "size": 0.18, "orbit": { "a": 3.2, "period": 27 } }] }
-      ]
-    },
-    {
-      "id": "bothawui", "name": "Bothawui", "grid": "R-14", "offset": [0.4, 0.5], "region": "Mid Rim", "sector": "Both",
-      "summary": "Homeworld of the Bothans and the centre of the galaxy's most famous information network.",
-      "stars": [{ "name": "Both", "class": "G", "color": "#fff0bf", "size": 1 }],
-      "bodies": [
-        { "id": "bothawui", "name": "Bothawui", "type": "grassland", "size": 0.6, "orbit": { "a": 1.1, "period": 322 },
-          "description": "Courteous, politic and endlessly scheming, Bothans trade secrets the way others trade credits.",
-          "hooks": ["A spy offers the crew valuable intelligence, but delivering the payment means betraying a friend.", "Two Bothan clans are bidding for the same data chip, and the crew are holding it."] }
-      ]
-    },
-    {
-      "id": "kamino", "name": "Kamino", "grid": "S-15", "offset": [0.7, 0.4], "region": "Wild Space", "sector": "Abrion",
-      "summary": "A storm-wracked ocean world beyond the Rim, home to expert cloners.",
-      "stars": [{ "name": "Kamino", "class": "K", "color": "#ffd8a0", "size": 0.9 }],
-      "bodies": [
-        { "id": "kamino", "name": "Kamino", "type": "ocean", "size": 0.7, "orbit": { "a": 1.0, "period": 463 },
-          "description": "Endless storms lash stilt cities above a planet-wide sea. The Kaminoans sell their cloning genius to whoever can afford it.",
-          "features": ["Tipoca City", "Cloning facilities"],
-          "hooks": ["A Kaminoan scientist wants to defect, and she is bringing a very valuable sample.", "Rumour says a decommissioned cloning lab was not fully emptied."] }
-      ]
-    },
-    {
-      "id": "scarif", "name": "Scarif", "grid": "S-15", "offset": [0.25, 0.75], "region": "Outer Rim", "sector": "Abrion",
-      "summary": "A tropical world of islands and lagoons, guarded by a planetary shield.",
-      "stars": [{ "name": "Scarif", "class": "G", "color": "#fff4cc", "size": 1 }],
-      "bodies": [
-        { "id": "scarif", "name": "Scarif", "type": "tropical", "size": 0.6, "orbit": { "a": 1.0, "period": 360 },
-          "description": "Palm-fringed islands and turquoise shallows hide a heavily fortified military archive.",
-          "features": ["Citadel Tower data vault", "Shield gate"],
-          "hooks": ["A shield gate technician sells access codes, but they expire in six hours.", "Salvagers want help recovering data cores from a wreck in the shallows."] }
-      ]
-    },
-    {
-      "id": "geonosis", "name": "Geonosis", "grid": "R-16", "offset": [0.75, 0.25], "region": "Outer Rim", "sector": "Arkanis",
-      "summary": "A harsh, ringed rock world of hive spires and droid foundries.",
-      "stars": [{ "name": "Geonosis", "class": "K", "color": "#ffc78a", "size": 0.9 }],
-      "bodies": [
-        { "id": "geonosis", "name": "Geonosis", "type": "desert", "size": 0.6, "orbit": { "a": 1.0, "period": 256 }, "rings": true,
-          "description": "Red mesas and termite-like spires hide vast underground foundries. Meteor storms from its ring regularly batter the surface.",
-          "features": ["Hive spires", "Droid foundries", "Execution arena"],
-          "hooks": ["A sealed foundry still has power; whatever is inside has been building for years.", "Scavengers found a hive queen's chamber, and the drones are waking up."] }
+      "stars": [
+        {
+          "name": "Y'Toub",
+          "class": "G",
+          "color": "#ffe9a8",
+          "size": 1
+        }
       ],
-      "belts": [{ "name": "Geonosian asteroid field", "inner": 1.5, "outer": 1.8 }]
+      "bodies": [
+        {
+          "id": "nal-hutta",
+          "name": "Nal Hutta",
+          "type": "swamp",
+          "size": 0.75,
+          "orbit": {
+            "a": 1.3,
+            "period": 413
+          },
+          "description": "Fetid swamps, oil-slicked rivers and gaudy palaces. The Hutt kajidics rule from here and their moon Nar Shaddaa.",
+          "hooks": [
+            "A Hutt crime lord's heir wants the crew to arrange an 'accident' for a sibling.",
+            "A shipment of rare animals for a Hutt menagerie has escaped into the swamp."
+          ],
+          "moons": [
+            {
+              "id": "nar-shaddaa",
+              "name": "Nar Shaddaa",
+              "type": "ecumenopolis",
+              "size": 0.3,
+              "orbit": {
+                "a": 3.4,
+                "period": 13
+              },
+              "description": "The Smuggler's Moon: a vertical city of vice, debt and opportunity.",
+              "hooks": [
+                "A smuggler owes money to three different kajidics and offers the crew a cut to escape."
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-      "id": "tatooine", "name": "Tatooine", "grid": "R-16", "offset": [0.45, 0.65], "region": "Outer Rim", "sector": "Arkanis",
+      "id": "lothal",
+      "name": "Lothal",
+      "grid": "U-7",
+      "offset": [
+        0.2,
+        0.15
+      ],
+      "region": "Outer Rim",
+      "sector": "Lothal",
+      "summary": "A backwater farming world of plains and stone spires, turned into an industrial hub.",
+      "stars": [
+        {
+          "name": "Lothal",
+          "class": "G",
+          "color": "#fff1c7",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "lothal",
+          "name": "Lothal",
+          "type": "grassland",
+          "size": 0.62,
+          "orbit": {
+            "a": 1.1,
+            "period": 333
+          },
+          "description": "Tall grass, rock formations and farm communities sit uneasily beside factories and new spaceports. Wolves of uncommon size roam the plains.",
+          "hooks": [
+            "Farmers are being forced off their land for a new factory; one family refuses to leave.",
+            "A local kid who 'hears things' has been taken in for questioning."
+          ],
+          "moons": [
+            {
+              "id": "lothal-moon",
+              "name": "Lothal moon",
+              "type": "barren",
+              "size": 0.18,
+              "orbit": {
+                "a": 3.2,
+                "period": 27
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bothawui",
+      "name": "Bothawui",
+      "grid": "R-14",
+      "offset": [
+        0.4,
+        0.5
+      ],
+      "region": "Mid Rim",
+      "sector": "Both",
+      "summary": "Homeworld of the Bothans and the centre of the galaxy's most famous information network.",
+      "stars": [
+        {
+          "name": "Both",
+          "class": "G",
+          "color": "#fff0bf",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "bothawui",
+          "name": "Bothawui",
+          "type": "grassland",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.1,
+            "period": 322
+          },
+          "description": "Courteous, politic and endlessly scheming, Bothans trade secrets the way others trade credits.",
+          "hooks": [
+            "A spy offers the crew valuable intelligence, but delivering the payment means betraying a friend.",
+            "Two Bothan clans are bidding for the same data chip, and the crew are holding it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kamino",
+      "name": "Kamino",
+      "grid": "S-15",
+      "offset": [
+        0.7,
+        0.4
+      ],
+      "region": "Wild Space",
+      "sector": "Abrion",
+      "summary": "A storm-wracked ocean world beyond the Rim, home to expert cloners.",
+      "stars": [
+        {
+          "name": "Kamino",
+          "class": "K",
+          "color": "#ffd8a0",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "kamino",
+          "name": "Kamino",
+          "type": "ocean",
+          "size": 0.7,
+          "orbit": {
+            "a": 1.0,
+            "period": 463
+          },
+          "description": "Endless storms lash stilt cities above a planet-wide sea. The Kaminoans sell their cloning genius to whoever can afford it.",
+          "features": [
+            "Tipoca City",
+            "Cloning facilities"
+          ],
+          "hooks": [
+            "A Kaminoan scientist wants to defect, and she is bringing a very valuable sample.",
+            "Rumour says a decommissioned cloning lab was not fully emptied."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scarif",
+      "name": "Scarif",
+      "grid": "S-15",
+      "offset": [
+        0.25,
+        0.75
+      ],
+      "region": "Outer Rim",
+      "sector": "Abrion",
+      "summary": "A tropical world of islands and lagoons, guarded by a planetary shield.",
+      "stars": [
+        {
+          "name": "Scarif",
+          "class": "G",
+          "color": "#fff4cc",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "scarif",
+          "name": "Scarif",
+          "type": "tropical",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.0,
+            "period": 360
+          },
+          "description": "Palm-fringed islands and turquoise shallows hide a heavily fortified military archive.",
+          "features": [
+            "Citadel Tower data vault",
+            "Shield gate"
+          ],
+          "hooks": [
+            "A shield gate technician sells access codes, but they expire in six hours.",
+            "Salvagers want help recovering data cores from a wreck in the shallows."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geonosis",
+      "name": "Geonosis",
+      "grid": "R-16",
+      "offset": [
+        0.75,
+        0.25
+      ],
+      "region": "Outer Rim",
+      "sector": "Arkanis",
+      "summary": "A harsh, ringed rock world of hive spires and droid foundries.",
+      "stars": [
+        {
+          "name": "Geonosis",
+          "class": "K",
+          "color": "#ffc78a",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "geonosis",
+          "name": "Geonosis",
+          "type": "desert",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.0,
+            "period": 256
+          },
+          "rings": true,
+          "description": "Red mesas and termite-like spires hide vast underground foundries. Meteor storms from its ring regularly batter the surface.",
+          "features": [
+            "Hive spires",
+            "Droid foundries",
+            "Execution arena"
+          ],
+          "hooks": [
+            "A sealed foundry still has power; whatever is inside has been building for years.",
+            "Scavengers found a hive queen's chamber, and the drones are waking up."
+          ]
+        }
+      ],
+      "belts": [
+        {
+          "name": "Geonosian asteroid field",
+          "inner": 1.5,
+          "outer": 1.8
+        }
+      ]
+    },
+    {
+      "id": "tatooine",
+      "name": "Tatooine",
+      "grid": "R-16",
+      "offset": [
+        0.45,
+        0.65
+      ],
+      "region": "Outer Rim",
+      "sector": "Arkanis",
       "summary": "A harsh desert world under twin suns, far from anywhere that matters, run by Hutts and haunted by Tusken Raiders.",
       "stars": [
-        { "name": "Tatoo I", "class": "G", "color": "#ffe39a", "size": 0.9, "binary": { "a": 0.18, "period": 6, "phase": 0 } },
-        { "name": "Tatoo II", "class": "K", "color": "#ffb96a", "size": 0.75, "binary": { "a": 0.18, "period": 6, "phase": 0.5 } }
+        {
+          "name": "Tatoo I",
+          "class": "G",
+          "color": "#ffe39a",
+          "size": 0.9,
+          "binary": {
+            "a": 0.18,
+            "period": 6,
+            "phase": 0
+          }
+        },
+        {
+          "name": "Tatoo II",
+          "class": "K",
+          "color": "#ffb96a",
+          "size": 0.75,
+          "binary": {
+            "a": 0.18,
+            "period": 6,
+            "phase": 0.5
+          }
+        }
       ],
       "bodies": [
-        { "id": "tatooine", "name": "Tatooine", "type": "desert", "size": 0.6, "orbit": { "a": 1.1, "period": 304, "phase": 0.3 },
+        {
+          "id": "tatooine",
+          "name": "Tatooine",
+          "type": "desert",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.1,
+            "period": 304,
+            "phase": 0.3
+          },
           "description": "A sun-blasted world of dunes, canyons and moisture farms. Spaceports like Mos Eisley and Mos Espa attract smugglers, bounty hunters and those who want to vanish.",
-          "features": ["Mos Eisley spaceport", "Mos Espa and the podracing circuit", "Jundland Wastes", "Dune Sea", "Jabba's palace"],
+          "features": [
+            "Mos Eisley spaceport",
+            "Mos Espa and the podracing circuit",
+            "Jundland Wastes",
+            "Dune Sea",
+            "Jabba's palace"
+          ],
           "hooks": [
             "A moisture farmer's vaporators are being sabotaged, and the trail leads to a Hutt enforcer.",
             "A Tusken clan has taken a hostage, but the hostage may be the one who started the feud.",
             "A podracer pilot needs a mechanic and a bodyguard before a race that someone wants her to lose."
           ],
           "moons": [
-            { "id": "ghomrassen", "name": "Ghomrassen", "type": "barren", "size": 0.18, "orbit": { "a": 3.0, "period": 12 } },
-            { "id": "guermessa", "name": "Guermessa", "type": "barren", "size": 0.16, "orbit": { "a": 4.0, "period": 19 } },
-            { "id": "chenini", "name": "Chenini", "type": "ice", "size": 0.15, "orbit": { "a": 5.0, "period": 27 } }
-          ] },
-        { "id": "ohann", "name": "Ohann", "type": "gas", "size": 1.2, "orbit": { "a": 2.4, "period": 1400, "phase": 0.7 }, "description": "A pale gas giant with a cluster of icy moons." },
-        { "id": "adriana", "name": "Adriana", "type": "gas", "size": 1.0, "orbit": { "a": 3.4, "period": 2600, "phase": 0.15 }, "rings": true, "description": "A distant ringed gas giant, sometimes used as a hiding place by smugglers." }
+            {
+              "id": "ghomrassen",
+              "name": "Ghomrassen",
+              "type": "barren",
+              "size": 0.18,
+              "orbit": {
+                "a": 3.0,
+                "period": 12
+              }
+            },
+            {
+              "id": "guermessa",
+              "name": "Guermessa",
+              "type": "barren",
+              "size": 0.16,
+              "orbit": {
+                "a": 4.0,
+                "period": 19
+              }
+            },
+            {
+              "id": "chenini",
+              "name": "Chenini",
+              "type": "ice",
+              "size": 0.15,
+              "orbit": {
+                "a": 5.0,
+                "period": 27
+              }
+            }
+          ]
+        },
+        {
+          "id": "ohann",
+          "name": "Ohann",
+          "type": "gas",
+          "size": 1.2,
+          "orbit": {
+            "a": 2.4,
+            "period": 1400,
+            "phase": 0.7
+          },
+          "description": "A pale gas giant with a cluster of icy moons."
+        },
+        {
+          "id": "adriana",
+          "name": "Adriana",
+          "type": "gas",
+          "size": 1.0,
+          "orbit": {
+            "a": 3.4,
+            "period": 2600,
+            "phase": 0.15
+          },
+          "rings": true,
+          "description": "A distant ringed gas giant, sometimes used as a hiding place by smugglers."
+        }
       ]
     },
     {
-      "id": "ryloth", "name": "Ryloth", "grid": "R-17", "offset": [0.5, 0.4], "region": "Outer Rim", "sector": "Gaulus",
-      "summary": "A tidally locked world, home of the Twi'leks, scorched on one side and frozen on the other.",
-      "stars": [{ "name": "Ryloth", "class": "K", "color": "#ffc283", "size": 0.9 }],
-      "bodies": [
-        { "id": "ryloth", "name": "Ryloth", "type": "desert", "size": 0.6, "orbit": { "a": 0.9, "period": 305 },
-          "description": "Twi'lek cities hug the narrow twilight band between burning day and endless night. Its spice, ryll, draws exploiters of every kind.",
-          "features": ["Lessu", "Ryll spice mines", "The Bright Lands and Dark Lands"],
-          "hooks": ["A Free Ryloth cell needs weapons smuggled through an occupied spaceport.", "A slaver ring is operating out of a respectable trade house in Lessu."] }
-      ]
-    },
-    {
-      "id": "christophsis", "name": "Christophsis", "grid": "Q-16", "offset": [0.15, 0.1], "region": "Outer Rim", "sector": "Savareen",
-      "summary": "A glittering world of crystal formations and crystalline cities.",
-      "stars": [{ "name": "Christophsis", "class": "F", "color": "#f3f6ff", "size": 1.1 }],
-      "bodies": [
-        { "id": "christophsis", "name": "Christophsis", "type": "crystal", "size": 0.6, "orbit": { "a": 1.2, "period": 341 },
-          "description": "Cities of grown crystal shine in the light of a hot white star. Its wealth comes from crystal mining and trade.",
-          "hooks": ["A crystal resonates whenever a certain person comes near; the mining guild wants to study them.", "An old war bunker under the crystal fields still has armed sentries."] }
-      ]
-    },
-    {
-      "id": "naboo", "name": "Naboo", "grid": "O-17", "offset": [0.5, 0.5], "region": "Mid Rim", "sector": "Chommell",
-      "summary": "A lush, peaceful world of lakes and plains, shared by humans and the underwater Gungans.",
-      "stars": [{ "name": "Naboo", "class": "G", "color": "#fff2c4", "size": 1 }],
-      "bodies": [
-        { "id": "naboo", "name": "Naboo", "type": "forest", "size": 0.65, "orbit": { "a": 1.1, "period": 312, "phase": 0.5 },
-          "description": "Rolling plains, waterfalls and domed palaces above; Gungan bubble cities glow in the lakes below. Naboo has no true core, only a porous mantle laced with water tunnels.",
-          "features": ["Theed", "Otoh Gunga", "Lake Country"],
-          "hooks": ["A Gungan patrol found offworld survey equipment in the sacred swamps.", "A young delegate is threatened ahead of an election and wants protection that does not look like protection."],
-          "moons": [
-            { "id": "ohma-dun", "name": "Ohma-D'un", "type": "barren", "size": 0.18, "orbit": { "a": 3.0, "period": 15 } },
-            { "id": "rori", "name": "Rori", "type": "swamp", "size": 0.18, "orbit": { "a": 4.0, "period": 23 } }
-          ] }
-      ]
-    },
-    {
-      "id": "sullust", "name": "Sullust", "grid": "M-17", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Brema",
-      "summary": "A volcanic world whose people live in vast cave cities and build starships for half the galaxy.",
-      "stars": [{ "name": "Sullust", "class": "K", "color": "#ffc98f", "size": 0.9 }],
-      "bodies": [
-        { "id": "sullust", "name": "Sullust", "type": "lava", "size": 0.6, "orbit": { "a": 1.0, "period": 263 },
-          "description": "Toxic air and lava fields above; huge, comfortable cavern cities below. SoroSuub's factories dominate the economy.",
-          "hooks": ["A SoroSuub executive wants a whistleblower found before she reaches the press.", "A lava tube collapse has trapped a mining crew, and a rival company is in no hurry to help."] }
-      ]
-    },
-    {
-      "id": "eriadu", "name": "Eriadu", "grid": "M-18", "offset": [0.5, 0.4], "region": "Outer Rim", "sector": "Seswenna",
-      "summary": "A polluted industrial hub and seat of a powerful, ambitious family.",
-      "stars": [{ "name": "Eriadu", "class": "G", "color": "#ffeeb6", "size": 1 }],
-      "bodies": [
-        { "id": "eriadu", "name": "Eriadu", "type": "toxic", "size": 0.62, "orbit": { "a": 1.1, "period": 360 },
-          "description": "Smog-choked factory cities and a brutal frontier ethos shape its ambitious elite.",
-          "hooks": ["A family hunting estate is the venue for a 'friendly' competition where losing is lethal."] }
-      ]
-    },
-    {
-      "id": "utapau", "name": "Utapau", "grid": "N-19", "offset": [0.5, 0.3], "region": "Outer Rim", "sector": "Tarabba",
-      "summary": "A windswept world whose cities are built inside vast sinkholes.",
-      "stars": [{ "name": "Utapau", "class": "K", "color": "#ffca90", "size": 0.9 }],
-      "bodies": [
-        { "id": "utapau", "name": "Utapau", "type": "rocky", "size": 0.6, "orbit": { "a": 1.0, "period": 351 },
-          "description": "Surface winds are fierce, so the Pau'ans and Utai live in sinkhole cities lit by reflected sun and filled with flying mounts.",
-          "features": ["Pau City", "Sinkhole cities"],
-          "hooks": ["Something is moving in the deep water caves beneath a sinkhole, and dragon mounts refuse to fly there."],
-          "moons": [{ "id": "utapau-moon", "name": "Bodhi", "type": "barren", "size": 0.16, "orbit": { "a": 3.0, "period": 18 } }] }
-      ]
-    },
-    {
-      "id": "dagobah", "name": "Dagobah", "grid": "M-19", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Sluis",
-      "summary": "A mist-shrouded swamp world, ignored by almost everyone, thick with life and with the Force.",
-      "stars": [{ "name": "Dagobah", "class": "G", "color": "#fff0c0", "size": 1 }],
-      "bodies": [
-        { "id": "dagobah", "name": "Dagobah", "type": "swamp", "size": 0.6, "orbit": { "a": 1.1, "period": 341 },
-          "description": "Bogs, gnarled trees and fog so thick that sensors fail. Nothing of value, it seems, is here, and that is precisely why someone might hide on it.",
-          "hooks": ["A ship's navicomputer insists on dropping out of hyperspace near Dagobah, every time.", "A cave in the swamp shows each visitor something they fear; one crew member saw a face they know."] }
-      ]
-    },
-    {
-      "id": "mustafar", "name": "Mustafar", "grid": "L-19", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Atravis",
-      "summary": "A volcanic world of rivers of lava, mining platforms and dark legends.",
-      "stars": [{ "name": "Mustafar", "class": "M", "color": "#ffa36b", "size": 0.8 }],
-      "bodies": [
-        { "id": "mustafar", "name": "Mustafar", "type": "lava", "size": 0.5, "orbit": { "a": 0.7, "period": 412 },
-          "description": "Squeezed by two gas giants, Mustafar boils with volcanoes. Mining guilds harvest precious ores from its lava rivers.",
-          "hooks": ["A mining platform has gone silent, and its distress beacon uses a decades-old code.", "A collector wants a sample of rare ore from a fortress no one is supposed to approach."] },
-        { "id": "jestefad", "name": "Jestefad", "type": "gas", "size": 1.2, "orbit": { "a": 1.4, "period": 900, "phase": 0.5 }, "description": "A gas giant whose gravity helps tear Mustafar's crust apart." }
-      ]
-    },
-    {
-      "id": "hoth", "name": "Hoth", "grid": "K-18", "offset": [0.4, 0.6], "region": "Outer Rim", "sector": "Anoat",
-      "summary": "A frozen world at the edge of a dense asteroid belt, ideal for anyone who wants to disappear.",
-      "stars": [{ "name": "Hoth", "class": "K", "color": "#ffd6a6", "size": 0.9 }],
-      "bodies": [
-        { "id": "hoth-1", "name": "Hoth I", "type": "barren", "size": 0.25, "orbit": { "a": 0.4, "period": 70 } },
-        { "id": "hoth-2", "name": "Hoth II", "type": "toxic", "size": 0.35, "orbit": { "a": 0.7, "period": 150 } },
-        { "id": "hoth", "name": "Hoth", "type": "ice", "size": 0.55, "orbit": { "a": 2.4, "period": 549, "phase": 0.4 },
-          "description": "Snowfields, glaciers and storms that kill an unprotected person by nightfall. Wampas and tauntauns are among the few things that live here.",
-          "features": ["Ice caves", "Northern glaciers"],
-          "hooks": ["A crashed courier ship's black box is somewhere under the snow, and so is a wampa.", "A scout found perfectly preserved ruins in the ice, older than any record of the system."],
-          "moons": [{ "id": "hoth-moon", "name": "Hoth moon", "type": "ice", "size": 0.16, "orbit": { "a": 3.0, "period": 20 } }] }
+      "id": "ryloth",
+      "name": "Ryloth",
+      "grid": "R-17",
+      "offset": [
+        0.5,
+        0.4
       ],
-      "belts": [{ "name": "Hoth asteroid belt", "inner": 1.4, "outer": 1.9 }]
+      "region": "Outer Rim",
+      "sector": "Gaulus",
+      "summary": "A tidally locked world, home of the Twi'leks, scorched on one side and frozen on the other.",
+      "stars": [
+        {
+          "name": "Ryloth",
+          "class": "K",
+          "color": "#ffc283",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "ryloth",
+          "name": "Ryloth",
+          "type": "desert",
+          "size": 0.6,
+          "orbit": {
+            "a": 0.9,
+            "period": 305
+          },
+          "description": "Twi'lek cities hug the narrow twilight band between burning day and endless night. Its spice, ryll, draws exploiters of every kind.",
+          "features": [
+            "Lessu",
+            "Ryll spice mines",
+            "The Bright Lands and Dark Lands"
+          ],
+          "hooks": [
+            "A Free Ryloth cell needs weapons smuggled through an occupied spaceport.",
+            "A slaver ring is operating out of a respectable trade house in Lessu."
+          ]
+        }
+      ]
     },
     {
-      "id": "bespin", "name": "Bespin", "grid": "K-18", "offset": [0.8, 0.25], "region": "Outer Rim", "sector": "Anoat",
+      "id": "christophsis",
+      "name": "Christophsis",
+      "grid": "Q-16",
+      "offset": [
+        0.15,
+        0.1
+      ],
+      "region": "Outer Rim",
+      "sector": "Savareen",
+      "summary": "A glittering world of crystal formations and crystalline cities.",
+      "stars": [
+        {
+          "name": "Christophsis",
+          "class": "F",
+          "color": "#f3f6ff",
+          "size": 1.1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "christophsis",
+          "name": "Christophsis",
+          "type": "crystal",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.2,
+            "period": 341
+          },
+          "description": "Cities of grown crystal shine in the light of a hot white star. Its wealth comes from crystal mining and trade.",
+          "hooks": [
+            "A crystal resonates whenever a certain person comes near; the mining guild wants to study them.",
+            "An old war bunker under the crystal fields still has armed sentries."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "naboo",
+      "name": "Naboo",
+      "grid": "O-17",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Mid Rim",
+      "sector": "Chommell",
+      "summary": "A lush, peaceful world of lakes and plains, shared by humans and the underwater Gungans.",
+      "stars": [
+        {
+          "name": "Naboo",
+          "class": "G",
+          "color": "#fff2c4",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "naboo",
+          "name": "Naboo",
+          "type": "forest",
+          "size": 0.65,
+          "orbit": {
+            "a": 1.1,
+            "period": 312,
+            "phase": 0.5
+          },
+          "description": "Rolling plains, waterfalls and domed palaces above; Gungan bubble cities glow in the lakes below. Naboo has no true core, only a porous mantle laced with water tunnels.",
+          "features": [
+            "Theed",
+            "Otoh Gunga",
+            "Lake Country"
+          ],
+          "hooks": [
+            "A Gungan patrol found offworld survey equipment in the sacred swamps.",
+            "A young delegate is threatened ahead of an election and wants protection that does not look like protection."
+          ],
+          "moons": [
+            {
+              "id": "ohma-dun",
+              "name": "Ohma-D'un",
+              "type": "barren",
+              "size": 0.18,
+              "orbit": {
+                "a": 3.0,
+                "period": 15
+              }
+            },
+            {
+              "id": "rori",
+              "name": "Rori",
+              "type": "swamp",
+              "size": 0.18,
+              "orbit": {
+                "a": 4.0,
+                "period": 23
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sullust",
+      "name": "Sullust",
+      "grid": "M-17",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Brema",
+      "summary": "A volcanic world whose people live in vast cave cities and build starships for half the galaxy.",
+      "stars": [
+        {
+          "name": "Sullust",
+          "class": "K",
+          "color": "#ffc98f",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "sullust",
+          "name": "Sullust",
+          "type": "lava",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.0,
+            "period": 263
+          },
+          "description": "Toxic air and lava fields above; huge, comfortable cavern cities below. SoroSuub's factories dominate the economy.",
+          "hooks": [
+            "A SoroSuub executive wants a whistleblower found before she reaches the press.",
+            "A lava tube collapse has trapped a mining crew, and a rival company is in no hurry to help."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eriadu",
+      "name": "Eriadu",
+      "grid": "M-18",
+      "offset": [
+        0.5,
+        0.4
+      ],
+      "region": "Outer Rim",
+      "sector": "Seswenna",
+      "summary": "A polluted industrial hub and seat of a powerful, ambitious family.",
+      "stars": [
+        {
+          "name": "Eriadu",
+          "class": "G",
+          "color": "#ffeeb6",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "eriadu",
+          "name": "Eriadu",
+          "type": "toxic",
+          "size": 0.62,
+          "orbit": {
+            "a": 1.1,
+            "period": 360
+          },
+          "description": "Smog-choked factory cities and a brutal frontier ethos shape its ambitious elite.",
+          "hooks": [
+            "A family hunting estate is the venue for a 'friendly' competition where losing is lethal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "utapau",
+      "name": "Utapau",
+      "grid": "N-19",
+      "offset": [
+        0.5,
+        0.3
+      ],
+      "region": "Outer Rim",
+      "sector": "Tarabba",
+      "summary": "A windswept world whose cities are built inside vast sinkholes.",
+      "stars": [
+        {
+          "name": "Utapau",
+          "class": "K",
+          "color": "#ffca90",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "utapau",
+          "name": "Utapau",
+          "type": "rocky",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.0,
+            "period": 351
+          },
+          "description": "Surface winds are fierce, so the Pau'ans and Utai live in sinkhole cities lit by reflected sun and filled with flying mounts.",
+          "features": [
+            "Pau City",
+            "Sinkhole cities"
+          ],
+          "hooks": [
+            "Something is moving in the deep water caves beneath a sinkhole, and dragon mounts refuse to fly there."
+          ],
+          "moons": [
+            {
+              "id": "utapau-moon",
+              "name": "Bodhi",
+              "type": "barren",
+              "size": 0.16,
+              "orbit": {
+                "a": 3.0,
+                "period": 18
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dagobah",
+      "name": "Dagobah",
+      "grid": "M-19",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Sluis",
+      "summary": "A mist-shrouded swamp world, ignored by almost everyone, thick with life and with the Force.",
+      "stars": [
+        {
+          "name": "Dagobah",
+          "class": "G",
+          "color": "#fff0c0",
+          "size": 1
+        }
+      ],
+      "bodies": [
+        {
+          "id": "dagobah",
+          "name": "Dagobah",
+          "type": "swamp",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.1,
+            "period": 341
+          },
+          "description": "Bogs, gnarled trees and fog so thick that sensors fail. Nothing of value, it seems, is here, and that is precisely why someone might hide on it.",
+          "hooks": [
+            "A ship's navicomputer insists on dropping out of hyperspace near Dagobah, every time.",
+            "A cave in the swamp shows each visitor something they fear; one crew member saw a face they know."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mustafar",
+      "name": "Mustafar",
+      "grid": "L-19",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Atravis",
+      "summary": "A volcanic world of rivers of lava, mining platforms and dark legends.",
+      "stars": [
+        {
+          "name": "Mustafar",
+          "class": "M",
+          "color": "#ffa36b",
+          "size": 0.8
+        }
+      ],
+      "bodies": [
+        {
+          "id": "mustafar",
+          "name": "Mustafar",
+          "type": "lava",
+          "size": 0.5,
+          "orbit": {
+            "a": 0.7,
+            "period": 412
+          },
+          "description": "Squeezed by two gas giants, Mustafar boils with volcanoes. Mining guilds harvest precious ores from its lava rivers.",
+          "hooks": [
+            "A mining platform has gone silent, and its distress beacon uses a decades-old code.",
+            "A collector wants a sample of rare ore from a fortress no one is supposed to approach."
+          ]
+        },
+        {
+          "id": "jestefad",
+          "name": "Jestefad",
+          "type": "gas",
+          "size": 1.2,
+          "orbit": {
+            "a": 1.4,
+            "period": 900,
+            "phase": 0.5
+          },
+          "description": "A gas giant whose gravity helps tear Mustafar's crust apart."
+        }
+      ]
+    },
+    {
+      "id": "hoth",
+      "name": "Hoth",
+      "grid": "K-18",
+      "offset": [
+        0.4,
+        0.6
+      ],
+      "region": "Outer Rim",
+      "sector": "Anoat",
+      "summary": "A frozen world at the edge of a dense asteroid belt, ideal for anyone who wants to disappear.",
+      "stars": [
+        {
+          "name": "Hoth",
+          "class": "K",
+          "color": "#ffd6a6",
+          "size": 0.9
+        }
+      ],
+      "bodies": [
+        {
+          "id": "hoth-1",
+          "name": "Hoth I",
+          "type": "barren",
+          "size": 0.25,
+          "orbit": {
+            "a": 0.4,
+            "period": 70
+          }
+        },
+        {
+          "id": "hoth-2",
+          "name": "Hoth II",
+          "type": "toxic",
+          "size": 0.35,
+          "orbit": {
+            "a": 0.7,
+            "period": 150
+          }
+        },
+        {
+          "id": "hoth",
+          "name": "Hoth",
+          "type": "ice",
+          "size": 0.55,
+          "orbit": {
+            "a": 2.4,
+            "period": 549,
+            "phase": 0.4
+          },
+          "description": "Snowfields, glaciers and storms that kill an unprotected person by nightfall. Wampas and tauntauns are among the few things that live here.",
+          "features": [
+            "Ice caves",
+            "Northern glaciers"
+          ],
+          "hooks": [
+            "A crashed courier ship's black box is somewhere under the snow, and so is a wampa.",
+            "A scout found perfectly preserved ruins in the ice, older than any record of the system."
+          ],
+          "moons": [
+            {
+              "id": "hoth-moon",
+              "name": "Hoth moon",
+              "type": "ice",
+              "size": 0.16,
+              "orbit": {
+                "a": 3.0,
+                "period": 20
+              }
+            }
+          ]
+        }
+      ],
+      "belts": [
+        {
+          "name": "Hoth asteroid belt",
+          "inner": 1.4,
+          "outer": 1.9
+        }
+      ]
+    },
+    {
+      "id": "bespin",
+      "name": "Bespin",
+      "grid": "K-18",
+      "offset": [
+        0.8,
+        0.25
+      ],
+      "region": "Outer Rim",
+      "sector": "Anoat",
       "summary": "A gas giant with floating mining colonies, the most famous being Cloud City.",
-      "stars": [{ "name": "Bespin", "class": "G", "color": "#fff0c6", "size": 1 }],
+      "stars": [
+        {
+          "name": "Bespin",
+          "class": "G",
+          "color": "#fff0c6",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "bespin", "name": "Bespin", "type": "gas", "size": 1.5, "orbit": { "a": 2.0, "period": 5110 },
+        {
+          "id": "bespin",
+          "name": "Bespin",
+          "type": "gas",
+          "size": 1.5,
+          "orbit": {
+            "a": 2.0,
+            "period": 5110
+          },
           "description": "A rose-and-gold gas giant whose habitable band hosts floating cities harvesting tibanna gas.",
-          "features": ["Cloud City", "Tibanna refineries"],
-          "hooks": ["Cloud City's administrator needs a quiet favour: an inspector must not see a certain refinery.", "A sabacc game on Cloud City has a ship as its prize, and a cheat at the table."],
-          "moons": [{ "id": "hesperidium-bespin", "name": "H'gaard", "type": "barren", "size": 0.2, "orbit": { "a": 3.0, "period": 11 } }] }
+          "features": [
+            "Cloud City",
+            "Tibanna refineries"
+          ],
+          "hooks": [
+            "Cloud City's administrator needs a quiet favour: an inspector must not see a certain refinery.",
+            "A sabacc game on Cloud City has a ship as its prize, and a cheat at the table."
+          ],
+          "moons": [
+            {
+              "id": "hesperidium-bespin",
+              "name": "H'gaard",
+              "type": "barren",
+              "size": 0.2,
+              "orbit": {
+                "a": 3.0,
+                "period": 11
+              }
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "felucia", "name": "Felucia", "grid": "R-6", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Thanium",
+      "id": "felucia",
+      "name": "Felucia",
+      "grid": "R-6",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Thanium",
       "summary": "A humid world of giant fungi and colourful, dangerous plant life.",
-      "stars": [{ "name": "Felucia", "class": "G", "color": "#fff1c8", "size": 1 }],
+      "stars": [
+        {
+          "name": "Felucia",
+          "class": "G",
+          "color": "#fff1c8",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "felucia", "name": "Felucia", "type": "fungal", "size": 0.6, "orbit": { "a": 1.0, "period": 231 },
+        {
+          "id": "felucia",
+          "name": "Felucia",
+          "type": "fungal",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.0,
+            "period": 231
+          },
           "description": "Towering fungi and translucent plants glow in shades of red and blue. Much of the life here eats whatever stays still too long.",
-          "hooks": ["A medical company has a remote research outpost that stopped responding after a breakthrough.", "A farmer village is being squeezed by pirates and wants protection without paying in credits."] }
+          "hooks": [
+            "A medical company has a remote research outpost that stopped responding after a breakthrough.",
+            "A farmer village is being squeezed by pirates and wants protection without paying in credits."
+          ]
+        }
       ]
     },
     {
-      "id": "endor", "name": "Endor", "grid": "H-16", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Moddell",
+      "id": "endor",
+      "name": "Endor",
+      "grid": "H-16",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Moddell",
       "summary": "A remote gas giant whose forest moon is home to the Ewoks.",
-      "stars": [{ "name": "Endor I", "class": "G", "color": "#fff0c4", "size": 1 }],
+      "stars": [
+        {
+          "name": "Endor I",
+          "class": "G",
+          "color": "#fff0c4",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "endor-prime", "name": "Endor", "type": "gas", "size": 1.4, "orbit": { "a": 2.0, "period": 4100 },
+        {
+          "id": "endor-prime",
+          "name": "Endor",
+          "type": "gas",
+          "size": 1.4,
+          "orbit": {
+            "a": 2.0,
+            "period": 4100
+          },
           "description": "A blue-grey gas giant ringed by nine moons.",
           "moons": [
-            { "id": "forest-moon", "name": "Forest Moon of Endor", "type": "forest", "size": 0.3, "orbit": { "a": 3.2, "period": 6 },
+            {
+              "id": "forest-moon",
+              "name": "Forest Moon of Endor",
+              "type": "forest",
+              "size": 0.3,
+              "orbit": {
+                "a": 3.2,
+                "period": 6
+              },
               "description": "Ancient redwood forests, mountain valleys and Ewok villages high in the trees. Hard to reach and easy to get lost on.",
-              "hooks": ["An Ewok village believes the crew's droid is a god and refuses to let it leave.", "Bits of a wrecked starship have scattered across the forest, and several groups want the same piece."] },
-            { "id": "endor-moon-2", "name": "Kef Bir", "type": "ocean", "size": 0.22, "orbit": { "a": 4.6, "period": 12 } }
-          ] }
+              "hooks": [
+                "An Ewok village believes the crew's droid is a god and refuses to let it leave.",
+                "Bits of a wrecked starship have scattered across the forest, and several groups want the same piece."
+              ]
+            },
+            {
+              "id": "endor-moon-2",
+              "name": "Kef Bir",
+              "type": "ocean",
+              "size": 0.22,
+              "orbit": {
+                "a": 4.6,
+                "period": 12
+              }
+            }
+          ]
+        }
       ]
     },
     {
-      "id": "raxus", "name": "Raxus", "grid": "S-5", "offset": [0.5, 0.5], "region": "Outer Rim", "sector": "Tion Hegemony",
+      "id": "raxus",
+      "name": "Raxus",
+      "grid": "S-5",
+      "offset": [
+        0.5,
+        0.5
+      ],
+      "region": "Outer Rim",
+      "sector": "Tion Hegemony",
       "summary": "A planned capital world of parks and formal plazas, once the seat of the Separatist Parliament.",
-      "stars": [{ "name": "Raxus", "class": "G", "color": "#fff0bf", "size": 1 }],
+      "stars": [
+        {
+          "name": "Raxus",
+          "class": "G",
+          "color": "#fff0bf",
+          "size": 1
+        }
+      ],
       "bodies": [
-        { "id": "raxus", "name": "Raxus", "type": "grassland", "size": 0.6, "orbit": { "a": 1.1, "period": 340 },
+        {
+          "id": "raxus",
+          "name": "Raxus",
+          "type": "grassland",
+          "size": 0.6,
+          "orbit": {
+            "a": 1.1,
+            "period": 340
+          },
           "description": "Clean, ordered and green. Its parliament halls project an image of peace that its war councils do not share.",
-          "hooks": ["A parliament delegate secretly wants to open peace talks and needs a neutral courier."] }
+          "hooks": [
+            "A parliament delegate secretly wants to open peace talks and needs a neutral courier."
+          ]
+        }
       ]
     }
   ]

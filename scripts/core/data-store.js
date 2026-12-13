@@ -149,8 +149,14 @@ export class DataStore {
     this.state.presets ??= {};
     this.state.customFactions ??= [];
     this.state.visibility ??= {};
+    this.state.factionEdits ??= {};
+    this.state.removedFactions ??= [];
     if (!this.presets[this.state.activePreset]) this.state.activePreset = this.defaultPreset;
-    this.factions = [...this.baseFactions, ...this.state.customFactions];
+    const removed = new Set(this.state.removedFactions);
+    this.factions = [
+      ...this.baseFactions.filter((f) => !removed.has(f.id)).map((f) => ({ ...f, ...(this.state.factionEdits[f.id] ?? {}), builtIn: true })),
+      ...this.state.customFactions.map((f) => ({ ...f, custom: true }))
+    ];
     this.factionById = new Map(this.factions.map((f) => [f.id, f]));
   }
 
@@ -234,7 +240,7 @@ export class DataStore {
         const s = this.system(id);
         if (s) explicit.push({ x: s.x, y: s.y, faction });
       }
-      this._owner = buildOwnerMap(this.regionMap, this.factions, this.zones(), explicit);
+      this._owner = buildOwnerMap(this.regionMap, this.factions, this.zones(), explicit, this.systems);
     }
     return this._owner;
   }
@@ -416,24 +422,59 @@ export class DataStore {
     await this._commit();
   }
 
-  async addFaction({ name, color, status }) {
+  async addFaction({ name, color, status, description = "", type = "independent", eras = [] }) {
     this._requireGM();
     const base = slug(name) || "faction";
     let id = `custom-${base}`;
     let n = 2;
     while (this.factionById.has(id)) id = `custom-${base}-${n++}`;
-    this.state.customFactions.push({ id, name, color, status: status || `Held by ${name}`, custom: true });
+    this.state.customFactions.push({ id, name, color, status: status || `Held by ${name}`, description, type, eras });
     await this._commit();
     return id;
   }
 
+  /** Edit any faction. Built-in factions keep their defaults and store only the changes. */
+  async updateFaction(id, patch) {
+    this._requireGM();
+    const custom = this.state.customFactions.find((f) => f.id === id);
+    if (custom) Object.assign(custom, patch);
+    else this.state.factionEdits[id] = { ...(this.state.factionEdits[id] ?? {}), ...patch };
+    await this._commit();
+  }
+
+  isFactionEdited(id) {
+    return !!this.state.factionEdits?.[id];
+  }
+
+  async resetFaction(id) {
+    this._requireGM();
+    delete this.state.factionEdits[id];
+    await this._commit();
+  }
+
+  /** Delete a faction. Systems it held directly become unclaimed; built-in factions can be restored. */
   async removeFaction(id) {
     this._requireGM();
-    this.state.customFactions = this.state.customFactions.filter((f) => f.id !== id);
+    if (this.state.customFactions.some((f) => f.id === id)) {
+      this.state.customFactions = this.state.customFactions.filter((f) => f.id !== id);
+    } else if (!this.state.removedFactions.includes(id)) {
+      this.state.removedFactions.push(id);
+    }
     for (const ps of Object.values(this.state.presets)) {
       for (const [sys, f] of Object.entries(ps.control)) if (f === id) ps.control[sys] = null;
     }
     await this._commit();
+  }
+
+  async restoreBuiltInFactions() {
+    this._requireGM();
+    this.state.removedFactions = [];
+    await this._commit();
+  }
+
+  /** Systems held by a faction under the active preset, featured systems first. */
+  systemsOf(factionId) {
+    return this.visibleSystems().filter((s) => this.controlOf(s.id) === factionId);
   }
 
   exportState() {

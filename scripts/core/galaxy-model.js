@@ -112,6 +112,8 @@ export function buildRegionMap(systems) {
   const w = Math.ceil(GALAXY.width / res);
   const h = Math.ceil(GALAXY.height / res);
   const data = new Int8Array(w * h).fill(-1);
+  const nearestSys = new Int32Array(w * h).fill(-1);
+  systems.forEach((s, i) => (s._i = i));
   const buckets = bucketIndex(systems.filter((s) => s.regionIndex >= 0));
   const sigma = 0.6;
   const k = 1 / (2 * sigma * sigma);
@@ -124,6 +126,8 @@ export function buildRegionMap(systems) {
       const x = (px + 0.5) * res;
       votes.fill(0);
       let total = 0;
+      let nearD = 0.81;
+      let nearI = -1;
       const cx = Math.floor(x);
       const cy = Math.floor(y);
       for (let gy = cy - 2; gy <= cy + 2; gy++) {
@@ -133,12 +137,17 @@ export function buildRegionMap(systems) {
           for (const s of list) {
             const d2 = (s.x - x) ** 2 + (s.y - y) ** 2;
             if (d2 > reach * reach) continue;
+            if (d2 < nearD) {
+              nearD = d2;
+              nearI = s._i;
+            }
             const wgt = Math.exp(-d2 * k);
             votes[s.regionIndex] += wgt;
             total += wgt;
           }
         }
       }
+      nearestSys[py * w + px] = nearI;
       if (total < 0.35) continue;
       let best = 0;
       for (let r = 1; r < votes.length; r++) if (votes[r] > votes[best]) best = r;
@@ -146,7 +155,7 @@ export function buildRegionMap(systems) {
       if (votes[best] > peak[best].v) peak[best] = { v: votes[best], x, y };
     }
   }
-  return { w, h, res, data, peak };
+  return { w, h, res, data, peak, nearestSys };
 }
 
 export function rasterAt(map, x, y) {
@@ -160,12 +169,13 @@ export function rasterAt(map, x, y) {
 /* Faction territory                                                   */
 /* ------------------------------------------------------------------ */
 
-const SYSTEM_REACH = 1.5; // how far a held system projects control
-const HOLE_REACH = 0.55; // an explicitly unclaimed system carves a pocket out of zones
+const SYSTEM_REACH = 0.7; // how far a system with an explicit owner projects control
+const HOLE_REACH = 0.45; // an explicitly unclaimed system carves a pocket out of zones
 
-function inZone(zone, x, y, region) {
+function inZone(zone, x, y, region, near) {
   if (zone.shape === "circle") return (x - zone.x) ** 2 + (y - zone.y) ** 2 <= zone.r ** 2;
   if (zone.shape === "regions") return region >= 0 && zone._regions.has(region);
+  if (zone.shape === "sectors") return near >= 0 && zone._sectors.has(near);
   if (zone.shape === "polygon") {
     const pts = zone.points;
     let inside = false;
@@ -184,13 +194,18 @@ function inZone(zone, x, y, region) {
  * galaxy; systems with an explicit owner then claim the space around them.
  * Returns { w, h, res, data: Int16Array of faction indices, factions: [ids] }.
  */
-export function buildOwnerMap(regionMap, factions, zones, explicit) {
+export function buildOwnerMap(regionMap, factions, zones, explicit, systems) {
   const { w, h, res } = regionMap;
   const factionIds = factions.map((f) => f.id);
   const index = new Map(factionIds.map((id, i) => [id, i]));
   const zs = zones
     .filter((z) => index.has(z.faction))
-    .map((z) => ({ ...z, _idx: index.get(z.faction), _regions: new Set((z.regions ?? []).map((n) => REGION_INDEX.get(n))) }));
+    .map((z) => {
+      const sectors = new Set(z.sectors ?? []);
+      const sectorSystems = new Set();
+      if (sectors.size) systems.forEach((s, i) => sectors.has(s.sector) && sectorSystems.add(i));
+      return { ...z, _idx: index.get(z.faction), _regions: new Set((z.regions ?? []).map((n) => REGION_INDEX.get(n))), _sectors: sectorSystems };
+    });
   const pts = explicit.map(({ x, y, faction }) => ({ x, y, idx: faction && index.has(faction) ? index.get(faction) : -1 }));
   const buckets = bucketIndex(pts);
   const data = new Int16Array(w * h).fill(-1);
@@ -202,8 +217,11 @@ export function buildOwnerMap(regionMap, factions, zones, explicit) {
       if (region < 0) continue;
       const x = (px + 0.5) * res;
       let idx = -1;
-      if (region !== UNKNOWN_REGIONS) {
-        for (const z of zs) if (inZone(z, x, y, region)) idx = z._idx;
+      const near = regionMap.nearestSys[i];
+      for (const z of zs) {
+        // region-wide zones stop at the Unknown Regions; circles, polygons and sectors reach anywhere
+        if (region === UNKNOWN_REGIONS && z.shape === "regions") continue;
+        if (inZone(z, x, y, region, near)) idx = z._idx;
       }
       const s = nearest(buckets, x, y, SYSTEM_REACH);
       if (s) {

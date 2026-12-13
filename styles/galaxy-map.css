@@ -890,3 +890,151 @@
   margin-top: 2px;
   color: #ffb3a0;
 }
+
+/* ---------- faction cards and editor ---------- */
+
+.swgm-legend li {
+  flex-wrap: wrap;
+  cursor: pointer;
+}
+
+.swgm-legend li:hover {
+  background: rgba(111, 211, 255, 0.06);
+}
+
+.swgm-legend li.open {
+  background: rgba(111, 211, 255, 0.05);
+  border-color: var(--swgm-line);
+}
+
+.swgm-legend .swgm-brush {
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.swgm-legend li:hover .swgm-brush {
+  opacity: 1;
+}
+
+.swgm-faction-card,
+.swgm-legend .swgm-faction-form {
+  flex: 1 0 100%;
+  margin: 6px 0 2px;
+  padding: 8px 10px;
+  cursor: default;
+  user-select: text;
+  background: rgba(5, 10, 22, 0.6);
+  border-left: 3px solid var(--c, var(--swgm-line-strong));
+  border-radius: 4px;
+}
+
+.swgm-faction-card p {
+  margin: 6px 0;
+}
+
+.swgm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.swgm-tag {
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--swgm-text);
+  background: rgba(110, 170, 255, 0.12);
+  border-radius: 8px;
+}
+
+.swgm-tag-era {
+  color: var(--swgm-accent);
+  background: rgba(255, 211, 107, 0.1);
+}
+
+.swgm-held {
+  margin: 6px 0;
+}
+
+.swgm-held .swgm-row {
+  margin-top: 4px;
+  gap: 4px;
+}
+
+.swgm-chip-btn {
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--swgm-cyan);
+  background: rgba(111, 211, 255, 0.08);
+  border: 1px solid rgba(111, 211, 255, 0.3);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.swgm-chip-btn:hover {
+  background: rgba(111, 211, 255, 0.18);
+}
+
+.swgm-faction-card .swgm-row {
+  margin-top: 8px;
+}
+
+.swgm-faction-tools {
+  margin-top: 10px;
+}
+
+.swgm-other-factions {
+  margin-top: 8px;
+}
+
+.swgm-other-factions summary {
+  font-size: 12px;
+  color: var(--swgm-cyan);
+  cursor: pointer;
+}
+
+.swgm-faction-form {
+  margin-top: 10px;
+}
+
+.swgm-form-row {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 8px;
+}
+
+.swgm-form-row input[type="color"] {
+  width: 100%;
+  height: 30px;
+  padding: 2px;
+  background: transparent;
+  border: 1px solid var(--swgm-line);
+  border-radius: 4px;
+}
+
+.swgm-eras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  margin: 0;
+  padding: 6px 8px 8px;
+  border: 1px solid var(--swgm-line);
+  border-radius: 4px;
+}
+
+.swgm-eras legend {
+  padding: 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--swgm-muted);
+}
+
+.swgm-edit .swgm-eras label.swgm-inline {
+  font-size: 12px;
+}

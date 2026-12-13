@@ -15,6 +15,24 @@ const TYPE_LABELS = {
 };
 const typeLabel = (t) => TYPE_LABELS[t] ?? (t ? t[0].toUpperCase() + t.slice(1) : "World");
 
+const FACTION_TYPES = {
+  government: "Government",
+  military: "Military power",
+  corporate: "Corporate",
+  criminal: "Criminal syndicate",
+  insurgent: "Insurgency",
+  religious: "Religious order",
+  hive: "Hive civilisation",
+  independent: "Independent"
+};
+const ERAS = {
+  "old-republic": "Old Republic",
+  "clone-wars": "Clone Wars",
+  imperial: "Imperial era",
+  "new-republic": "New Republic",
+  "first-order": "First Order era"
+};
+
 const lerp = (a, b, t) => a + (b - a) * t;
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
@@ -573,14 +591,16 @@ export class GalaxyMapWindow {
     const gm = s.isGM;
     const preset = s.activePreset;
     const counts = s.countByFaction();
-    const unclaimed = s.systems.length - Object.values(counts).reduce((a, b) => a + b, 0);
+    const unclaimed = s.visibleSystems().length - s.factions.reduce((a, f) => a + (counts[f.id] ?? 0), 0);
     const edits = Object.keys(s.state.presets[s.activePresetId]?.control ?? {}).length +
       Object.keys(s.state.presets[s.activePresetId]?.planets ?? {}).length;
     const L = this.galaxy.layers;
     const regionCounts = s.countByRegion();
     const unknownTotal = s.systems.filter((x) => x.regionIndex === UNKNOWN_REGIONS).length;
     const unknownHidden = s.hiddenCount(UNKNOWN_REGIONS);
-    const factions = s.factions.filter((f) => counts[f.id] || gm);
+    const order = (f) => (f.major ? 0 : 1);
+    const active = s.factions.filter((f) => counts[f.id]).sort((x, y) => order(x) - order(y) || (counts[y.id] ?? 0) - (counts[x.id] ?? 0));
+    const inactive = s.factions.filter((f) => !counts[f.id]).sort((x, y) => x.name.localeCompare(y.name));
 
     panel.innerHTML = `
       <section class="swgm-section">
@@ -597,30 +617,25 @@ export class GalaxyMapWindow {
       </section>
       <section class="swgm-section">
         <h3>Factions ${gm ? `<button type="button" class="swgm-btn swgm-paint-toggle ${this.paint.active ? "active" : ""}">${this.paint.active ? "Stop painting" : "Paint territory"}</button>` : ""}</h3>
+        ${this.paint.active ? `<p class="swgm-muted">Pick a faction below, then click systems on the map.</p>` : `<p class="swgm-muted">Click a faction for its details${gm ? ", or the brush to paint with it" : ""}.</p>`}
         <ul class="swgm-legend ${this.paint.active ? "painting" : ""}">
-          ${factions
-            .map(
-              (f) => `<li class="${this.paint.active && this.paint.faction === f.id ? "selected" : ""}" data-faction="${esc(f.id)}">
-                <span class="swgm-swatch" style="--c:${f.color}"></span>
-                <span class="swgm-fname">${esc(f.name)}</span>
-                <span class="swgm-count">${counts[f.id] ?? 0}</span>
-                ${gm && f.custom ? `<button type="button" class="swgm-icon-btn swgm-remove-faction" title="Remove faction">✕</button>` : ""}
-              </li>`
-            )
-            .join("")}
+          ${active.map((f) => this._factionRow(f, counts[f.id] ?? 0)).join("")}
           <li class="${this.paint.active && this.paint.faction === null ? "selected" : ""}" data-faction="">
             <span class="swgm-swatch swgm-swatch-empty"></span><span class="swgm-fname">Unclaimed</span><span class="swgm-count">${unclaimed}</span>
           </li>
         </ul>
         ${
+          gm && inactive.length
+            ? `<details class="swgm-other-factions" ${this._showOther ? "open" : ""}><summary>Other factions, not active in this era (${inactive.length})</summary>
+                <ul class="swgm-legend ${this.paint.active ? "painting" : ""}">${inactive.map((f) => this._factionRow(f, 0)).join("")}</ul></details>`
+            : ""
+        }
+        ${
           gm
-            ? `<details class="swgm-add-faction"><summary>Add a faction</summary>
-                <form>
-                  <input name="name" placeholder="Faction name" required maxlength="60">
-                  <input name="color" type="color" value="#e0c040" title="Colour">
-                  <input name="status" placeholder="Status line, e.g. Held by the Pyke Syndicate" maxlength="120">
-                  <button type="submit" class="swgm-btn">Add</button>
-                </form></details>`
+            ? this._factionEditing === "new"
+              ? this._factionForm(null)
+              : `<div class="swgm-row swgm-faction-tools"><button type="button" class="swgm-btn swgm-new-faction">+ New faction</button>
+                 ${s.state.removedFactions.length ? `<button type="button" class="swgm-btn swgm-restore-factions">Restore deleted (${s.state.removedFactions.length})</button>` : ""}</div>`
             : ""
         }
       </section>
@@ -647,7 +662,8 @@ export class GalaxyMapWindow {
         <div class="swgm-layers">
           ${[
             ["regionBorders", "Region borders"],
-            ["hyperlanes", "Hyperlanes"],
+            ["hyperlanes", "Major hyperlanes"],
+            ["minorLanes", "Minor hyperlanes"],
             ["grid", "Grid"],
             ["labels", "Labels"]
           ]
@@ -704,33 +720,83 @@ export class GalaxyMapWindow {
     });
     panel.querySelectorAll(".swgm-legend li").forEach((li) =>
       li.addEventListener("click", (ev) => {
-        if (ev.target.closest(".swgm-remove-faction")) return;
-        if (!gm) return;
-        if (li.closest(".swgm-region-legend")) return;
-        this.paint.faction = li.dataset.faction || null;
-        this.galaxy.layers.overlay = "factions";
-        if (!this.paint.active) {
-          this.paint.active = true;
-          if (this.mode === "system") this.exitSystem();
+        if (li.closest(".swgm-region-legend") || ev.target.closest(".swgm-faction-card, .swgm-faction-form")) return;
+        const id = li.dataset.faction || null;
+        if (this.paint.active && gm) {
+          this.paint.faction = id;
+        } else if (id) {
+          this._factionOpen = this._factionOpen === id ? null : id;
+          this._factionEditing = null;
         }
         this._renderSidebar();
         this._renderHud();
       })
     );
-    panel.querySelectorAll(".swgm-remove-faction").forEach((b) =>
-      b.addEventListener("click", () => {
-        const id = b.closest("li").dataset.faction;
-        if (this._confirm(`Remove ${s.faction(id)?.name}? Systems it holds become unclaimed.`)) s.removeFaction(id);
+    panel.querySelectorAll(".swgm-brush").forEach((b) =>
+      b.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        this.paint.faction = b.closest("li").dataset.faction;
+        this.paint.active = true;
+        this.galaxy.layers.overlay = "factions";
+        if (this.mode === "system") this.exitSystem();
+        this._renderSidebar();
+        this._renderHud();
       })
     );
-    panel.querySelector(".swgm-add-faction form")?.addEventListener("submit", async (ev) => {
-      ev.preventDefault();
-      const fd = new FormData(ev.target);
-      const id = await s.addFaction({ name: fd.get("name").trim(), color: fd.get("color"), status: fd.get("status").trim() });
-      this.paint.faction = id;
-      this.paint.active = true;
+    panel.querySelector(".swgm-other-factions")?.addEventListener("toggle", (ev) => (this._showOther = ev.target.open));
+    panel.querySelectorAll("[data-goto-system]").forEach((b) => b.addEventListener("click", () => this.enterSystem(b.dataset.gotoSystem)));
+    panel.querySelector(".swgm-new-faction")?.addEventListener("click", () => {
+      this._factionEditing = "new";
+      this.editing = true;
       this._renderSidebar();
-      this._renderHud();
+    });
+    panel.querySelector(".swgm-restore-factions")?.addEventListener("click", () => s.restoreBuiltInFactions());
+    panel.querySelectorAll(".swgm-faction-edit").forEach((b) =>
+      b.addEventListener("click", () => {
+        this._factionEditing = b.dataset.id;
+        this.editing = true;
+        this._renderSidebar();
+      })
+    );
+    panel.querySelectorAll(".swgm-faction-reset").forEach((b) => b.addEventListener("click", () => s.resetFaction(b.dataset.id)));
+    panel.querySelectorAll(".swgm-faction-delete").forEach((b) =>
+      b.addEventListener("click", () => {
+        const f = s.faction(b.dataset.id);
+        const msg = f?.custom
+          ? `Delete ${f.name}? Systems assigned to it become unclaimed.`
+          : `Delete ${f?.name}? Systems assigned to it become unclaimed. Built-in factions can be restored later.`;
+        if (this._confirm(msg)) {
+          this._factionOpen = null;
+          s.removeFaction(b.dataset.id);
+        }
+      })
+    );
+    panel.querySelectorAll(".swgm-faction-form").forEach((form) => {
+      form.querySelector(".swgm-cancel")?.addEventListener("click", () => {
+        this._factionEditing = null;
+        this.editing = false;
+        this._renderSidebar();
+      });
+      form.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const fd = new FormData(form);
+        const data = {
+          name: fd.get("name").trim(),
+          color: fd.get("color"),
+          type: fd.get("type"),
+          status: fd.get("status").trim(),
+          home: fd.get("home").trim(),
+          description: fd.get("description").trim(),
+          eras: fd.getAll("eras")
+        };
+        if (!data.name) return;
+        const id = form.dataset.id;
+        this._factionEditing = null;
+        this.editing = false;
+        if (id) await s.updateFaction(id, data);
+        else this._factionOpen = await s.addFaction(data);
+        this._renderSidebar();
+      });
     });
     panel.querySelector(".swgm-export")?.addEventListener("click", () =>
       (this.options.exportText ?? downloadText)("galaxy-map-state.json", s.exportState())
@@ -748,6 +814,75 @@ export class GalaxyMapWindow {
     panel.querySelector(".swgm-reset")?.addEventListener("click", () => {
       if (this._confirm("Discard every GM change to this preset and restore its defaults?")) s.resetActivePreset();
     });
+  }
+
+  _factionRow(f, count) {
+    const gm = this.store.isGM;
+    const open = this._factionOpen === f.id;
+    return `<li class="${this.paint.active && this.paint.faction === f.id ? "selected" : ""} ${open ? "open" : ""}" data-faction="${esc(f.id)}">
+      <span class="swgm-swatch" style="--c:${f.color}"></span>
+      <span class="swgm-fname">${esc(f.name)}</span>
+      <span class="swgm-count">${count}</span>
+      ${gm && !this.paint.active ? `<button type="button" class="swgm-icon-btn swgm-brush" title="Paint with ${esc(f.name)}">✎</button>` : ""}
+      ${open ? (this._factionEditing === f.id ? this._factionForm(f) : this._factionCard(f, count)) : ""}
+    </li>`;
+  }
+
+  _factionCard(f, count) {
+    const s = this.store;
+    const gm = s.isGM;
+    const held = count ? s.systemsOf(f.id) : [];
+    const featured = held.filter((x) => x.detailed);
+    const shown = [...featured, ...held.filter((x) => !x.detailed)].slice(0, 8);
+    return `<div class="swgm-faction-card" style="--c:${f.color}">
+      <div class="swgm-tags">
+        <span class="swgm-tag">${esc(FACTION_TYPES[f.type] ?? "Faction")}</span>
+        ${(f.eras ?? []).map((e) => `<span class="swgm-tag swgm-tag-era">${esc(ERAS[e] ?? e)}</span>`).join("")}
+        ${f.custom ? `<span class="swgm-tag">Custom</span>` : ""}
+      </div>
+      ${f.home ? `<div class="swgm-meta">Base: ${esc(f.home)}</div>` : ""}
+      <p>${esc(f.description || "No description yet.")}</p>
+      <div class="swgm-meta">Status line: “${esc(f.status)}”</div>
+      ${
+        shown.length
+          ? `<div class="swgm-held"><span class="swgm-meta">Holds ${count.toLocaleString()} system${count === 1 ? "" : "s"} in this era, including</span>
+              <div class="swgm-row">${shown.map((x) => `<button type="button" class="swgm-chip-btn" data-goto-system="${esc(x.id)}">${esc(x.name)}</button>`).join("")}</div></div>`
+          : `<div class="swgm-meta">Holds no systems in this era.</div>`
+      }
+      ${
+        gm
+          ? `<div class="swgm-row">
+              <button type="button" class="swgm-btn swgm-faction-edit" data-id="${esc(f.id)}">Edit</button>
+              ${s.isFactionEdited(f.id) ? `<button type="button" class="swgm-btn swgm-faction-reset" data-id="${esc(f.id)}">Undo my edits</button>` : ""}
+              <button type="button" class="swgm-btn swgm-danger swgm-faction-delete" data-id="${esc(f.id)}">Delete</button>
+            </div>`
+          : ""
+      }
+    </div>`;
+  }
+
+  _factionForm(f) {
+    const v = f ?? { name: "", color: "#e0c040", type: "independent", status: "", home: "", description: "", eras: [] };
+    return `<form class="swgm-faction-form swgm-edit" data-id="${esc(f?.id ?? "")}">
+      <h3>${f ? `Edit ${esc(f.name)}` : "New faction"}</h3>
+      <div class="swgm-form-row">
+        <label>Name<input name="name" value="${esc(v.name)}" required maxlength="60"></label>
+        <label>Colour<input name="color" type="color" value="${esc(v.color)}"></label>
+      </div>
+      <label>Type<select name="type">${Object.entries(FACTION_TYPES)
+        .map(([k, label]) => `<option value="${k}" ${v.type === k ? "selected" : ""}>${label}</option>`)
+        .join("")}</select></label>
+      <label>Status line <small>(shown on planets it holds)</small><input name="status" value="${esc(v.status)}" maxlength="140" placeholder="Held by ..."></label>
+      <label>Base or capital<input name="home" value="${esc(v.home ?? "")}" maxlength="80"></label>
+      <label>Description<textarea name="description" rows="4">${esc(v.description ?? "")}</textarea></label>
+      <fieldset class="swgm-eras"><legend>Active in</legend>${Object.entries(ERAS)
+        .map(([k, label]) => `<label class="swgm-inline"><input type="checkbox" name="eras" value="${k}" ${(v.eras ?? []).includes(k) ? "checked" : ""}> ${label}</label>`)
+        .join("")}</fieldset>
+      <div class="swgm-row">
+        <button type="submit" class="swgm-btn swgm-primary">${f ? "Save" : "Create faction"}</button>
+        <button type="button" class="swgm-btn swgm-cancel">Cancel</button>
+      </div>
+    </form>`;
   }
 
   _renderDetails(panel) {

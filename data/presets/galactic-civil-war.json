@@ -3,35 +3,233 @@
   "name": "Galactic Civil War (c. 0-4 ABY)",
   "description": "The Empire at its height. The Rebel Alliance hides in the margins, the Hutts rule their own space, and Alderaan is gone.",
   "zones": [
-    { "faction": "galactic-empire", "shape": "regions", "regions": ["Deep Core", "Core Worlds", "Colonies", "Inner Rim", "Expansion Region", "Mid Rim", "Outer Rim"] },
-    { "faction": "hutt-cartel", "shape": "regions", "regions": ["Hutt Space"] }
+    {
+      "faction": "galactic-empire",
+      "shape": "regions",
+      "regions": [
+        "Deep Core",
+        "Core Worlds",
+        "Colonies",
+        "Inner Rim",
+        "Expansion Region",
+        "Mid Rim",
+        "Outer Rim"
+      ]
+    },
+    {
+      "faction": "hutt-cartel",
+      "shape": "regions",
+      "regions": [
+        "Hutt Space"
+      ]
+    },
+    {
+      "faction": "corporate-sector-authority",
+      "shape": "sectors",
+      "sectors": [
+        "Corporate Sector"
+      ]
+    },
+    {
+      "faction": "hapes-consortium",
+      "shape": "sectors",
+      "sectors": [
+        "Hapes Cluster"
+      ]
+    },
+    {
+      "faction": "chiss-ascendancy",
+      "shape": "sectors",
+      "sectors": [
+        "Chiss Space*"
+      ]
+    },
+    {
+      "faction": "trianii-space",
+      "shape": "sectors",
+      "sectors": [
+        "Trianii Space*"
+      ]
+    },
+    {
+      "faction": "lioaoin",
+      "shape": "sectors",
+      "sectors": [
+        "Lioaoin Space*"
+      ]
+    },
+    {
+      "faction": "paataatus",
+      "shape": "sectors",
+      "sectors": [
+        "Paataatus Hiveborn*"
+      ]
+    },
+    {
+      "faction": "vak-combine",
+      "shape": "sectors",
+      "sectors": [
+        "Vak Combine*"
+      ]
+    },
+    {
+      "faction": "paccian-governance",
+      "shape": "sectors",
+      "sectors": [
+        "Paccian Governance*"
+      ]
+    },
+    {
+      "faction": "farana",
+      "shape": "sectors",
+      "sectors": [
+        "Farana*"
+      ]
+    },
+    {
+      "faction": "morellian",
+      "shape": "sectors",
+      "sectors": [
+        "Morellian CW*"
+      ]
+    },
+    {
+      "faction": "garwian-unity",
+      "shape": "sectors",
+      "sectors": [
+        "Garwian Unity*"
+      ]
+    },
+    {
+      "faction": "tower-dimension",
+      "shape": "sectors",
+      "sectors": [
+        "Tower Dimension*"
+      ]
+    },
+    {
+      "faction": "ssi-ruuvi",
+      "shape": "sectors",
+      "sectors": [
+        "Ssi-ruuvi Space*"
+      ]
+    },
+    {
+      "faction": "mephout-dominion",
+      "shape": "sectors",
+      "sectors": [
+        "Mephout Dominion*"
+      ]
+    },
+    {
+      "faction": "grysk-hegemony",
+      "shape": "circle",
+      "x": 2.8,
+      "y": 9.6,
+      "r": 1.0,
+      "_note": "GM placement; not on the source list"
+    },
+    {
+      "faction": "vagaari",
+      "shape": "circle",
+      "x": 4.4,
+      "y": 14.6,
+      "r": 0.8,
+      "_note": "GM placement; not on the source list"
+    }
   ],
   "control": {
-    "coruscant": "galactic-empire", "chandrila": "galactic-empire", "alderaan": null, "corellia": "galactic-empire",
-    "kuat": "galactic-empire", "ord-mantell": "independent", "kashyyyk": "galactic-empire", "mandalore": "galactic-empire",
-    "yavin": "rebel-alliance", "dantooine": null, "mon-cala": "rebel-alliance", "kessel": "galactic-empire",
-    "nal-hutta": "hutt-cartel", "lothal": "galactic-empire", "bothawui": "independent", "kamino": "galactic-empire",
-    "scarif": "galactic-empire", "geonosis": "galactic-empire", "tatooine": "hutt-cartel", "ryloth": "galactic-empire",
-    "christophsis": "galactic-empire", "naboo": "galactic-empire", "sullust": "galactic-empire", "eriadu": "galactic-empire",
-    "utapau": "galactic-empire", "dagobah": null, "mustafar": "galactic-empire", "hoth": "rebel-alliance",
-    "bespin": "independent", "felucia": "galactic-empire", "endor": "galactic-empire", "raxus": "galactic-empire"
+    "coruscant": "galactic-empire",
+    "chandrila": "galactic-empire",
+    "alderaan": null,
+    "corellia": "galactic-empire",
+    "kuat": "galactic-empire",
+    "ord-mantell": "independent",
+    "kashyyyk": "galactic-empire",
+    "mandalore": "galactic-empire",
+    "yavin": "rebel-alliance",
+    "dantooine": null,
+    "mon-cala": "rebel-alliance",
+    "kessel": "galactic-empire",
+    "nal-hutta": "hutt-cartel",
+    "lothal": "galactic-empire",
+    "bothawui": "independent",
+    "kamino": "galactic-empire",
+    "scarif": "galactic-empire",
+    "geonosis": "galactic-empire",
+    "tatooine": "desilijic-kajidic",
+    "ryloth": "galactic-empire",
+    "christophsis": "galactic-empire",
+    "naboo": "galactic-empire",
+    "sullust": "galactic-empire",
+    "eriadu": "galactic-empire",
+    "utapau": "galactic-empire",
+    "dagobah": null,
+    "mustafar": "galactic-empire",
+    "hoth": "rebel-alliance",
+    "bespin": "independent",
+    "felucia": "galactic-empire",
+    "endor": "galactic-empire",
+    "raxus": "galactic-empire",
+    "ylesia": "besadii-kajidic",
+    "oba-diah": "pyke-syndicate",
+    "florrum": "ohnaka-gang",
+    "krownest": "mandalorian",
+    "concord-dawn": "mandalorian",
+    "jedha": "partisans"
   },
   "planets": {
-    "alderaan": { "status": "Destroyed by the Death Star. Only an asteroid field and drifting wreckage remain.", "destroyed": true, "hooks": ["Survivors who were off-world are trying to recover a royal archive from the debris field before scavengers do."] },
-    "coruscant": { "status": "Imperial Center, seat of the Emperor. Security is total and informants are everywhere." },
-    "yavin-4": { "status": "Rebel base in the Great Temple. After the Battle of Yavin the Alliance is preparing to evacuate." },
-    "hoth": { "status": "Secret Rebel installation (Echo Base) dug into the ice. Imperial probe droids are searching the Rim." },
-    "scarif": { "status": "Devastated after a strike from the Death Star. The citadel is a crater; the shield gate is wreckage." },
-    "kashyyyk": { "status": "Occupied. Wookiees are enslaved in labour camps and the forests are logged by Imperial contractors." },
-    "tatooine": { "status": "Nominally Imperial, in practice ruled by the Hutts. A small garrison patrols Mos Eisley." },
-    "geonosis": { "status": "Sterilised by the Empire. The surface is lifeless and access is forbidden." },
-    "bespin": { "status": "Cloud City operates as an independent mining colony, carefully avoiding Imperial attention." },
-    "mon-cala": { "status": "Recently broke with the Empire and joined the Rebellion. Its shipyards are converting cruisers for war." },
-    "dagobah": { "status": "Uninhabited by any known civilisation. No one is watching." },
-    "dantooine": { "status": "A former Rebel base, abandoned. Imperial scouts recently checked it and found it empty." },
-    "forest-moon": { "status": "Under Imperial lockdown. A shield generator protects a secret construction project in orbit." },
-    "lothal": { "status": "Heavily industrialised by the Empire; the plains are scarred by factories and TIE production lines." },
-    "mandalore": { "status": "Under Imperial occupation after the Great Purge; clans are scattered and beskar is seized." },
-    "ryloth": { "status": "Occupied, with a stubborn Free Ryloth insurgency in the mountains." }
+    "alderaan": {
+      "status": "Destroyed by the Death Star. Only an asteroid field and drifting wreckage remain.",
+      "destroyed": true,
+      "hooks": [
+        "Survivors who were off-world are trying to recover a royal archive from the debris field before scavengers do."
+      ]
+    },
+    "coruscant": {
+      "status": "Imperial Center, seat of the Emperor. Security is total and informants are everywhere."
+    },
+    "yavin-4": {
+      "status": "Rebel base in the Great Temple. After the Battle of Yavin the Alliance is preparing to evacuate."
+    },
+    "hoth": {
+      "status": "Secret Rebel installation (Echo Base) dug into the ice. Imperial probe droids are searching the Rim."
+    },
+    "scarif": {
+      "status": "Devastated after a strike from the Death Star. The citadel is a crater; the shield gate is wreckage."
+    },
+    "kashyyyk": {
+      "status": "Occupied. Wookiees are enslaved in labour camps and the forests are logged by Imperial contractors."
+    },
+    "tatooine": {
+      "status": "Nominally Imperial, in practice ruled by Jabba's Desilijic kajidic. A small garrison patrols Mos Eisley."
+    },
+    "geonosis": {
+      "status": "Sterilised by the Empire. The surface is lifeless and access is forbidden."
+    },
+    "bespin": {
+      "status": "Cloud City operates as an independent mining colony, carefully avoiding Imperial attention."
+    },
+    "mon-cala": {
+      "status": "Recently broke with the Empire and joined the Rebellion. Its shipyards are converting cruisers for war."
+    },
+    "dagobah": {
+      "status": "Uninhabited by any known civilisation. No one is watching."
+    },
+    "dantooine": {
+      "status": "A former Rebel base, abandoned. Imperial scouts recently checked it and found it empty."
+    },
+    "forest-moon": {
+      "status": "Under Imperial lockdown. A shield generator protects a secret construction project in orbit."
+    },
+    "lothal": {
+      "status": "Heavily industrialised by the Empire; the plains are scarred by factories and TIE production lines."
+    },
+    "mandalore": {
+      "status": "Under Imperial occupation after the Great Purge; clans are scattered and beskar is seized."
+    },
+    "ryloth": {
+      "status": "Occupied, with a stubborn Free Ryloth insurgency in the mountains."
+    }
   }
 }
