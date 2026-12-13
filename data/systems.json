@@ -2241,9 +2241,6 @@
     {
       "id": "lehon",
       "name": "Lehon",
-      "aliases": [
-        "Rakata Prime"
-      ],
       "grid": "G-11",
       "offset": [
         0.55,
