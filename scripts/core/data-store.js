@@ -205,6 +205,7 @@ export class DataStore {
     this.state.factionEdits ??= {};
     this.state.removedFactions ??= [];
     this.state.scenes ??= {};
+    this.state.dates ??= {};
     if (!this.presets[this.state.activePreset]) this.state.activePreset = this.defaultPreset;
     const removed = new Set(this.state.removedFactions);
     this.factions = [
@@ -384,6 +385,7 @@ export class DataStore {
       hooks,
       gmNotes: edits.gmNotes ?? "",
       destroyed: edits.destroyed ?? preset.destroyed ?? body.destroyed ?? false,
+      condition: (edits.destroyed ?? preset.destroyed ?? body.destroyed) ? null : ((c) => (c && c !== "normal" ? c : null))(edits.condition ?? preset.condition ?? body.condition),
       edited: Object.keys(edits).length > 0
     };
   }
@@ -495,6 +497,45 @@ export class DataStore {
   get localRoutes() {
     this._localRoutes ??= buildLocalRoutes(this.systems);
     return this._localRoutes;
+  }
+
+  /* ---------- campaign calendar ---------- */
+
+  /** The campaign's current day for the active era (days since 0 ABY; negative is BBY). */
+  get campaignDay() {
+    return this.state.dates?.[this.activePresetId] ?? this.activePreset?.startDay ?? 0;
+  }
+
+  async setCampaignDay(day) {
+    this._requireGM();
+    this.state.dates[this.activePresetId] = Math.round(day);
+    await this._commit();
+  }
+
+  /* ---------- planet conditions ---------- */
+
+  /**
+   * Systems with a world whose condition the GM or preset has set, with the
+   * most serious one: { systemId: condition }. Cached per version.
+   */
+  systemConditions() {
+    if (this._condCache?.version === this.version) return this._condCache.map;
+    const rank = { destroyed: 6, siege: 5, blockaded: 4, quarantined: 3, occupied: 2, abandoned: 1 };
+    const map = {};
+    const ids = new Set([...Object.keys(this.activePreset?.planets ?? {}), ...Object.keys(this.state.presets?.[this.state.activePreset]?.planets ?? {})]);
+    for (const id of ids) {
+      let bodyId = id;
+      if (!this.bodyEntry(id) && this.system(id)) bodyId = this.systemDetail(id)?.bodies.find((b) => b.main)?.id;
+      const entry = bodyId ? this.bodyEntry(bodyId) : null;
+      if (!entry) continue;
+      const info = this.planetInfo(bodyId);
+      const cond = info ? (info.destroyed ? "destroyed" : info.condition) : null;
+      if (!cond || !this.canSee(entry.system.id)) continue;
+      const sid = entry.system.id;
+      if (!map[sid] || rank[cond] > rank[map[sid]]) map[sid] = cond;
+    }
+    this._condCache = { version: this.version, map };
+    return map;
   }
 
   /* ---------- scenes and the party ---------- */

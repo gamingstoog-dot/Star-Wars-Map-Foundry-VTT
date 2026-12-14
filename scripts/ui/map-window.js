@@ -1,6 +1,18 @@
 import { GalaxyRenderer } from "../core/galaxy-renderer.js";
 import { SystemRenderer } from "../core/system-renderer.js";
 import { REGIONS, UNKNOWN_REGIONS, GENERATOR_DEFAULTS } from "../core/galaxy-model.js";
+import { formatDate, splitDate, joinDate, DAYS_PER_WEEK, DAYS_PER_MONTH, DAYS_PER_YEAR } from "../core/calendar.js";
+
+/** World conditions the GM can set as the campaign unfolds. */
+export const CONDITIONS = {
+  normal: { label: "Normal", color: "#7d8aa8" },
+  occupied: { label: "Occupied", color: "#c58cff" },
+  blockaded: { label: "Blockaded", color: "#ff9f43" },
+  siege: { label: "Under siege", color: "#ff4d4d" },
+  quarantined: { label: "Quarantined", color: "#e8d84a" },
+  abandoned: { label: "Abandoned", color: "#8a8a8a" },
+  destroyed: { label: "Destroyed", color: "#b0b0b0" }
+};
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -152,8 +164,9 @@ export class GalaxyMapWindow {
           </div>
           <div class="swgm-time" hidden>
             <button type="button" class="swgm-icon-btn swgm-play" title="Pause / play">❚❚</button>
-            <input type="range" class="swgm-speed" min="0" max="100" value="45" title="Orbital speed">
+            <input type="range" class="swgm-speed" min="0" max="100" value="30" title="Orbital speed">
             <span class="swgm-clock"></span>
+            <button type="button" class="swgm-icon-btn swgm-now" title="Back to the campaign date">⟲</button>
           </div>
           <div class="swgm-paint-banner" hidden></div>
         </div>
@@ -206,6 +219,9 @@ export class GalaxyMapWindow {
       if (!this.system) return;
       this.system.paused = !this.system.paused;
       play.textContent = this.system.paused ? "▶" : "❚❚";
+    });
+    el.querySelector(".swgm-now").addEventListener("click", () => {
+      if (this.system) this.system.days = this.store.campaignDay;
     });
     el.querySelector(".swgm-speed").addEventListener("input", (ev) => {
       if (this.system) this.system.speed = this._speedFromSlider(ev.target.value);
@@ -439,9 +455,11 @@ export class GalaxyMapWindow {
       this.system.draw(ctx, w, h, t);
       const clock = this.el.querySelector(".swgm-clock");
       const day = Math.floor(this.system.days);
-      if (clock._day !== day) {
-        clock._day = day;
-        clock.textContent = `Day ${day} · ${this._speedLabel(this.system.speed)}`;
+      const key = `${day}|${this.system.speed}|${this.system.paused}`;
+      if (clock._key !== key) {
+        clock._key = key;
+        const off = day - Math.floor(this.store.campaignDay);
+        clock.textContent = `${formatDate(day)}${off ? ` (${off > 0 ? "+" : ""}${off} d)` : ""} · ${this.system.paused ? "paused" : this._speedLabel(this.system.speed)}`;
       }
     }
     if (this._fade) {
@@ -454,12 +472,13 @@ export class GalaxyMapWindow {
     }
   }
 
+  /** Slider 0-100 to standard days per real second: about 1 hour/sec at the bottom, 10 days/sec at the top. */
   _speedFromSlider(v) {
-    return 0.25 * Math.pow(10, (Number(v) / 100) * 3.2);
+    return 0.04 * Math.pow(10, (Number(v) / 100) * 2.4);
   }
 
   _speedLabel(s) {
-    return s < 1 ? `${(s * 24).toFixed(0)} hours/sec` : `${s.toFixed(s < 10 ? 1 : 0)} days/sec`;
+    return s < 1 ? `${Math.max(1, Math.round(s * 24))} hour${Math.round(s * 24) === 1 ? "" : "s"}/sec` : `${s.toFixed(s < 10 ? 1 : 0)} days/sec`;
   }
 
   /* ================= camera tweens ================= */
@@ -509,6 +528,8 @@ export class GalaxyMapWindow {
       this.mode = "system";
       this.system = new SystemRenderer(this.store, this.store.systemDetail(sys.id));
       this.system.speed = this._speedFromSlider(this.el.querySelector(".swgm-speed").value);
+      this.system.days = this.store.campaignDay;
+      this._shownDay = this.store.campaignDay;
       this.el.querySelector(".swgm-play").textContent = "❚❚";
       this._fade = { start: performance.now(), ms: 450 };
       this.selectedBody = null;
@@ -575,15 +596,16 @@ export class GalaxyMapWindow {
     if (party) partyBtn.title = `Go to the party (${this._placeName(party)})`;
     const crumbs = this.el.querySelector(".swgm-crumbs");
     const time = this.el.querySelector(".swgm-time");
+    const dateTag = `<span class="swgm-crumb-date" title="Campaign date">${esc(formatDate(this.store.campaignDay))}</span>`;
     if (this.mode === "galaxy") {
-      crumbs.innerHTML = `<span class="swgm-crumb-current">Galaxy</span>`;
+      crumbs.innerHTML = `<span class="swgm-crumb-current">Galaxy</span>${dateTag}`;
       time.hidden = true;
     } else {
       const s = this.system.system;
       crumbs.innerHTML = `<button type="button" class="swgm-crumb-back">◂ Galaxy</button>
         <span class="swgm-crumb-sep">›</span><span>${esc(s.region)}</span>
         ${s.sector ? `<span class="swgm-crumb-sep">›</span><span>${esc(s.sector)} sector</span>` : ""}
-        <span class="swgm-crumb-sep">›</span><span class="swgm-crumb-current">${esc(s.name)} system</span>`;
+        <span class="swgm-crumb-sep">›</span><span class="swgm-crumb-current">${esc(s.name)} system</span>${dateTag}`;
       crumbs.querySelector(".swgm-crumb-back").addEventListener("click", () => this.exitSystem());
       time.hidden = false;
     }
@@ -609,6 +631,11 @@ export class GalaxyMapWindow {
     if (this.mode === "system" && !this.store.canSee(this.system.system.id)) {
       this.exitSystem();
       this.galaxy.selected = null;
+    }
+    // the GM moved the campaign date: jump the orbits to it
+    if (this.mode === "system" && this._shownDay !== this.store.campaignDay) {
+      this._shownDay = this.store.campaignDay;
+      this.system.days = this.store.campaignDay;
     }
     // generator settings changed: rebuild the open generated system
     if (this.mode === "system" && this.system.system.generated) {
@@ -734,6 +761,7 @@ export class GalaxyMapWindow {
             </section>`
           : ""
       }
+      ${this._calendarSection()}
       ${gm ? this._generatorSection() : ""}
       ${
         gm
@@ -755,6 +783,13 @@ export class GalaxyMapWindow {
       input.addEventListener("input", () => out && (out.textContent = input.value + (input.dataset.unit ?? "")));
       input.addEventListener("change", () => s.setGenerator({ [key]: input.type === "range" ? Number(input.value) : input.value }));
     });
+    const dateForm = panel.querySelector(".swgm-date-form");
+    dateForm?.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const fd = new FormData(dateForm);
+      s.setCampaignDay(joinDate(Number(fd.get("year")), fd.get("era"), Number(fd.get("day"))));
+    });
+    panel.querySelectorAll("[data-advance]").forEach((b) => b.addEventListener("click", () => s.setCampaignDay(s.campaignDay + Number(b.dataset.advance))));
     panel.querySelector(".swgm-gen-reroll")?.addEventListener("click", () => s.setGenerator({ seed: (s.generatorSettings.seed ?? 0) + 1 }));
     panel.querySelector(".swgm-gen-defaults")?.addEventListener("click", () => s.setGenerator({ ...GENERATOR_DEFAULTS }));
     panel.querySelectorAll("[data-layer]").forEach((cb) =>
@@ -972,7 +1007,7 @@ export class GalaxyMapWindow {
       const info = s.planetInfo(b.id);
       return `<li class="${moon ? "swgm-moon" : ""}"><button type="button" data-body="${esc(b.id)}">
         <span class="swgm-dot swgm-type-${esc(b.type)}"></span>${esc(b.name)}
-        <small>${info.destroyed ? "Destroyed" : esc(typeLabel(b.type))}${moon ? " moon" : ""}</small></button></li>
+        <small>${info.destroyed ? "Destroyed" : info.condition ? esc(CONDITIONS[info.condition]?.label ?? "") : esc(typeLabel(b.type))}${moon && !info.destroyed && !info.condition ? " moon" : ""}</small></button></li>
         ${(b.moons ?? []).map((m) => bodyItem(m, true)).join("")}`;
     };
     panel.innerHTML = `
@@ -1074,7 +1109,15 @@ export class GalaxyMapWindow {
         <div class="swgm-status" style="--c:${color}">
           <div class="swgm-status-head"><span>Current status</span>
             <span class="swgm-chip" style="--c:${color}">${info.destroyed ? "Destroyed" : esc(info.faction?.name ?? "Unclaimed")}</span></div>
+          ${info.condition ? `<div class="swgm-condition" style="--c:${CONDITIONS[info.condition]?.color ?? "#999"}">${esc(CONDITIONS[info.condition]?.label ?? info.condition)}</div>` : ""}
           <p>${esc(info.status)}</p>
+          ${
+            gm
+              ? `<label class="swgm-condition-pick">Condition <select class="swgm-condition-select">${Object.entries(CONDITIONS)
+                  .map(([k, c]) => `<option value="${k}" ${(info.destroyed ? "destroyed" : info.condition ?? "normal") === k ? "selected" : ""}>${c.label}</option>`)
+                  .join("")}</select></label>`
+              : ""
+          }
         </div>
         <p>${esc(info.description)}</p>
         ${info.features.length ? `<h3>Notable locations</h3><ul class="swgm-list">${info.features.map(featureItem).join("")}</ul>` : ""}
@@ -1102,6 +1145,17 @@ export class GalaxyMapWindow {
       ${gm ? `<section class="swgm-section"><button type="button" class="swgm-btn swgm-edit-btn">Edit planet</button></section>` : ""}`;
 
     this._bindScenes(panel, bodyId, info);
+    panel.querySelector(".swgm-condition-select")?.addEventListener("change", (ev) => {
+      const v = ev.target.value;
+      // only store what differs from the preset, so the planet isn't marked as edited for nothing
+      const base = s.activePreset?.planets?.[bodyId] ?? {};
+      const baseDestroyed = !!(base.destroyed ?? info.body.destroyed);
+      const baseCondition = base.condition ?? info.body.condition;
+      s.updatePlanet(bodyId, {
+        destroyed: v === "destroyed" ? (baseDestroyed ? undefined : true) : baseDestroyed ? false : undefined,
+        condition: v === "destroyed" ? undefined : v === "normal" ? (baseCondition ? "normal" : undefined) : v
+      });
+    });
     panel.querySelector(".swgm-back").addEventListener("click", () => this.selectBody(null));
     panel.querySelector(".swgm-reroll")?.addEventListener("click", () => {
       this._hookSeeds[bodyId] = (this._hookSeeds[bodyId] ?? 0) + 1;
@@ -1114,6 +1168,25 @@ export class GalaxyMapWindow {
       this.editing = true;
       this._renderSidebar();
     });
+  }
+
+  /** The campaign date: everyone sees it, the GM can set or advance it. */
+  _calendarSection() {
+    const s = this.store;
+    const { year, day } = splitDate(s.campaignDay);
+    if (!s.isGM) return `<section class="swgm-section"><h3>Campaign date</h3><p>${esc(formatDate(s.campaignDay))}</p></section>`;
+    const step = (n, label) => `<button type="button" class="swgm-btn" data-advance="${n}">${label}</button>`;
+    return `<section class="swgm-section swgm-calendar">
+      <h3>Campaign date</h3>
+      <p class="swgm-muted">Galactic Standard Calendar: ${DAYS_PER_YEAR}-day years, ${DAYS_PER_MONTH}-day months, ${DAYS_PER_WEEK}-day weeks. Orbits are drawn for this date, and each era keeps its own.</p>
+      <form class="swgm-date-form swgm-row">
+        <label>Day <input type="number" name="day" min="1" max="${DAYS_PER_YEAR}" value="${day}"></label>
+        <label>Year <input type="number" name="year" min="0" value="${Math.abs(year)}"></label>
+        <select name="era"><option value="BBY" ${year < 0 ? "selected" : ""}>BBY</option><option value="ABY" ${year >= 0 ? "selected" : ""}>ABY</option></select>
+        <button type="submit" class="swgm-btn swgm-primary">Set</button>
+      </form>
+      <div class="swgm-row">${step(1, "+1 day")}${step(DAYS_PER_WEEK, "+1 week")}${step(DAYS_PER_MONTH, "+1 month")}${step(DAYS_PER_YEAR, "+1 year")}${step(-1, "−1 day")}</div>
+    </section>`;
   }
 
   /** GM controls for how catalogue systems without lore are generated. */

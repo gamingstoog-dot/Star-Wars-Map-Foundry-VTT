@@ -1143,3 +1143,44 @@
 .swgm-window .swgm-wiki:hover {
   text-decoration: underline;
 }
+
+/* campaign date and world conditions */
+.swgm-window .swgm-crumb-date {
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(140, 180, 255, 0.25);
+  color: #ffd98a;
+  white-space: nowrap;
+}
+.swgm-window .swgm-date-form label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.swgm-window .swgm-date-form input[type="number"] {
+  width: 64px;
+}
+.swgm-window .swgm-calendar .swgm-row {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.swgm-window .swgm-condition {
+  display: inline-block;
+  margin: 4px 0;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--c);
+  color: var(--c);
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.swgm-window .swgm-condition-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.9em;
+}

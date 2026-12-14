@@ -459,6 +459,28 @@ export class GalaxyRenderer {
       if (majorLabels || isHover || isSel) labels.push({ sys, sx, sy, r, priority: isHover || isSel ? 2 : 1, hidden });
     }
 
+    // worlds whose condition the GM has set: a small coloured diamond beside the system
+    const COND_COLORS = { occupied: "#c58cff", blockaded: "#ff9f43", siege: "#ff4d4d", quarantined: "#e8d84a", abandoned: "#8a8a8a", destroyed: "#d0d0d0" };
+    if (s > 14) {
+      for (const [sid, cond] of Object.entries(store.systemConditions())) {
+        const sys = store.system(sid);
+        if (!sys) continue;
+        const [qx, qy] = this.toScreen(sys.x, sys.y, w, h);
+        if (qx < -20 || qy < -20 || qx > w + 20 || qy > h + 20) continue;
+        const off = sys.minor ? 7 : 11;
+        const size = cond === "siege" ? 5.5 + ((Math.sin(time / 220) + 1) / 2) * 2 : 5.5;
+        ctx.save();
+        ctx.translate(qx + off, qy - off);
+        ctx.rotate(Math.PI / 4);
+        ctx.fillStyle = COND_COLORS[cond] ?? "#fff";
+        ctx.strokeStyle = "rgba(0,0,0,0.8)";
+        ctx.lineWidth = 1;
+        ctx.fillRect(-size / 2, -size / 2, size, size);
+        ctx.strokeRect(-size / 2, -size / 2, size, size);
+        ctx.restore();
+      }
+    }
+
     // where the party is
     const party = store.party;
     const psys = party && store.system(party.systemId);

@@ -2,6 +2,7 @@
  "id": "old-republic",
  "name": "Jedi Civil War (c. 3956 BBY)",
  "description": "The age of the Old Republic. Darth Malak's Sith fleets, built by the Star Forge, have overrun much of the Outer Rim and are pushing towards the Core. The Mandalorian clans are scattered after Malachor V, and the Exchange and Czerka profit from the chaos.",
+ "startDay": -1455748,
  "zones": [
   {
    "faction": "galactic-republic",

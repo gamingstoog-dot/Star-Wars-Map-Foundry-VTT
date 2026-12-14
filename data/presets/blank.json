@@ -1,8 +1,9 @@
 {
-  "id": "blank",
-  "name": "Blank canvas (GM-built)",
-  "description": "No factions assigned. Paint your own galaxy.",
-  "zones": [],
-  "control": {},
-  "planets": {}
+ "id": "blank",
+ "name": "Blank canvas (GM-built)",
+ "description": "No factions assigned. Paint your own galaxy.",
+ "startDay": 0,
+ "zones": [],
+ "control": {},
+ "planets": {}
 }

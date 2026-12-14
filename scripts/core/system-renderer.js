@@ -183,8 +183,13 @@ export class SystemRenderer {
 
       if (b.rings && !info.destroyed) this._ring(ctx, x, y, pr, true);
       if (info.destroyed) drawDebris(ctx, b, x, y, pr, time);
-      else drawPlanet(ctx, b, x, y, pr, light);
+      else {
+        if (info.condition === "abandoned") ctx.globalAlpha = 0.55;
+        drawPlanet(ctx, b, x, y, pr, light);
+        ctx.globalAlpha = 1;
+      }
       if (b.rings && !info.destroyed) this._ring(ctx, x, y, pr, false);
+      if (info.condition) this._condition(ctx, info.condition, x, y, pr, time, info.faction?.color);
       this._positions.push({ id: b.id, x, y, r: Math.max(pr, 8), body: b });
 
       for (const m of b.moons ?? []) {
@@ -193,8 +198,10 @@ export class SystemRenderer {
         const mx = x + Math.cos(mang) * mr;
         const my = y + Math.sin(mang) * mr;
         const msize = Math.max(2.5, pxSize * (m.size ?? 0.2));
-        if (this.store.planetInfo(m.id)?.destroyed) drawDebris(ctx, m, mx, my, msize, time);
+        const minfo = this.store.planetInfo(m.id);
+        if (minfo?.destroyed) drawDebris(ctx, m, mx, my, msize, time);
         else drawPlanet(ctx, m, mx, my, msize, Math.atan2(cy - my, cx - mx));
+        if (minfo?.condition) this._condition(ctx, minfo.condition, mx, my, Math.max(msize, 4), time, minfo.faction?.color);
         this._positions.push({ id: m.id, x: mx, y: my, r: Math.max(msize, 7), body: m, moon: true });
         if (this.selected === m.id || this.hover === m.id) this._highlight(ctx, mx, my, msize, time);
         if ((this.zoom > 1.6 || this.selected === m.id || this.hover === m.id) && m.name) {
@@ -210,6 +217,60 @@ export class SystemRenderer {
       const at = party.bodyId && this._positions.find((p) => p.id === party.bodyId);
       if (at) drawPartyMarker(ctx, at.x, at.y, at.r, time);
       else drawPartyMarker(ctx, cx, cy, starR, time);
+    }
+    ctx.restore();
+  }
+
+  /** Overlays for a world's condition: blockade ships, siege fire, quarantine ring, occupation banner. */
+  _condition(ctx, cond, x, y, pr, time, factionColor) {
+    ctx.save();
+    if (cond === "blockaded") {
+      const n = 10;
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * TAU + time / 6000;
+        const r = pr + 9;
+        ctx.save();
+        ctx.translate(x + Math.cos(a) * r, y + Math.sin(a) * r);
+        ctx.rotate(a + Math.PI / 2);
+        ctx.fillStyle = "#ffb15e";
+        ctx.beginPath();
+        ctx.moveTo(0, -3);
+        ctx.lineTo(2.2, 2.5);
+        ctx.lineTo(-2.2, 2.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+    } else if (cond === "siege") {
+      const pulse = (Math.sin(time / 220) + 1) / 2;
+      ctx.beginPath();
+      ctx.arc(x, y, pr + 4 + pulse * 3, 0, TAU);
+      ctx.strokeStyle = `rgba(255,70,70,${0.5 + pulse * 0.4})`;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      for (let i = 0; i < 4; i++) {
+        const k = ((time / 700 + i / 4) % 1);
+        const a = i * 1.7 + Math.floor(time / 700 + i / 4) * 2.3;
+        ctx.globalAlpha = 1 - k;
+        ctx.fillStyle = "#ffcf7a";
+        ctx.beginPath();
+        ctx.arc(x + Math.cos(a) * pr * 0.6, y + Math.sin(a) * pr * 0.6, 1 + k * 3, 0, TAU);
+        ctx.fill();
+      }
+    } else if (cond === "quarantined") {
+      ctx.setLineDash([4, 4]);
+      ctx.lineDashOffset = -time / 120;
+      ctx.beginPath();
+      ctx.arc(x, y, pr + 6, 0, TAU);
+      ctx.strokeStyle = "rgba(232,216,74,0.85)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    } else if (cond === "occupied") {
+      ctx.beginPath();
+      ctx.arc(x, y, pr + 5, 0, TAU);
+      ctx.strokeStyle = (factionColor ?? "#c58cff") + "dd";
+      ctx.lineWidth = 3;
+      ctx.stroke();
     }
     ctx.restore();
   }
