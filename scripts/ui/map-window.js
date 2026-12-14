@@ -14,6 +14,25 @@ const TYPE_LABELS = {
   toxic: "Polluted",
   station: "Space station"
 };
+const WIKI = "https://starwars.fandom.com/wiki/";
+const wikiArticle = (title) => WIKI + encodeURIComponent(title.replace(/ /g, "_")).replace(/%2F/g, "/");
+const wikiSearch = (q) => `${WIKI}Special:Search?query=${encodeURIComponent(q)}`;
+const wikiLink = (href, label) =>
+  `<a class="swgm-wiki" href="${esc(href)}" target="_blank" rel="noopener noreferrer" title="Open on Wookieepedia, the Star Wars fan wiki">${esc(label)} ↗</a>`;
+
+/** Wookieepedia link for a system: its article if it has known lore, otherwise a search. */
+const systemWiki = (sys) =>
+  sys.detailed || sys.lore ? wikiLink(wikiArticle(sys.wiki ?? `${sys.name} system`), "Wookieepedia") : wikiLink(wikiSearch(sys.name), "Search Wookieepedia");
+
+/** Wookieepedia link for a planet: authored worlds and lore main worlds get their article. */
+const bodyWiki = (body, sys) => {
+  if (body.wiki) return wikiLink(wikiArticle(body.wiki), "Wookieepedia");
+  const named = !/( [IVX]+| moon| [a-z])$/.test(body.name);
+  if (sys.detailed && body.description && named) return wikiLink(wikiArticle(body.name), "Wookieepedia");
+  if (sys.lore && body.main) return wikiLink(wikiArticle(body.name), "Wookieepedia");
+  return "";
+};
+
 /** Feature lines may be "Name: note"; show the name in bold. */
 const featureItem = (x) => {
   const i = x.indexOf(": ");
@@ -959,7 +978,7 @@ export class GalaxyMapWindow {
     panel.innerHTML = `
       <section class="swgm-section">
         <h2>${esc(sys.name)} system</h2>
-        <div class="swgm-meta">${esc(sys.grid)}${sys.sector ? ` · ${esc(sys.sector)} sector` : ""} · ${esc(sys.region)}</div>
+        <div class="swgm-meta">${esc(sys.grid)}${sys.sector ? ` · ${esc(sys.sector)} sector` : ""} · ${esc(sys.region)} · ${systemWiki(sys)}</div>
         <div class="swgm-status" style="--c:${f?.color ?? "#777"}">
           <span class="swgm-chip" style="--c:${f?.color ?? "#777"}">${esc(f?.name ?? "Unclaimed")}</span>
           ${
@@ -1048,7 +1067,10 @@ export class GalaxyMapWindow {
       <section class="swgm-section">
         <button type="button" class="swgm-link swgm-back">◂ ${esc(info.system.name)} system</button>
         <h2>${esc(info.name)}</h2>
-        <div class="swgm-meta">${esc(typeLabel(info.type))}${info.parent ? ` moon of ${esc(info.parent.name)}` : ""} · ${esc(info.system.grid)} · ${esc(info.system.region)}</div>
+        <div class="swgm-meta">${esc(typeLabel(info.type))}${info.parent ? ` moon of ${esc(info.parent.name)}` : ""} · ${esc(info.system.grid)} · ${esc(info.system.region)}${(() => {
+          const link = bodyWiki(info.body, info.system);
+          return link ? ` · ${link}` : "";
+        })()}</div>
         <div class="swgm-status" style="--c:${color}">
           <div class="swgm-status-head"><span>Current status</span>
             <span class="swgm-chip" style="--c:${color}">${info.destroyed ? "Destroyed" : esc(info.faction?.name ?? "Unclaimed")}</span></div>

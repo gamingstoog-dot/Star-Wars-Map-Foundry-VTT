@@ -840,7 +840,8 @@
               "features": [
                 "Abandoned beskar mines",
                 "Hidden Death Watch camps"
-              ]
+              ],
+              "wiki": "Concordia (moon)"
             }
           ]
         }
@@ -2170,7 +2171,8 @@
                 "Bright Tree Village, the Ewoks' treetop home",
                 "Ruins of the Imperial shield generator bunker",
                 "Scout trooper outposts lost in the forest"
-              ]
+              ],
+              "wiki": "Forest moon of Endor"
             },
             {
               "id": "endor-moon-2",
@@ -2190,7 +2192,8 @@
                 "Somewhere in the Death Star wreck there is a vault the Emperor's servants still want opened."
               ]
             }
-          ]
+          ],
+          "wiki": "Endor (planet)"
         }
       ],
       "history": "Endor is a remote gas giant with nine moons. Its forest moon was chosen by the Empire to protect the second Death Star with a shield generator. In 4 ABY, Rebel commandos and the native Ewoks destroyed the generator, and the Rebel fleet destroyed the Death Star and Emperor Palpatine with it. Debris rained down on the forest moon and the ocean moon of Kef Bir."

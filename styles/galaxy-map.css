@@ -1134,3 +1134,12 @@
 .swgm-window .swgm-gen-row select {
   width: 100%;
 }
+
+.swgm-window .swgm-wiki {
+  color: #8fd0ff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.swgm-window .swgm-wiki:hover {
+  text-decoration: underline;
+}
