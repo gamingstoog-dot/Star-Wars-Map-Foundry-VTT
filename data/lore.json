@@ -1805,11 +1805,11 @@
   },
   "Taris|N-7": {
    "t": "ecumenopolis",
-   "d": "A city world.",
-   "h": "Taris was a great city world until Darth Malak bombarded it to ash in the Jedi Civil War. It was later rebuilt slowly.",
+   "d": "A planet-wide city of gleaming towers above, with crowded slums and sewers far below.",
+   "h": "Taris was a proud and prosperous city world in the age of the Old Republic, until Darth Malak bombarded it to ash during the Jedi Civil War while hunting for Bastila Shan. It was resettled slowly over the following centuries.",
    "f": [
     "Ruins of the Upper City",
-    "Undercity rakghoul tunnels"
+    "The Undercity and its rakghoul tunnels"
    ]
   },
   "Telos|Q-4": {

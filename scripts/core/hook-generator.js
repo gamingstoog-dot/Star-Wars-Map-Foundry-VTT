@@ -80,6 +80,12 @@ const BY_TYPE = {
 };
 
 const SPECIFIC = {
+  "old-republic:galactic-republic": [(c) => `A Republic patrol near ${c.planet} has lost contact with its Jedi liaison, and the last report mentioned Sith agents.`, (c) => `Refugees from the Outer Rim are pouring into ${c.planet}, and someone is selling them forged Republic papers.`],
+  "sith-empire-revan": [(c) => `A Sith officer on ${c.planet} is quietly loyal to Revan rather than Malak, and wants proof that Revan is still alive.`, (c) => `Sith troops on ${c.planet} are rounding up anyone strong in the Force. A family needs to get their child out tonight.`],
+  "the-exchange": [(c) => `An Exchange boss on ${c.planet} wants a rival's shipment of spice delivered to the wrong buyer.`, (c) => `The Exchange holds the debt of half the dockworkers on ${c.planet}, and one of them has just stolen the ledger.`],
+  czerka: [(c) => `Czerka's operation on ${c.planet} is hiring guards, no questions asked. The last group never came back from ${c.place}.`, (c) => `A Czerka accountant on ${c.planet} has found proof that the company sells slaves, and needs to get it to the Republic.`],
+  selkath: [(c) => `A Selkath judge on ${c.planet} needs an outsider to investigate a killing that both the Republic and the Sith deny.`],
+  "jedi-order": [(c) => `A Padawan from ${c.planet} has run away to join the war, and the Council wants them back before they find the wrong side.`],
   "galactic-empire": [(c) => `A stormtrooper on ${c.planet} wants to desert and will trade patrol schedules for passage off-world.`, (c) => `An Imperial survey team on ${c.planet} is mapping ${c.place} for reasons nobody will explain.`],
   "rebel-alliance": [(c) => `A Rebel contact on ${c.planet} needs a ship to evacuate a safehouse that has just been compromised.`],
   "galactic-republic": [(c) => `A clone squad on ${c.planet} has lost its Jedi commander and is acting on orders that no longer make sense.`],
@@ -134,7 +140,7 @@ export function generateHooks(ctx, seed = 0, count = 3) {
   else {
     // who holds it
     if (c.faction) {
-      const specific = SPECIFIC[c.faction.id] ?? [];
+      const specific = SPECIFIC[`${c.preset}:${c.faction.id}`] ?? SPECIFIC[c.faction.id] ?? [];
       pools.push([...specific, ...(BY_TYPE[c.faction.type] ?? BY_TYPE.independent)]);
     } else pools.push(NO_FACTION);
 

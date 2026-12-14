@@ -356,12 +356,14 @@ export class DataStore {
     const entry = this.bodyEntry(bodyId);
     if (!entry) return null;
     const { body, system, parent } = entry;
-    const preset = this.activePreset?.planets?.[bodyId] ?? {};
+    // presets may key a generated system's main world by the system id, since its body id depends on the generator
+    const presetPlanets = this.activePreset?.planets ?? {};
+    const preset = presetPlanets[bodyId] ?? (body.main && system.generated ? presetPlanets[system.id] : undefined) ?? {};
     const edits = this.state.presets[this.state.activePreset]?.planets?.[bodyId] ?? {};
     const faction = this.faction(this.controlOf(system.id));
     const status = edits.status ?? preset.status ?? (faction ? `${faction.status}.` : "No faction holds this world.");
     const hooks = edits.hooks ?? [...(preset.hooks ?? []), ...(body.hooks ?? [])];
-    let description = edits.description ?? body.description;
+    let description = edits.description ?? preset.description ?? body.description;
     if (!description) {
       description = body.main
         ? `The principal world of the ${system.name} system${system.sector ? `, in the ${system.sector} sector` : ""} of the ${system.region}. No detailed survey is on file yet.`
@@ -376,7 +378,7 @@ export class DataStore {
       parent,
       faction,
       description,
-      features: body.features ?? [],
+      features: preset.features ?? body.features ?? [],
       history: body.history ?? "",
       status,
       hooks,

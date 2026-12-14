@@ -1,0 +1,232 @@
+{
+ "id": "old-republic",
+ "name": "Jedi Civil War (c. 3956 BBY)",
+ "description": "The age of the Old Republic. Darth Malak's Sith fleets, built by the Star Forge, have overrun much of the Outer Rim and are pushing towards the Core. The Mandalorian clans are scattered after Malachor V, and the Exchange and Czerka profit from the chaos.",
+ "zones": [
+  {
+   "faction": "galactic-republic",
+   "shape": "regions",
+   "regions": [
+    "Deep Core",
+    "Core Worlds",
+    "Colonies",
+    "Inner Rim",
+    "Expansion Region",
+    "Mid Rim",
+    "Outer Rim"
+   ]
+  },
+  {
+   "faction": "sith-empire-revan",
+   "shape": "circle",
+   "x": 16.4,
+   "y": 4.6,
+   "r": 2.4,
+   "_note": "Sith conquests in the northern Outer Rim around Korriban"
+  },
+  {
+   "faction": "sith-empire-revan",
+   "shape": "circle",
+   "x": 13.6,
+   "y": 5.8,
+   "r": 1.2,
+   "_note": "the Taris front"
+  },
+  {
+   "faction": "sith-empire-revan",
+   "shape": "circle",
+   "x": 6.4,
+   "y": 10.6,
+   "r": 0.6,
+   "_note": "Lehon and the Star Forge"
+  },
+  {
+   "faction": "mandalorian",
+   "shape": "circle",
+   "x": 14.5,
+   "y": 6.6,
+   "r": 0.45,
+   "_note": "the scattered clans around Mandalore"
+  },
+  {
+   "faction": "hutt-cartel",
+   "shape": "regions",
+   "regions": [
+    "Hutt Space"
+   ]
+  },
+  {
+   "faction": "chiss-ascendancy",
+   "shape": "sectors",
+   "sectors": [
+    "Chiss Space*"
+   ]
+  }
+ ],
+ "control": {
+  "coruscant": "galactic-republic",
+  "corellia": "galactic-republic",
+  "kuat": "galactic-republic",
+  "alderaan": "galactic-republic",
+  "chandrila": "galactic-republic",
+  "taris": "sith-empire-revan",
+  "moraband": "sith-empire-revan",
+  "lehon": "sith-empire-revan",
+  "malachor": null,
+  "telos": "galactic-republic",
+  "peragus": "galactic-republic",
+  "dantooine": "jedi-order",
+  "manaan": "selkath",
+  "onderon": "independent",
+  "kashyyyk": "czerka",
+  "tatooine": "czerka",
+  "nal-hutta": "the-exchange",
+  "mandalore": "mandalorian",
+  "concord-dawn": "mandalorian",
+  "dromund-kaas": null,
+  "ziost": null,
+  "rakata-prime": null,
+  "yavin": null,
+  "ossus": null,
+  "kamino": null,
+  "geonosis": null,
+  "scarif": null,
+  "lothal": null,
+  "kessel": "the-exchange",
+  "ryloth": "the-exchange",
+  "dathomir": null,
+  "mustafar": null,
+  "raxus": null,
+  "hoth": null,
+  "bespin": null,
+  "endor": null,
+  "dagobah": null
+ },
+ "planets": {
+  "coruscant": {
+   "status": "Capital of the Republic, crowded with refugees from the Outer Rim. The Senate argues over how to stop Malak's fleets while Jedi are seen less and less.",
+   "hooks": [
+    "A Republic admiral suspects one of his staff officers is passing fleet movements to the Sith, and needs outsiders to prove it."
+   ]
+  },
+  "taris": {
+   "status": "Under Sith blockade while Malak's forces hunt for Bastila Shan. Sith troops patrol the Upper City, swoop gangs such as the Black Vulkars and Hidden Beks fight over the Lower City, and rakghouls stalk the Undercity.",
+   "hooks": [
+    "A swoop gang will smuggle the crew past the blockade in exchange for winning a race for them.",
+    "A Sith officer is selling blockade-runner codes, but Malak's patience with Taris is running out and the planet may not survive the week."
+   ],
+   "description": "A planet-wide city of gleaming towers, with the Lower City and the Undercity stacked far below. Humans of the Upper City look down on aliens and the poor alike.",
+   "features": [
+    "Upper City: cantinas, apartments and Sith checkpoints",
+    "Lower City: swoop gang turf and the swoop racing track",
+    "Undercity: outcasts, rakghouls and the sewers",
+    "Davik Kang's estate, home of the local Exchange boss"
+   ]
+  },
+  "dantooine": {
+   "status": "Home of the Jedi Enclave, where the Council trains Padawans among the grasslands. Settlers' estates feud over land, and Mandalorian raiders still harass the farms.",
+   "hooks": [
+    "Kath hounds have turned unnaturally aggressive near the Rakatan ruins, and the Council wants to know why.",
+    "Two settler families each claim a Jedi took their side in a land dispute. One of them is lying."
+   ]
+  },
+  "manaan": {
+   "status": "Neutral. The Selkath sell kolto to both the Republic and the Sith, and fighting in Ahto City is forbidden on pain of exile.",
+   "hooks": [
+    "Something in the deep sea has started destroying kolto harvesters, and the Selkath will not say what it is."
+   ]
+  },
+  "moraband": {
+   "status": "Seat of the Sith Academy at Dreshdae, where hopefuls compete for Master Uthar Wynn's favour and the tombs of ancient Dark Lords lie open.",
+   "hooks": [
+    "A student of the Academy wants out, and will trade a secret from the Valley of the Dark Lords for a ride off-world."
+   ]
+  },
+  "kashyyyk": {
+   "status": "Czerka holds a trading post at its landing pads and buys Wookiee slaves from a chieftain who collaborates with them.",
+   "hooks": [
+    "A Wookiee exile wants help overthrowing the chieftain who sold his people to Czerka."
+   ]
+  },
+  "tatooine": {
+   "status": "Czerka runs Anchorhead as a company town and pays bounties on Tusken Raiders who attack its sandcrawler routes. The Hutts run the swoop circuit.",
+   "hooks": [
+    "Czerka wants the Tuskens driven off a mining claim, and the Tuskens want to know why Czerka keeps digging there.",
+    "A Rakatan Star Map hidden in the Eastern Dune Sea has started attracting treasure hunters."
+   ]
+  },
+  "nal-hutta": {
+   "status": "The Hutts rule in their palaces while the Exchange runs much of the underworld. Refugee freighters fill the skies above Nar Shaddaa."
+  },
+  "nar-shaddaa": {
+   "status": "Crammed with refugees from the Mandalorian Wars. The Exchange runs the docks, the gambling dens and the bounty market.",
+   "hooks": [
+    "The Exchange has put a bounty on any Jedi, and a hunter thinks one of the crew fits the description."
+   ]
+  },
+  "lehon": {
+   "status": "Hidden in the Unknown Regions behind a disruptor field. The Rakata tribes are at war, and Sith ships come and go from the Star Forge above.",
+   "hooks": [
+    "The disruptor field brings the crew's ship down, and only the Elders know how to switch it off."
+   ]
+  },
+  "star-forge": {
+   "destroyed": false,
+   "status": "Fully operational. It draws power from Lehon's star and the dark side to build ships, droids and weapons for Malak without end.",
+   "hooks": [
+    "A captive Republic engineer on the Star Forge has found a weak point, if someone can get the message out."
+   ]
+  },
+  "telos": {
+   "status": "Scarred by Sith bombardment early in the war. Survivors shelter in orbit while the Republic debates a restoration project.",
+   "hooks": [
+    "A salvage crew on the poisoned surface claims to have found a working Sith beacon."
+   ]
+  },
+  "peragus": {
+   "status": "A Republic fuel-mining world whose station supplies the fleet. Its miners work long shifts and few ask questions."
+  },
+  "malachor": {
+   "status": "A shattered world since the Mass Shadow Generator ended the Mandalorian Wars. Wrecked fleets drift in its crushing gravity.",
+   "hooks": [
+    "A veteran of Malachor V hires the crew to recover a fallen comrade's armour from the wreckage."
+   ]
+  },
+  "mandalore": {
+   "status": "The Mandalorian clans are scattered after their defeat at Malachor V, and the mask of Mandalore is lost. Many now fight as mercenaries for whoever pays.",
+   "hooks": [
+    "A Mandalorian clan chief offers the crew a place in her company if they can find the lost mask of Mandalore."
+   ]
+  },
+  "onderon": {
+   "status": "Ruled by its royal house from the walled city of Iziz, and wary of both the Republic and the Sith. Mandalorian survivors hide on its moon Dxun.",
+   "hooks": [
+    "A royal cousin is gathering support for a coup, and wants Mandalorian mercenaries from Dxun to back it."
+   ]
+  },
+  "corellia": {
+   "status": "Republic shipyards working around the clock to replace the losses from the Outer Rim."
+  },
+  "kuat": {
+   "status": "Republic shipyards, heavily guarded against Sith raids."
+  },
+  "ossus": {
+   "status": "Devastated by the Cron Supernova centuries ago. A few Ysanna survive among the ruins of the Jedi library."
+  },
+  "dromund-kaas": {
+   "status": "Unknown to the Republic. A storm-wrapped world where something old and patient waits."
+  },
+  "ryloth": {
+   "status": "Twi'lek clans sell ryll spice through Exchange middlemen, and slavers prey on their people."
+  },
+  "kessel": {
+   "status": "Exchange-run spice mines, worked by convicts and slaves."
+  },
+  "alderaan": {
+   "status": "A loyal Republic world whose nobles fund relief fleets for the refugees of the Outer Rim."
+  },
+  "yavin-4": {
+   "status": "Unclaimed. The Massassi temples have stood empty since the fall of Exar Kun, and smugglers avoid the moon."
+  }
+ }
+}
