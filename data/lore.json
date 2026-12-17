@@ -1,0 +1,2130 @@
+{
+ "_note": "Lore for catalogue systems, keyed 'Name|Grid'. t = main world type, d = description, h = history, f = notable locations. All text is original.",
+ "systems": {
+  "Abafar|O-6": {
+   "t": "desert",
+   "d": "A white void of a world.",
+   "h": "Abafar is a featureless desert world whose rhydonium fuel is valuable, and where a clone squad was stranded.",
+   "f": [
+    "Pons Ora",
+    "Rhydonium refineries"
+   ]
+  },
+  "Abednedo|N-12": {
+   "t": "rocky",
+   "d": "A trading world of crowded markets and many species.",
+   "h": "Homeworld of the Abednedo, a species with a knack for languages who became common in the Resistance.",
+   "f": [
+    "Crowded bazaar cities",
+    "Hyperlane trading posts"
+   ]
+  },
+  "Abregado|K-13": {
+   "t": "rocky",
+   "d": "A Core world with a notoriously rough spaceport.",
+   "h": "Abregado-rae's spaceport has a long reputation for smugglers, informants and corrupt officials, despite efforts by the planet's government to clean it up.",
+   "f": [
+    "Abregado-rae spaceport",
+    "Smugglers' docking bays"
+   ]
+  },
+  "Agamar|M-5": {
+   "t": "grassland",
+   "d": "A frontier farming world.",
+   "h": "Agamar's farmers resisted the Separatists and later the Empire, and hosted a Rebel outpost.",
+   "f": [
+    "Farming settlements",
+    "Abandoned Separatist outpost"
+   ]
+  },
+  "Ahch-To|F-13": {
+   "t": "ocean",
+   "d": "An ocean world of rocky islands and ancient stone huts.",
+   "h": "Ahch-To is believed to be the site of the first Jedi Temple. Luke Skywalker went into exile there, among the Lanai caretakers and the island's porgs.",
+   "f": [
+    "The first Jedi Temple",
+    "The Uneti tree and its sacred texts",
+    "Lanai caretakers' village",
+    "The dark-side cave in the rocks"
+   ]
+  },
+  "Ajan Kloss|L-5": {
+   "t": "jungle",
+   "d": "A jungle moon of rivers and thick canopy.",
+   "h": "Ajan Kloss was used by the Rebellion as a training ground, and decades later the Resistance hid its last base under its jungles.",
+   "f": [
+    "Resistance base",
+    "Leia's training course in the jungle"
+   ]
+  },
+  "Akiva|O-6": {
+   "t": "jungle",
+   "d": "A humid jungle world with sprawling cities.",
+   "h": "After Endor, Imperial leaders met in secret on Akiva, and the planet's people rose up against its Imperial governor.",
+   "f": [
+    "Myrra, the capital",
+    "Jungle-choked ruins"
+   ]
+  },
+  "Aldhani|M-6": {
+   "t": "grassland",
+   "d": "A highland world of grassy valleys and ancient pilgrimages.",
+   "h": "The Dhani people gather every few years to watch the Eye of Aldhani, a meteor shower sacred to them. The Empire built a garrison there that held a sector's payroll, and rebels robbed it during the Eye.",
+   "f": [
+    "The Imperial garrison dam",
+    "Pilgrimage valley of the Eye",
+    "Dhani highland villages"
+   ]
+  },
+  "Aleen|L-7": {
+   "t": "rocky",
+   "d": "A world of underground dwellers.",
+   "h": "Aleen's surface Aleena and its subterranean natives were caught in a deadly conflict until Jedi helped broker peace.",
+   "f": [
+    "Underground cities"
+   ]
+  },
+  "Alsakan|L-9": {
+   "t": "ecumenopolis",
+   "d": "A densely populated Core world, ancient rival of Coruscant.",
+   "h": "For thousands of years Alsakan fought a series of Alsakan Conflicts against Coruscant for the right to rule the Core.",
+   "f": [
+    "Alsakan city-spires",
+    "Old war memorials"
+   ]
+  },
+  "Ambria|O-10": {
+   "t": "desert",
+   "d": "A scorched, desolate world.",
+   "h": "Ambria was devastated by a dark-side cataclysm long ago, and a Jedi master later contained the darkness in a lake.",
+   "f": [
+    "Lake Natth",
+    "Abandoned Jedi retreat"
+   ]
+  },
+  "Anaxes|R-7": {
+   "t": "grassland",
+   "d": "A fortress world that served as a Republic and Imperial naval base.",
+   "h": "Anaxes' shipyards built the Republic's warships in the Clone Wars, and it was the site of a hard-fought battle. Later the planet broke apart.",
+   "f": [
+    "Anaxes Citadel",
+    "Naval shipyards"
+   ]
+  },
+  "Ando|Q-15": {
+   "t": "ocean",
+   "d": "An ocean world.",
+   "h": "Home to the Aqualish, who live on platforms and boats on Ando's seas and are known for their bad tempers.",
+   "f": [
+    "Aqualish sea-cities",
+    "Floating harbour towns"
+   ]
+  },
+  "Anoat|K-18": {
+   "t": "toxic",
+   "d": "A polluted world in the Anoat sector.",
+   "h": "Anoat is home to the Anoat system's few colonies, a short jump from Bespin and Hoth.",
+   "f": [
+    "Gas-mining colonies"
+   ]
+  },
+  "Anoth|J-20": {
+   "t": "rocky",
+   "d": "A rocky world broken into three fragments that orbit each other.",
+   "h": "Anoth was used to hide the Solo children when they were infants, because its odd structure made it very hard to find.",
+   "f": [
+    "Hidden fortress"
+   ]
+  },
+  "Ansion|I-6": {
+   "t": "grassland",
+   "d": "A plains world of nomadic clans.",
+   "h": "Ansion's urban and nomadic clans were vital to keeping the Republic together before the Clone Wars, when Separatist agents tried to break it away.",
+   "f": [
+    "Cuipernam",
+    "Nomadic Alwari clan territories"
+   ]
+  },
+  "Antar|N-12": {
+   "t": "forest",
+   "d": "A cluster of moons around a gas giant.",
+   "h": "Antar 4 is the homeworld of the Gotals, whose cone-shaped head growths sense emotions and energy.",
+   "f": [
+    "Gotal settlements on Antar 4",
+    "Ice-mining stations"
+   ]
+  },
+  "Arkanis|R-17": {
+   "t": "rocky",
+   "d": "A cold world whose sector includes Tatooine.",
+   "h": "Arkanis is home to an Imperial Academy and gives its name to the Arkanis sector.",
+   "f": [
+    "Arkanis Academy"
+   ]
+  },
+  "Arvala|S-15": {
+   "t": "desert",
+   "d": "A desert world.",
+   "h": "Arvala-7's desert was the scene of a Mandalorian's discovery of a mysterious child.",
+   "f": [
+    "Desert encampments"
+   ]
+  },
+  "Atollon|T-7": {
+   "t": "desert",
+   "d": "A dry, rocky world of dangerous spiders.",
+   "h": "The Rebel Phoenix cell hid its Chopper Base on Atollon until Grand Admiral Thrawn found and attacked it.",
+   "f": [
+    "Chopper Base ruins",
+    "Krykna spider nests"
+   ]
+  },
+  "Bakura|G-16": {
+   "t": "grassland",
+   "d": "A remote world famous for its fruit and its forests.",
+   "h": "Bakura was attacked by the Ssi-ruuk just after Endor, forcing the Empire and the Rebellion into an uneasy alliance against them.",
+   "f": [
+    "Salis D'aar, the capital",
+    "Namana-fruit groves"
+   ]
+  },
+  "Balmorra|M-10": {
+   "t": "rocky",
+   "d": "An industrial world famous for its arms factories.",
+   "h": "Balmorra's factories have built war droids and weapons for the Republic, the Sith Empire and the Galactic Empire alike, and have rebelled against more than one of them.",
+   "f": [
+    "Balmorran Arms factories",
+    "Sobrik, the capital",
+    "War-scarred factory districts"
+   ]
+  },
+  "Balnab|L-7": {
+   "t": "grassland",
+   "d": "A rural Mid Rim world.",
+   "h": "Balnab's people are practical farmers, and the world has long been a quiet refuge.",
+   "f": [
+    "Farming villages"
+   ]
+  },
+  "Bandomeer|O-6": {
+   "t": "rocky",
+   "d": "A mining world.",
+   "h": "Bandomeer's mining industry was run by the Offworld Mining Corporation, and a young Obi-Wan Kenobi was once sent there.",
+   "f": [
+    "Offworld mining facilities"
+   ]
+  },
+  "Barab|U-12": {
+   "t": "toxic",
+   "d": "A dark world of harsh light.",
+   "h": "Home to the Barabels, a reptilian species who respect Jedi and are dangerous hunters.",
+   "f": [
+    "Barabel caves"
+   ]
+  },
+  "Bardotta|K-13": {
+   "t": "forest",
+   "d": "A spiritual world of monasteries.",
+   "h": "The Bardottans are devoted to an ancient Force tradition called the Dagoyan Order, whose queen once asked the Jedi for help against an ancient prophecy.",
+   "f": [
+    "Dagoyan monasteries",
+    "The royal palace"
+   ]
+  },
+  "Bastion|K-3": {
+   "t": "rocky",
+   "d": "A fortified world in the Braxant sector.",
+   "h": "Bastion became the capital of the Imperial Remnant in the years after Endor.",
+   "f": [
+    "Imperial Remnant capital",
+    "Fortified command centre"
+   ]
+  },
+  "Batuu|G-15": {
+   "t": "forest",
+   "d": "A world of petrified trees on the edge of Wild Space.",
+   "h": "Black Spire Outpost on Batuu is a last stop for travellers heading into Wild Space, a place for smugglers, traders and rebels.",
+   "f": [
+    "Black Spire Outpost",
+    "Oga's Cantina",
+    "Petrified forest spires"
+   ]
+  },
+  "Belkadan|L-1": {
+   "t": "forest",
+   "d": "A remote Outer Rim world.",
+   "h": "Belkadan was one of the first worlds hit by the Yuuzhan Vong invasion.",
+   "f": [
+    "Research station"
+   ]
+  },
+  "Belsavis|L-18": {
+   "t": "ice",
+   "d": "An ice world with volcanic rift valleys.",
+   "h": "Belsavis' tropical rift valleys hid refugees from the Jedi Purge, and earlier housed a prison for dangerous ancient beings.",
+   "f": [
+    "Rift valley cities",
+    "Ancient prison vaults"
+   ]
+  },
+  "Bestine|M-14": {
+   "t": "ocean",
+   "d": "A water world of islands.",
+   "h": "The Empire forcibly evicted the population of Bestine IV to build a military base there, and the displaced islanders became early supporters of the Rebellion.",
+   "f": [
+    "Imperial island base",
+    "Displaced fishing communities"
+   ]
+  },
+  "Bilbringi|J-8": {
+   "t": "rocky",
+   "d": "A system of shipyards.",
+   "h": "The Imperial shipyards at Bilbringi were a target for the New Republic during the campaigns against Grand Admiral Thrawn.",
+   "f": [
+    "Bilbringi Shipyards"
+   ]
+  },
+  "Bimmiel|N-4": {
+   "t": "desert",
+   "d": "A desert world.",
+   "h": "Bimmiel was one of the first worlds scouted by the Yuuzhan Vong before their invasion.",
+   "f": [
+    "Archaeology dig sites"
+   ]
+  },
+  "Bimmisaari|R-9": {
+   "t": "forest",
+   "d": "A world of moving trees and friendly Bimms.",
+   "h": "The furry Bimms of Bimmisaari are known as hospitable hosts and keen traders.",
+   "f": [
+    "Bimm market towns",
+    "Walking-tree forests"
+   ]
+  },
+  "Bogano|N-3": {
+   "t": "grassland",
+   "d": "A quiet world of plains and ancient vaults.",
+   "h": "Bogano's Zeffo vault held a Jedi holocron that the Empire and the last Jedi both wanted.",
+   "f": [
+    "Zeffo vault",
+    "Bogling meadows"
+   ]
+  },
+  "Bogden|M-8": {
+   "t": "barren",
+   "d": "A system of many small moons.",
+   "h": "Dooku's master trained in secret on Bogden's moons, and Count Dooku met Jango Fett on one of them to recruit the clone template.",
+   "f": [
+    "Moon of Bogg 4",
+    "Swamp moons"
+   ]
+  },
+  "Bonadan|S-3": {
+   "t": "barren",
+   "d": "An industrial world of the Corporate Sector.",
+   "h": "Bonadan is a heavily mined, overpopulated world whose surface has been stripped by Corporate Sector industry.",
+   "f": [
+    "Spaceport cities",
+    "Mining zones"
+   ]
+  },
+  "Borleias|K-9": {
+   "t": "forest",
+   "d": "A forested world of jungles and old Imperial bases.",
+   "h": "Borleias was a stepping stone in the New Republic's campaign to retake Coruscant, and later a key battleground against the Yuuzhan Vong.",
+   "f": [
+    "Imperial research complex",
+    "Jungle bunker lines"
+   ]
+  },
+  "Bracca|P-9": {
+   "t": "barren",
+   "d": "A shipbreaking world in the Mid Rim.",
+   "h": "After the Clone Wars, the Scrapper Guild broke down old Republic warships on Bracca, using a workforce kept in debt.",
+   "f": [
+    "Scrapper Guild yards",
+    "Shipbreaking dry docks"
+   ]
+  },
+  "Brentaal|L-9": {
+   "t": "rocky",
+   "d": "A busy trade world at the junction of the Perlemian Trade Route and the Hydian Way.",
+   "h": "Brentaal's merchant houses have grown rich on its position, and the planet has been fought over by every power that wanted to control the Core's trade.",
+   "f": [
+    "The merchant houses of Brentaal",
+    "Orbital docks at the hyperlane junction",
+    "Corporate citadels"
+   ]
+  },
+  "Byss|K-11": {
+   "t": "barren",
+   "d": "A world bathed in the eerie green-blue light of the Deep Core, with a surface of shrines, bunkers and palaces.",
+   "h": "Byss was secretly made the Emperor's private throneworld, a fortress world staffed by servants who fed his power. Almost no one who travelled there was allowed to leave.",
+   "f": [
+    "The Emperor's citadel",
+    "Pilgrim enclaves",
+    "Deep Core hyperspace beacons"
+   ]
+  },
+  "Cantonica|S-4": {
+   "t": "desert",
+   "d": "A desert world with a glamorous casino city.",
+   "h": "Cantonica's city of Canto Bight is a playground for the galaxy's richest gamblers, many of whom made their fortunes selling weapons.",
+   "f": [
+    "Canto Bight casino",
+    "Fathier racing track"
+   ]
+  },
+  "Carida|M-9": {
+   "t": "rocky",
+   "d": "A high-gravity world chosen to train elite Imperial troops.",
+   "h": "The Imperial Military Academy on Carida turned out stormtroopers and officers until the system was destroyed when its star was made to go supernova.",
+   "f": [
+    "Imperial Military Academy",
+    "Heavy-gravity training grounds"
+   ]
+  },
+  "Carlac|K-5": {
+   "t": "ice",
+   "d": "A snowy world.",
+   "h": "Carlac was a refuge for the Death Watch Mandalorians during the Clone Wars, and where they first allied with Maul.",
+   "f": [
+    "Death Watch camp",
+    "Ming Po villages"
+   ]
+  },
+  "Cartao|O-8": {
+   "t": "grassland",
+   "d": "An industrial world of factories.",
+   "h": "Cartao's factories supplied arms during the Clone Wars, which made the world a target for Separatist sabotage.",
+   "f": [
+    "Weapons factories"
+   ]
+  },
+  "Castell|M-9": {
+   "t": "grassland",
+   "d": "A wealthy Colonies world and home of the Commerce Guild's leaders.",
+   "h": "The Gossams of Castell dominated the Commerce Guild, which joined the Separatists during the Clone Wars.",
+   "f": [
+    "Commerce Guild offices",
+    "Castell banking towers"
+   ]
+  },
+  "Castilon|I-16": {
+   "t": "ocean",
+   "d": "An ocean world.",
+   "h": "Castilon's refuelling station, the Colossus, became a home for racers, mechanics and eventually the Resistance.",
+   "f": [
+    "The Colossus refuelling platform"
+   ]
+  },
+  "Cathar|N-6": {
+   "t": "grassland",
+   "d": "A world of grasslands and great trees.",
+   "h": "Cathar is the homeworld of the Cathar, a feline species who suffered greatly at the hands of the Mandalorians in ancient times.",
+   "f": [
+    "Cathar tree cities"
+   ]
+  },
+  "Cato Neimoidia|N-11": {
+   "t": "grassland",
+   "d": "A world of bridge cities slung between rock arches above misty canyons.",
+   "h": "Cato Neimoidia was a colony of the Neimoidians and a stronghold of the Trade Federation. Jedi General Plo Koon was killed here during Order 66.",
+   "f": [
+    "The bridge cities",
+    "Trade Federation viceroy's palace",
+    "Orbital fuel depots"
+   ]
+  },
+  "Celanon|O-6": {
+   "t": "ecumenopolis",
+   "d": "A city world and trade hub.",
+   "h": "Celanon City is a major port at the end of the Celanon Spur, and its merchants grew rich on Outer Rim trade.",
+   "f": [
+    "Celanon City",
+    "Trade fleets"
+   ]
+  },
+  "Cerea|I-16": {
+   "t": "forest",
+   "d": "A pastoral forest world.",
+   "h": "Cerea is home to the Cereans, a species with conical heads, a rejection of high technology and a famous Jedi Master, Ki-Adi-Mundi.",
+   "f": [
+    "Cerean villages",
+    "Banned tech-free zones"
+   ]
+  },
+  "Chalacta|R-10": {
+   "t": "ocean",
+   "d": "A world of sea-cities and pilgrims.",
+   "h": "The Chalactans' religious traditions draw many pilgrims to its temples. It was home to Jedi Depa Billaba.",
+   "f": [
+    "Chalactan pilgrim temples"
+   ]
+  },
+  "Champala|L-8": {
+   "t": "jungle",
+   "d": "A jungle world of heavy rainfall.",
+   "h": "Homeworld of the Chagrians, an amphibious species whose most famous member was Mas Amedda, Speaker of the Senate and later Grand Vizier.",
+   "f": [
+    "Lagoon cities",
+    "Chagrian ceremonial halls"
+   ]
+  },
+  "Chazwa|N-8": {
+   "t": "barren",
+   "d": "A cold, minor world with a reputation for black markets.",
+   "h": "Chazwa is a quiet trading stop where few questions are asked.",
+   "f": [
+    "Black-market bazaars",
+    "Old Imperial customs post"
+   ]
+  },
+  "Cholganna|T-5": {
+   "t": "forest",
+   "d": "A forest world.",
+   "h": "Cholganna is known for dangerous wildlife, such as nexu.",
+   "f": [
+    "Forests"
+   ]
+  },
+  "Clak'dor|M-18": {
+   "t": "rocky",
+   "d": "A world of the Mayagil sector.",
+   "h": "Clak'dor VII is the homeworld of the Bith, a species with big brains and a love of music.",
+   "f": [
+    "Bith cities"
+   ]
+  },
+  "Commenor|N-10": {
+   "t": "grassland",
+   "d": "A busy trading world on the Duros Space Run.",
+   "h": "Commenor is a hub for merchants and spacers, with a reputation for independent-minded trade houses.",
+   "f": [
+    "Commenor starport",
+    "Merchant guildhalls"
+   ]
+  },
+  "Concord Dawn|O-7": {
+   "t": "grassland",
+   "d": "A farming world in Mandalorian space.",
+   "h": "Concord Dawn was home to the Journeyman Protectors, Mandalorian law enforcers. Jango Fett grew up there.",
+   "f": [
+    "Journeyman Protector posts"
+   ]
+  },
+  "Corfai|M-11": {
+   "t": "rocky",
+   "d": "A small, quiet Core world near Corellia.",
+   "h": "Corfai is a minor Corellian-sector world of farms and traders, overshadowed by its famous neighbour.",
+   "f": [
+    "Merchant spaceport",
+    "Old Corellian estates"
+   ]
+  },
+  "Corulag|L-9": {
+   "t": "ecumenopolis",
+   "d": "A heavily populated Core world close to Coruscant.",
+   "h": "Corulag hosted a prestigious Imperial Academy, and its cities are loyal and well-policed.",
+   "f": [
+    "Corulag Academy",
+    "Curamelle, the capital city"
+   ]
+  },
+  "Corvus|S-6": {
+   "t": "forest",
+   "d": "A forested world scarred by industry.",
+   "h": "Corvus' forests were stripped by Imperial-era forges, and its walled city Calodan was ruled by a former Imperial magistrate.",
+   "f": [
+    "The walled city of Calodan",
+    "Burned forests"
+   ]
+  },
+  "Crait|N-17": {
+   "t": "barren",
+   "d": "A salt-flat world with red mineral underneath.",
+   "h": "Crait hosted an old Rebel base, and in its mines the Resistance made a last stand against the First Order.",
+   "f": [
+    "Old Rebel mine base",
+    "Red-scarred salt flats",
+    "Crystal fox tunnels"
+   ]
+  },
+  "Csilla|F-8": {
+   "t": "ice",
+   "d": "A frozen world under a glacial crust.",
+   "h": "Csilla is the capital of the Chiss Ascendancy, whose ruling families govern from cities built beneath the ice. Few outsiders are ever allowed to visit.",
+   "f": [
+    "Underground glacier cities",
+    "The Ascendancy's ruling chambers",
+    "Chiss Expansionary Defence Fleet docks"
+   ]
+  },
+  "Cymoon|L-15": {
+   "t": "rocky",
+   "d": "An industrial world of weapons factories.",
+   "h": "Cymoon 1 hosted one of the Empire's largest weapons factories, which the Rebellion raided shortly after the Battle of Yavin.",
+   "f": [
+    "Imperial weapons factory",
+    "Factory foundry towns"
+   ]
+  },
+  "D'Qar|O-17": {
+   "t": "forest",
+   "d": "A temperate forest world.",
+   "h": "The Resistance hid its base on D'Qar until the First Order discovered it and the Resistance was forced to flee.",
+   "f": [
+    "Resistance base ruins"
+   ]
+  },
+  "Daiyu|P-12": {
+   "t": "ecumenopolis",
+   "d": "A neon-lit city world of crime and refugees.",
+   "h": "Daiyu's crowded streets and loose laws made it a haven for smugglers, spice dealers and refugees from the Clone Wars.",
+   "f": [
+    "Neon market streets",
+    "Spice dens",
+    "Refugee quarters"
+   ]
+  },
+  "Dathomir|O-6": {
+   "t": "forest",
+   "d": "A dark red world of forests and swamps, strong in the dark side.",
+   "h": "Dathomir is home to the Nightsisters, witches who use dark magic, and the Nightbrothers, warriors such as Maul. Count Dooku's forces devastated the Nightsisters during the Clone Wars.",
+   "f": [
+    "Nightsister fortress",
+    "Nightbrother village",
+    "Rancor caves"
+   ]
+  },
+  "Denon|N-13": {
+   "t": "ecumenopolis",
+   "d": "A city-covered world at the junction of the Hydian Way and the Corellian Run.",
+   "h": "Denon's position makes it one of the busiest trade hubs in the galaxy, and its endless spaceports host travellers of every kind.",
+   "f": [
+    "Hyperlane junction spaceports",
+    "Denon Exchange",
+    "Endless arcades and markets"
+   ]
+  },
+  "Devaron|M-13": {
+   "t": "forest",
+   "d": "A rugged world of mountains and forests.",
+   "h": "Devaron is the homeworld of the horned Devaronians, whose males are famous wanderers and whose females run the planet. It hosts an ancient Jedi temple.",
+   "f": [
+    "The ruined Jedi temple",
+    "Devaronian river cities"
+   ]
+  },
+  "Dorin|J-8": {
+   "t": "rocky",
+   "d": "A dark world swathed in gases deadly to most species.",
+   "h": "Dorin is the homeworld of the Kel Dor, who wear breathing masks off-world. Jedi Master Plo Koon was its most famous son.",
+   "f": [
+    "Kel Dor cities",
+    "The Baran Do Sages' retreat"
+   ]
+  },
+  "Dromund Kaas|R-5": {
+   "t": "jungle",
+   "d": "A stormy jungle world.",
+   "h": "Dromund Kaas was the hidden capital of the Sith Empire after its exile, and its storms were said to be fed by the dark side.",
+   "f": [
+    "Kaas City",
+    "Dark Temple"
+   ]
+  },
+  "Druckenwell|P-15": {
+   "t": "rocky",
+   "d": "A heavily industrial world.",
+   "h": "Druckenwell is a factory world whose skies are thick with smog and whose people work long shifts in giant plants.",
+   "f": [
+    "Industrial zones"
+   ]
+  },
+  "Duro|M-11": {
+   "t": "toxic",
+   "d": "A Core world so polluted that most of its people live in orbital cities.",
+   "h": "The Duros are among the galaxy's first starfarers and are famous pilots and explorers. Their homeworld's surface was poisoned by industry, and the Yuuzhan Vong later used it as a refugee camp.",
+   "f": [
+    "Orbital cities",
+    "Ruins of the old surface cities",
+    "The Duro shipyards"
+   ]
+  },
+  "Eadu|U-10": {
+   "t": "rocky",
+   "d": "A stormy world of rain and rocks.",
+   "h": "Eadu housed an Imperial weapons research facility where Galen Erso was forced to work on the Death Star.",
+   "f": [
+    "Imperial research facility",
+    "Storm-lashed landing pads"
+   ]
+  },
+  "Ebaq|M-11": {
+   "t": "barren",
+   "d": "A cluster of moons around a gas giant on the edge of the Deep Core.",
+   "h": "During the Yuuzhan Vong war, the moon Ebaq 9 was the bait in the trap that drew the invaders into one of the war's decisive battles.",
+   "f": [
+    "Ebaq 9 and its abandoned mining tunnels",
+    "Old military listening posts"
+   ]
+  },
+  "Eiattu|L-17": {
+   "t": "grassland",
+   "d": "A Mid Rim world of noble families.",
+   "h": "Eiattu VI was ruled by an aristocratic family until a revolution overthrew it, with Imperial backing.",
+   "f": [
+    "Noble estates"
+   ]
+  },
+  "Empress Teta|L-10": {
+   "t": "rocky",
+   "d": "A carbonite-mining world and the capital of the Koros system.",
+   "h": "Named for a queen who united the Koros system in the age of the Old Republic, Empress Teta was later at the centre of the Great Hyperspace War.",
+   "f": [
+    "Cinnagar, the old royal capital",
+    "Carbonite mines",
+    "The Koros Trunk Line terminus"
+   ]
+  },
+  "Er'Kit|M-6": {
+   "t": "desert",
+   "d": "A desert world.",
+   "h": "Er'Kit is home to the Er'Kit, a species often seen in Outer Rim spaceports.",
+   "f": [
+    "Desert outposts"
+   ]
+  },
+  "Esseles|L-9": {
+   "t": "grassland",
+   "d": "A wealthy and old Core world in the Darpa sector.",
+   "h": "Esseles is a centre of learning and trade, and a proud rival of nearby worlds like Ralltiir.",
+   "f": [
+    "University of Calamar",
+    "The Essesian Commons"
+   ]
+  },
+  "Exegol|F-7": {
+   "t": "barren",
+   "d": "A hidden Sith world in the Unknown Regions, lit by lightning.",
+   "h": "Exegol was the secret world where Darth Sidious' followers built the Final Order fleet, and where he returned.",
+   "f": [
+    "The Sith Citadel",
+    "The Sith Eternal fleet hangars"
+   ]
+  },
+  "Ferrix|Q-3": {
+   "t": "desert",
+   "d": "A dusty salvage world of foundries and bell towers.",
+   "h": "Ferrix's tight-knit community of salvagers and metalworkers has its own traditions, like the anvil bell that rings out the working day. The Empire's crackdown there turned a quiet town against it.",
+   "f": [
+    "The salvage yard",
+    "The anvil bell tower",
+    "Rix Road market"
+   ]
+  },
+  "Fest|L-5": {
+   "t": "ice",
+   "d": "A cold, mountainous world.",
+   "h": "Fest hosted a secret Imperial weapons laboratory that the Rebels raided.",
+   "f": [
+    "Imperial research lab"
+   ]
+  },
+  "Florrum|R-5": {
+   "t": "desert",
+   "d": "A sulfurous world of pirates.",
+   "h": "Florrum was the base of the Ohnaka Gang, a pirate crew that kidnapped Count Dooku and Anakin Skywalker during the Clone Wars.",
+   "f": [
+    "Ohnaka Gang base",
+    "Sulfur geysers"
+   ]
+  },
+  "Fondor|L-13": {
+   "t": "rocky",
+   "d": "A world encased in some of the galaxy's largest shipyards.",
+   "h": "Fondor's yards built the Super Star Destroyer Executor and fleets for the Empire, the New Republic and the First Order.",
+   "f": [
+    "Fondor orbital shipyards",
+    "Shipwright guildhalls"
+   ]
+  },
+  "Gamorr|T-14": {
+   "t": "forest",
+   "d": "A wet world of fortresses and warring clans.",
+   "h": "The Gamorreans love war and are often used as guards by Hutts. Their homeworld is constantly at war with itself.",
+   "f": [
+    "Clan fortresses",
+    "Battlefields"
+   ]
+  },
+  "Gand|T-8": {
+   "t": "toxic",
+   "d": "A world wrapped in ammonia mist.",
+   "h": "The Gand are insect-like people, many of whom work as Findsmen and bounty hunters.",
+   "f": [
+    "Findsmen shrines"
+   ]
+  },
+  "Garel|U-7": {
+   "t": "rocky",
+   "d": "A spaceport world in the Lothal sector.",
+   "h": "Garel's busy city and spaceport attracted Rebels and smugglers alike in the years before the Battle of Yavin.",
+   "f": [
+    "Garel City spaceport"
+   ]
+  },
+  "Garqi|K-5": {
+   "t": "grassland",
+   "d": "An agricultural world with a respected university.",
+   "h": "Garqi was one of the worlds overrun by the Yuuzhan Vong early in their invasion.",
+   "f": [
+    "Agricultural university"
+   ]
+  },
+  "Ghorman|L-13": {
+   "t": "grassland",
+   "d": "A rich world of textile weavers.",
+   "h": "Ghorman was famous for its fabrics woven from Ghor spider silk. The Empire's brutal suppression of protests there, the Ghorman Massacre, became a rallying cry for the Rebellion.",
+   "f": [
+    "Ghor spider silk weavers",
+    "Palmo Plaza"
+   ]
+  },
+  "Glee Anselm|J-7": {
+   "t": "ocean",
+   "d": "An ocean world of islands and coral reefs.",
+   "h": "Glee Anselm is home to the Nautolans. Jedi Master Kit Fisto was one of its famous children.",
+   "f": [
+    "Coral reef cities",
+    "Island fishing villages"
+   ]
+  },
+  "Gorse|O-10": {
+   "t": "barren",
+   "d": "A tidally locked world whose dark side is lit only by industry.",
+   "h": "Gorse's mining towns live off thorilide mined on its moon Cynda, and its night-side cities are rough and lawless.",
+   "f": [
+    "The moon Cynda and its thorilide mines",
+    "Night-side mining towns"
+   ]
+  },
+  "Hapes|O-9": {
+   "t": "grassland",
+   "d": "The capital of the Hapes Consortium.",
+   "h": "The Hapan monarchy rules a cluster of worlds that kept itself isolated for millennia, guarded by a powerful navy.",
+   "f": [
+    "The Fountain Palace",
+    "Hapan royal court"
+   ]
+  },
+  "Haruun Kal|M-17": {
+   "t": "jungle",
+   "d": "A jungle world where the Korunnai have developed a deep connection to the Force.",
+   "h": "Haruun Kal saw a brutal guerrilla war in the Clone Wars, and Jedi Master Mace Windu fought there.",
+   "f": [
+    "Jungle trails",
+    "Korunnai camps"
+   ]
+  },
+  "Helska|L-2": {
+   "t": "ice",
+   "d": "An ice world.",
+   "h": "Helska IV hid a Yuuzhan Vong base beneath its ice.",
+   "f": [
+    "Ice-covered ocean"
+   ]
+  },
+  "Honoghr|T-10": {
+   "t": "barren",
+   "d": "A world wrecked by an ancient space battle.",
+   "h": "Honoghr's Noghri were tricked by Darth Vader into serving the Empire as assassins, until Leia Organa set them free.",
+   "f": [
+    "Noghri villages",
+    "Devastated farmlands"
+   ]
+  },
+  "Hosnian Prime|M-12": {
+   "t": "ecumenopolis",
+   "d": "A city-covered Core world.",
+   "h": "Hosnian Prime became the capital of the New Republic and housed its Senate, until the First Order destroyed the entire system with Starkiller Base.",
+   "f": [
+    "The New Republic Senate",
+    "Republic City"
+   ],
+   "destroyed": true
+  },
+  "Hypori|S-16": {
+   "t": "barren",
+   "d": "A barren world of droid factories.",
+   "h": "Early in the Clone Wars General Grievous trapped a team of Jedi on Hypori and killed most of them.",
+   "f": [
+    "Droid foundry ruins",
+    "The crash site of the Jedi ship"
+   ]
+  },
+  "Iego|T-7": {
+   "t": "rocky",
+   "d": "A world of many moons and legendary angels.",
+   "h": "Iego was said to be impossible to leave, and Jedi Anakin Skywalker freed its people from a trap.",
+   "f": [
+    "Moon of Millius Prime"
+   ]
+  },
+  "Iktotch|O-14": {
+   "t": "rocky",
+   "d": "A harsh, windswept moon.",
+   "h": "Homeworld of the precognitive Iktotchi, whose people helped the Republic and produced several Jedi.",
+   "f": [
+    "Windswept highland cities"
+   ]
+  },
+  "Ilum|G-7": {
+   "t": "ice",
+   "d": "A frozen world of crystal caves.",
+   "h": "For millennia, Jedi younglings journeyed to Ilum to find kyber crystals for their lightsabers. The Empire later mined the planet hollow and the First Order turned it into Starkiller Base.",
+   "f": [
+    "The Crystal Cave",
+    "Ancient Jedi temple carved into the ice",
+    "Imperial mining works"
+   ]
+  },
+  "Iokath|D-7": {
+   "t": "rocky",
+   "d": "A world of ancient machines.",
+   "h": "Iokath is a machine world built by a long-vanished species, its war droids and superweapons still active.",
+   "f": [
+    "Machine cities",
+    "Superweapon vaults"
+   ]
+  },
+  "Iridonia|J-7": {
+   "t": "rocky",
+   "d": "A harsh world of fierce predators.",
+   "h": "Homeworld of the Zabraks, whose horns and tattoos mark them out across the galaxy.",
+   "f": [
+    "Zabrak clan cities",
+    "Tattoo houses"
+   ]
+  },
+  "Ithor|M-6": {
+   "t": "jungle",
+   "d": "A lush jungle world revered by its people.",
+   "h": "The Ithorians live in herd ships floating above their sacred forests, which they will not set foot in. The Yuuzhan Vong later destroyed the planet's biosphere.",
+   "f": [
+    "The Ithorian herd ships",
+    "The Mother Jungle"
+   ]
+  },
+  "Jabiim|S-7": {
+   "t": "swamp",
+   "d": "A rain-soaked world.",
+   "h": "Jabiim's mud and rain made it one of the most miserable fronts of the Clone Wars.",
+   "f": [
+    "Mud trenches",
+    "Old battlefields"
+   ]
+  },
+  "Jakku|I-13": {
+   "t": "desert",
+   "d": "A barren desert world of scavengers and junk traders.",
+   "h": "The Empire's last great fleet was destroyed over Jakku a year after Endor. Their wrecks still litter the dunes, and scavengers live off the salvage.",
+   "f": [
+    "The Starship Graveyard",
+    "Niima Outpost",
+    "Crashed Star Destroyers half-buried in sand"
+   ]
+  },
+  "Jedha|H-10": {
+   "t": "desert",
+   "d": "A cold desert moon holding one of the galaxy's oldest holy cities.",
+   "h": "Jedha was a place of pilgrimage for Force believers of many faiths, and its kyber crystals were mined for Jedi lightsabers. The Empire stripped the crystals for the Death Star and then destroyed Jedha City in its first test.",
+   "f": [
+    "Jedha City and the Temple of the Kyber",
+    "The Holy Quarter",
+    "Kyber mines"
+   ]
+  },
+  "Jelucan|Q-4": {
+   "t": "rocky",
+   "d": "A rugged mountain world of crystal caves and hard winters.",
+   "h": "Jelucan was brought into the Empire peacefully, and its young people were offered places at Imperial academies. Some of them became pilots on both sides of the war.",
+   "f": [
+    "Crystal caves in the mountains",
+    "Valentia, the capital",
+    "Imperial recruitment offices"
+   ]
+  },
+  "Jomark|R-7": {
+   "t": "ocean",
+   "d": "An ocean world with a few islands.",
+   "h": "Jomark is remembered as the place where a mad clone of a Jedi Master once established himself on an island castle.",
+   "f": [
+    "Island castle"
+   ]
+  },
+  "Kadavo|S-4": {
+   "t": "barren",
+   "d": "A barren world of slave processing.",
+   "h": "During the Clone Wars, the Zygerrians used Kadavo as a slave processing centre, until the Jedi freed the captives held there.",
+   "f": [
+    "Slave processing centre ruins"
+   ]
+  },
+  "Kalarba|P-15": {
+   "t": "rocky",
+   "d": "A minor Mid Rim world on the Corellian Run.",
+   "h": "Kalarba is a stopping point on the Corellian Run. A space station orbiting it was one of the earliest adventures of the droids R2-D2 and C-3PO.",
+   "f": [
+    "Hosk Station"
+   ]
+  },
+  "Kalee|J-4": {
+   "t": "jungle",
+   "d": "A jungle world in Wild Space.",
+   "h": "Kalee is the homeworld of the Kaleesh, warriors who fought a brutal war against the Huk. Their greatest warrior became General Grievous.",
+   "f": [
+    "Kaleesh war shrines",
+    "Jungle hunting grounds"
+   ]
+  },
+  "Kaller|K-5": {
+   "t": "grassland",
+   "d": "A battlefield world in the Clone Wars.",
+   "h": "Jedi Master Depa Billaba was killed on Kaller during Order 66, and her Padawan Caleb Dume escaped.",
+   "f": [
+    "Clone Wars battlefields"
+   ]
+  },
+  "Kamar|S-3": {
+   "t": "desert",
+   "d": "A hot desert world.",
+   "h": "Kamar is the homeworld of the Kamarians, an insectoid people who worshipped visiting spacers' holo-entertainment as religion.",
+   "f": [
+    "Kamarian settlements"
+   ]
+  },
+  "Kenari|Q-7": {
+   "t": "forest",
+   "d": "A forested world of rivers.",
+   "h": "Kenari was abandoned after a mining disaster that the Empire covered up. A few children survived in its forests, Cassian Andor among them.",
+   "f": [
+    "Ruined mining colony",
+    "Forest tribal camps"
+   ]
+  },
+  "Khomm|L-12": {
+   "t": "grassland",
+   "d": "A world deliberately frozen in time by its own people, who stopped changing their society a thousand years ago.",
+   "h": "The Khommites cloned themselves to preserve a culture they considered perfect. Visitors find the place eerily orderly and unchanging.",
+   "f": [
+    "The genetics centres",
+    "Unchanging cities of identical districts"
+   ]
+  },
+  "Kijimi|R-8": {
+   "t": "ice",
+   "d": "A cold mountain world of thieves and black markets.",
+   "h": "Kijimi City is famous for its spice runners and gangs. A Jedi temple once stood in its mountains.",
+   "f": [
+    "Kijimi City",
+    "Old mountaintop monastery"
+   ]
+  },
+  "Kintan|S-9": {
+   "t": "barren",
+   "d": "A barren Hutt Space world.",
+   "h": "Kintan is the homeworld of the Nikto, a hardy species who often serve the Hutts.",
+   "f": [
+    "Nikto settlements"
+   ]
+  },
+  "Kinyen|L-15": {
+   "t": "grassland",
+   "d": "A forested world with a mountaintop city.",
+   "h": "Kinyen is the homeworld of the Gran, a three-eyed species whose cities are calm and well-ordered.",
+   "f": [
+    "Gran capital city",
+    "Highland farms"
+   ]
+  },
+  "Kiros|L-8": {
+   "t": "grassland",
+   "d": "A peaceful world of Togruta colonists.",
+   "h": "The Togruta colony on Kiros was famous for its art and gardens. During the Clone Wars, its people were taken by the Zygerrian slavers and freed by the Jedi.",
+   "f": [
+    "Colony gardens",
+    "Togruta art"
+   ]
+  },
+  "Klatooine|S-9": {
+   "t": "desert",
+   "d": "A desert world of fountains.",
+   "h": "The Klatooinians were Hutt slaves for millennia, and their sacred Fountain of the Ancients is a symbol of their culture.",
+   "f": [
+    "Fountain of the Ancients"
+   ]
+  },
+  "Koboh|H-19": {
+   "t": "rocky",
+   "d": "A rugged frontier world.",
+   "h": "Koboh's old High Republic outposts and lawless frontier towns sheltered Jedi survivors and outlaws in the Imperial era.",
+   "f": [
+    "Rambler's Reach outpost",
+    "High Republic ruins"
+   ]
+  },
+  "Kooriva|M-14": {
+   "t": "rocky",
+   "d": "A world of industrial mining.",
+   "h": "Kooriva is home to the Kooriva species, who became noted for their political ambitions in the Clone Wars era.",
+   "f": [
+    "Mining cities"
+   ]
+  },
+  "Kothlis|R-14": {
+   "t": "ocean",
+   "d": "A Bothan colony world of ocean and islands.",
+   "h": "Kothlis was a key Bothan colony and the site of an action that led to the capture of the second Death Star plans.",
+   "f": [
+    "Bothan coastal cities"
+   ]
+  },
+  "Kowak|S-16": {
+   "t": "jungle",
+   "d": "A jungle world.",
+   "h": "Kowak is home to the Kowakian monkey-lizards, notorious pests.",
+   "f": [
+    "Jungles"
+   ]
+  },
+  "Krownest|O-7": {
+   "t": "ice",
+   "d": "A cold, forested world.",
+   "h": "Krownest is the home of Clan Wren and Ursa Wren, Mandalorians who resisted the Empire.",
+   "f": [
+    "Wren clan stronghold"
+   ]
+  },
+  "Lah'mu|L-3": {
+   "t": "grassland",
+   "d": "A remote world of black sand and farmland.",
+   "h": "The Erso family hid on Lah'mu until the Imperial Director Krennic found them.",
+   "f": [
+    "Erso farmstead"
+   ]
+  },
+  "Lantillies|P-8": {
+   "t": "grassland",
+   "d": "A Mid Rim trading world.",
+   "h": "Lantillies is the anchor of the Lesser Lantillian Route and a major spaceport.",
+   "f": [
+    "Shipyards",
+    "Lantillian spaceport"
+   ]
+  },
+  "Lianna|S-6": {
+   "t": "grassland",
+   "d": "An industrial world in the Tion Cluster.",
+   "h": "Lianna is the home of Sienar Fleet Systems, the company behind the TIE fighter, and its factories are the pride of the region.",
+   "f": [
+    "Sienar Fleet Systems design halls",
+    "Lianna City"
+   ]
+  },
+  "Lola Sayu|R-6": {
+   "t": "barren",
+   "d": "A volcanic world.",
+   "h": "Lola Sayu housed the Citadel, a fortified prison for captured Jedi, until it was broken open by a Jedi rescue mission in the Clone Wars.",
+   "f": [
+    "The Citadel prison"
+   ]
+  },
+  "Lorrd|N-4": {
+   "t": "grassland",
+   "d": "A world of rich culture.",
+   "h": "The Lorrdians developed a sophisticated body language during centuries of slavery, and are known for reading people's intentions.",
+   "f": [
+    "Lorrdian cities"
+   ]
+  },
+  "Lwhekk|C-16": {
+   "t": "jungle",
+   "d": "A world of the Ssi-ruuvi.",
+   "h": "Lwhekk is the homeworld of the Ssi-ruuk, reptilian aliens who drain the life energy of captives to power their machines.",
+   "f": [
+    "Ssi-ruuvi hatcheries",
+    "Entechment facilities"
+   ]
+  },
+  "Makeb|Q-13": {
+   "t": "rocky",
+   "d": "A world built on stone mesas.",
+   "h": "Makeb's precious Isotope-5 fuel drew Hutts, Republic and Sith forces into conflict.",
+   "f": [
+    "Isotope-5 mines",
+    "Mesa cities"
+   ]
+  },
+  "Malachor|S-4": {
+   "t": "barren",
+   "d": "A barren world where an ancient battle turned the planet's forces into stone.",
+   "h": "Malachor was the site of a great battle between the Jedi and the Sith, and the world became a place of dark-side power. Darth Vader fought there with his old apprentice.",
+   "f": [
+    "Sith temple",
+    "Petrified warriors"
+   ]
+  },
+  "Malastare|N-16": {
+   "t": "grassland",
+   "d": "A world of plains and fuel deposits.",
+   "h": "Malastare is home to the Dug and was colonised by the Gran. Its podracing circuit and fuel reserves made it valuable, and the Clone Wars saw a strange creature unearthed there by a Separatist bomb.",
+   "f": [
+    "Pixelito, the capital",
+    "Podracing circuits",
+    "Fuel fields"
+   ]
+  },
+  "Manaan|O-11": {
+   "t": "ocean",
+   "d": "A water world whose only dry land is its floating cities.",
+   "h": "Manaan is home to the Selkath and their healing kolto, which made the planet a neutral and rich prize during the Old Republic's wars. A Rakatan Star Map lay hidden in its depths.",
+   "f": [
+    "Ahto City",
+    "Kolto harvesting stations",
+    "The Rakatan ruin on the sea floor"
+   ]
+  },
+  "Maridun|Q-6": {
+   "t": "grassland",
+   "d": "A grassland world of peaceful farmers.",
+   "h": "Maridun's Lurmen avoided the Clone Wars until a Separatist weapon test came to their village.",
+   "f": [
+    "Lurmen villages"
+   ]
+  },
+  "Mechis|L-14": {
+   "t": "rocky",
+   "d": "A world covered with droid factories.",
+   "h": "Mechis III's automated factories once built droids for the whole galaxy, until a droid uprising took them over.",
+   "f": [
+    "Mechis III droid factories"
+   ]
+  },
+  "Mirial|Q-4": {
+   "t": "barren",
+   "d": "A cold desert world.",
+   "h": "The Mirialans are known for their facial tattoos. Jedi Luminara Unduli and Barriss Offee were Mirialans.",
+   "f": [
+    "Mirialan cities"
+   ]
+  },
+  "Mon Gazza|Q-16": {
+   "t": "barren",
+   "d": "A mining and spice world.",
+   "h": "Mon Gazza's spice mines produce a valuable variety of spice used in narcotics and medicine.",
+   "f": [
+    "Spice mines"
+   ]
+  },
+  "Moraband|R-5": {
+   "t": "barren",
+   "d": "An ancient Sith world, known as Korriban to the Jedi of old.",
+   "h": "Moraband is the home of the Sith, where the tombs of Dark Lords lie in the Valley of the Dark Lords. A Rakatan Star Map was hidden there long ago.",
+   "f": [
+    "Valley of the Dark Lords",
+    "Sith tombs",
+    "The old Sith Academy at Dreshdae"
+   ],
+   "aliases": [
+    "Korriban"
+   ]
+  },
+  "Morak|H-18": {
+   "t": "jungle",
+   "d": "A jungle world in Wild Space.",
+   "h": "Morak hosted an Imperial rhydonium refinery that remained active after the Empire's fall, until a Mandalorian and his allies destroyed it.",
+   "f": [
+    "Rhydonium refinery",
+    "Pirate-haunted jungle roads"
+   ]
+  },
+  "Mrlsst|L-13": {
+   "t": "grassland",
+   "d": "A gentle academic world.",
+   "h": "Mrlsst is home to the Mrlssi, a small and scholarly species, and to a highly regarded academy of learning.",
+   "f": [
+    "Mrlsst Academy of Learning",
+    "Library towns"
+   ]
+  },
+  "Muunilinst|K-4": {
+   "t": "grassland",
+   "d": "The home of the InterGalactic Banking Clan.",
+   "h": "The Muuns ran the InterGalactic Banking Clan from Muunilinst and sided with the Separatists in the Clone Wars.",
+   "f": [
+    "Banking Clan headquarters",
+    "Harnaidan"
+   ]
+  },
+  "Mygeeto|K-5": {
+   "t": "crystal",
+   "d": "A frozen crystal world.",
+   "h": "The Banking Clan's vaults were on Mygeeto, and Jedi Master Ki-Adi-Mundi was killed there during Order 66.",
+   "f": [
+    "Crystal cities",
+    "Banking Clan vaults"
+   ]
+  },
+  "Mykapo|T-7": {
+   "t": "rocky",
+   "d": "A world of mountains.",
+   "h": "A small Rebel cell on Mykapo resisted Imperial occupation in the early days of the Rebellion.",
+   "f": [
+    "Rebel cell hideouts"
+   ]
+  },
+  "Myrkr|N-7": {
+   "t": "forest",
+   "d": "A forest world filled with Force-repelling ysalamiri.",
+   "h": "Myrkr's ysalamiri push back the Force, so the world attracted smugglers who wanted to be safe from Jedi. Grand Admiral Thrawn made use of the creatures.",
+   "f": [
+    "Ysalamiri-infested forests",
+    "Smugglers' hideouts"
+   ]
+  },
+  "Mytus|S-3": {
+   "t": "barren",
+   "d": "A cluster of barren worlds.",
+   "h": "Mytus VII housed the Stars' End prison, a remote facility in the Corporate Sector.",
+   "f": [
+    "Stars' End prison tower"
+   ]
+  },
+  "N'zoth|K-10": {
+   "t": "barren",
+   "d": "An isolated Deep Core world of rugged terrain.",
+   "h": "Homeworld of the Yevetha, a xenophobic species who seized an Imperial shipyard after Endor and launched a brutal purge of their neighbours in the Koornacht Cluster.",
+   "f": [
+    "Imperial shipyard ruins",
+    "Yevethan nest-cities"
+   ]
+  },
+  "Nam Chorios|R-6": {
+   "t": "barren",
+   "d": "A barren world of crystal towers.",
+   "h": "Nam Chorios was used as a prison world in the distant past, and the descendants of its inmates still live there.",
+   "f": [
+    "Crystal towers",
+    "Prison descendants' settlements"
+   ]
+  },
+  "Narkina|S-15": {
+   "t": "ocean",
+   "d": "An ocean world with prison facilities.",
+   "h": "Narkina 5 housed an Imperial prison complex where prisoners assembled parts for the Death Star, held by electrified floors. Its inmates staged a famous mass escape.",
+   "f": [
+    "Narkina 5 prison complex",
+    "Prisoner work floors"
+   ]
+  },
+  "Neimoidia|M-10": {
+   "t": "swamp",
+   "d": "The swampy homeworld of the Neimoidians.",
+   "h": "The Neimoidians grew rich as traders and became the leaders of the Trade Federation, which blockaded Naboo and later sided with the Separatists.",
+   "f": [
+    "Trade Federation spires",
+    "Neimoidian hive farms"
+   ]
+  },
+  "Nelvaan|Q-16": {
+   "t": "ice",
+   "d": "A frozen world.",
+   "h": "The Nelvaanians were experimented on by Separatist scientists until Anakin Skywalker freed them.",
+   "f": [
+    "Nelvaanian villages"
+   ]
+  },
+  "Nevarro|K-20": {
+   "t": "lava",
+   "d": "A volcanic world with a frontier city.",
+   "h": "Nevarro's city was home to a Bounty Hunters' Guild and later a Mandalorian covert, until it was cleared of criminals by its new magistrate.",
+   "f": [
+    "Nevarro City",
+    "Lava fields",
+    "The old Imperial base"
+   ]
+  },
+  "Niamos|R-6": {
+   "t": "tropical",
+   "d": "A sunny beach world.",
+   "h": "Niamos is a holiday world with resorts and beaches. Its Imperial security grew harsh in the years before Yavin, sweeping up innocent people under new sentencing laws.",
+   "f": [
+    "Beach resort towns",
+    "Imperial security post"
+   ]
+  },
+  "Nirauan|I-5": {
+   "t": "rocky",
+   "d": "A world on the edge of the Unknown Regions.",
+   "h": "Nirauan hid a secret base used by Grand Admiral Thrawn's followers, the Hand of Thrawn.",
+   "f": [
+    "The Hand of Thrawn fortress"
+   ]
+  },
+  "Nkllon|L-16": {
+   "t": "lava",
+   "d": "A world so close to its sun that it must be mined by mobile city-ships.",
+   "h": "Lando Calrissian's Nomad City crawled across Nkllon's surface to stay in its shadow while mining.",
+   "f": [
+    "Nomad City",
+    "Scorched mining fields"
+   ]
+  },
+  "Nubia|M-11": {
+   "t": "grassland",
+   "d": "A Corellian-sector world known for its starship manufacturers and its trade.",
+   "h": "Nubian Design Collective built the sleek royal starships of Naboo, and the Nubian sector is home to a thriving spacer culture.",
+   "f": [
+    "Nubian Design Collective workshops",
+    "The Corellian Run spaceports"
+   ]
+  },
+  "Oba Diah|T-10": {
+   "t": "rocky",
+   "d": "A rocky world near Kessel.",
+   "h": "Oba Diah is the home of the Pyke Syndicate, which controls the spice trade out of Kessel. Its cities are built for Pykes and unwelcoming to everyone else.",
+   "f": [
+    "The Pyke palace",
+    "Spice warehouses"
+   ]
+  },
+  "Obroa-skai|N-8": {
+   "t": "grassland",
+   "d": "A world famous for its vast library.",
+   "h": "Obroa-skai's libraries were among the largest in the galaxy, and many scholars and secret-hunters have travelled to search them.",
+   "f": [
+    "The Great Library",
+    "Scholarly enclaves"
+   ]
+  },
+  "Odessen|G-13": {
+   "t": "forest",
+   "d": "A forested world on the edge of Wild Space.",
+   "h": "Odessen hid a secret base used to fight the Eternal Empire.",
+   "f": [
+    "Hidden Alliance base"
+   ]
+  },
+  "Ojom|M-11": {
+   "t": "ice",
+   "d": "A frozen Deep Core world of thick ice sheets.",
+   "h": "Home to the horned Besalisk, who build sprawling ice-cave communities and are known as skilled cooks and engineers.",
+   "f": [
+    "Ice-cave warrens",
+    "Besalisk fishing lodges"
+   ]
+  },
+  "Onderon|O-9": {
+   "t": "jungle",
+   "d": "A jungle world with walled cities protecting against dangerous wildlife.",
+   "h": "Onderon's capital, Iziz, was built inside walls to keep out beasts that came from its moon Dxun. The world has a long royal history and was the site of an insurgency against the Separatists in the Clone Wars.",
+   "f": [
+    "Iziz, the walled capital",
+    "The moon Dxun",
+    "Royal palace"
+   ]
+  },
+  "Ord Cestus|O-6": {
+   "t": "desert",
+   "d": "A dry world of droid factories.",
+   "h": "In the Clone Wars, Ord Cestus began building deadly droids with Separatist backing, and the Republic sent Jedi to stop the deals.",
+   "f": [
+    "Cestus Cybernetics factories",
+    "Desert hive cities"
+   ]
+  },
+  "Ord Ibanna|M-17": {
+   "t": "gas",
+   "d": "A gas giant with floating mining cities.",
+   "h": "Ord Ibanna's tibanna gas mining cities were caught up in the Clone Wars.",
+   "f": [
+    "Floating mining platforms"
+   ]
+  },
+  "Ord Pardron|R-15": {
+   "t": "rocky",
+   "d": "A military outpost world.",
+   "h": "Ord Pardron was a Republic military base and later a New Republic fleet base during the Yuuzhan Vong war.",
+   "f": [
+    "Military base"
+   ]
+  },
+  "Oricon|P-3": {
+   "t": "barren",
+   "d": "A dark, barren world.",
+   "h": "Oricon was home to the Dread Masters, Sith Lords who could warp minds across great distances.",
+   "f": [
+    "Dread Masters' fortress"
+   ]
+  },
+  "Ossus|R-6": {
+   "t": "barren",
+   "d": "An ancient Jedi world.",
+   "h": "Ossus once housed a great Jedi library, until a supernova of the Cron Cluster devastated it. Ancient Jedi treasures may still be found in its ruins.",
+   "f": [
+    "Ruined Jedi library",
+    "Ysanna villages"
+   ]
+  },
+  "Pantora|P-19": {
+   "t": "ice",
+   "d": "A cold moon of Orto.",
+   "h": "Pantora is home to the blue-skinned Pantorans, who were involved in a Clone Wars dispute with the Talz over the neighbouring world of Orto Plutonia.",
+   "f": [
+    "Pantoran capital"
+   ]
+  },
+  "Pasaana|O-13": {
+   "t": "desert",
+   "d": "A dry world of colourful deserts.",
+   "h": "Pasaana's Aki-Aki people hold a Festival of the Ancestors every 42 years. Its deserts hide the wreck of a Sith assassin's ship.",
+   "f": [
+    "Festival grounds",
+    "The quicksand caverns"
+   ]
+  },
+  "Peragus|Q-4": {
+   "t": "barren",
+   "d": "A fuel-mining world.",
+   "h": "Peragus II supplied much of the Republic's fuel in the Old Republic era until its mining facility was destroyed.",
+   "f": [
+    "Mining facility ruins"
+   ]
+  },
+  "Plazir|N-2": {
+   "t": "grassland",
+   "d": "A gleaming world run by droids.",
+   "h": "Plazir-15 is a pleasant, orderly world where droids do the work and the people live comfortable lives under an elected Duchess.",
+   "f": [
+    "Droid-run city",
+    "The Duchess' palace"
+   ]
+  },
+  "Polis Massa|K-20": {
+   "t": "barren",
+   "d": "An asteroid colony.",
+   "h": "Polis Massa's archaeological colony was where Padmé Amidala gave birth to Luke and Leia.",
+   "f": [
+    "Polis Massa medical centre",
+    "Archaeological digs"
+   ]
+  },
+  "Praesitlyn|M-19": {
+   "t": "rocky",
+   "d": "A world housing a major communications centre.",
+   "h": "In the Clone Wars, the Separatists attacked Praesitlyn's Intergalactic Communications Centre, and the Republic fought to retake it.",
+   "f": [
+    "Intergalactic Communications Centre"
+   ]
+  },
+  "Qiilura|L-7": {
+   "t": "grassland",
+   "d": "A farming world.",
+   "h": "Qiilura's farmers became caught up in the Clone Wars when Separatist scientists developed a deadly nanovirus there.",
+   "f": [
+    "Farmsteads",
+    "Separatist laboratories"
+   ]
+  },
+  "Quarzite|M-13": {
+   "t": "rocky",
+   "d": "A rocky world with underground mines.",
+   "h": "Quarzite is a mining world whose deep mines are served by an underground railway, and the bosses who control the rails control the planet.",
+   "f": [
+    "Deep mines",
+    "Underground rail network"
+   ]
+  },
+  "Quermia|S-5": {
+   "t": "rocky",
+   "d": "A minor world.",
+   "h": "Quermia is home to the Quermians, whose most famous member was Jedi Master Yarael Poof.",
+   "f": [
+    "Quermian cities"
+   ]
+  },
+  "Quesh|S-10": {
+   "t": "toxic",
+   "d": "A toxic world in Hutt Space.",
+   "h": "Quesh's poisonous atmosphere hides valuable chemicals used for adrenal stimulants, and the Hutts profit from them.",
+   "f": [
+    "Chemical mining facilities"
+   ]
+  },
+  "Raada|O-5": {
+   "t": "grassland",
+   "d": "A farming moon.",
+   "h": "Raada's farmers grew crops for the Empire until the Empire stripped the moon's soil. A former Jedi lived among them in hiding.",
+   "f": [
+    "Farming co-operatives"
+   ]
+  },
+  "Ralltiir|L-9": {
+   "t": "grassland",
+   "d": "A wealthy Core banking world.",
+   "h": "In the early Empire, Ralltiir was brutally occupied after being accused of supporting rebels, and its banking houses never fully recovered.",
+   "f": [
+    "Banking houses",
+    "The Imperial occupation memorial"
+   ]
+  },
+  "Rattatak|H-16": {
+   "t": "barren",
+   "d": "A war-torn world.",
+   "h": "Rattatak was home to the Dark Jedi Asajj Ventress, and has been at war with itself for centuries.",
+   "f": [
+    "Gladiatorial arenas"
+   ]
+  },
+  "Rhen Var|R-6": {
+   "t": "ice",
+   "d": "A frozen world.",
+   "h": "Rhen Var hid ancient Jedi ruins and saw fighting in the Clone Wars.",
+   "f": [
+    "Ancient Jedi ruins"
+   ]
+  },
+  "Rhinnal|L-9": {
+   "t": "ice",
+   "d": "A cold Core world famous for its medical schools.",
+   "h": "Rhinnal's physicians are respected galaxy-wide, and its medical academies train the best surgeons in the Core.",
+   "f": [
+    "Rhinnal medical academies",
+    "Snow-covered hospital towns"
+   ]
+  },
+  "Rhommamool|N-13": {
+   "t": "desert",
+   "d": "A desert world with a history of violent rivalry with neighbouring Osarian.",
+   "h": "Rhommamool fought a bitter conflict with its system neighbour Osarian, manipulated by agents of the Yuuzhan Vong.",
+   "f": [
+    "Rival fortress cities"
+   ]
+  },
+  "Rishi|S-15": {
+   "t": "rocky",
+   "d": "A world of jungle and swamps.",
+   "h": "The Republic kept a listening post on Rishi's moon to watch over Kamino, until Separatist commandos destroyed it.",
+   "f": [
+    "Rishi Moon outpost"
+   ]
+  },
+  "Rodia|R-16": {
+   "t": "jungle",
+   "d": "A jungle world of mist.",
+   "h": "The Rodians are hunters and bounty hunters; their homeworld fell under Separatist pressure in the Clone Wars.",
+   "f": [
+    "Rodian hunting cities"
+   ]
+  },
+  "Ruan|K-10": {
+   "t": "grassland",
+   "d": "A rich Deep Core agricultural world.",
+   "h": "Ruan was the seat of a short-lived Imperial remnant government after the death of the Emperor.",
+   "f": [
+    "Grain plains",
+    "Remnant administrative bunkers"
+   ]
+  },
+  "Rugosa|O-17": {
+   "t": "rocky",
+   "d": "A coral moon.",
+   "h": "Rugosa was where Yoda met the Toydarian king Katuunko during the Clone Wars.",
+   "f": [
+    "Coral formations"
+   ]
+  },
+  "Ruusan|P-11": {
+   "t": "grassland",
+   "d": "A world of hills and valleys.",
+   "h": "Ruusan was the site of the final battles between the Jedi and the Sith before the Republic's long peace, ending with the Sith destroying themselves.",
+   "f": [
+    "Battlefields and memorials",
+    "Valley of the Jedi"
+   ]
+  },
+  "Sacorria|M-11": {
+   "t": "grassland",
+   "d": "A Corellian-sector world ruled by a secretive Triad.",
+   "h": "Sacorria's ruling Triad has a reputation for plots and paranoia, and the world is closed to most visitors.",
+   "f": [
+    "The Triad's fortress",
+    "Restricted spaceports"
+   ]
+  },
+  "Saleucami|S-8": {
+   "t": "desert",
+   "d": "A desert world of giant coral-like growths.",
+   "h": "Saleucami was the site of fighting in the Clone Wars, and Jedi Stass Allie was killed there during Order 66.",
+   "f": [
+    "Coral-like rock formations",
+    "Farmsteads"
+   ]
+  },
+  "Sarapin|M-10": {
+   "t": "lava",
+   "d": "A volcanic Core world used as a source of geothermal power.",
+   "h": "Sarapin's geothermal plants power much of the surrounding sector.",
+   "f": [
+    "Geothermal power stations",
+    "Lava-cooled foundries"
+   ]
+  },
+  "Savareen|Q-16": {
+   "t": "desert",
+   "d": "A coastal desert world.",
+   "h": "Savareen's refinery towns process coaxium and are the haunts of smugglers on the edge of law.",
+   "f": [
+    "Seaside refineries",
+    "Smugglers' coves"
+   ]
+  },
+  "Scipio|K-5": {
+   "t": "ice",
+   "d": "A frozen world.",
+   "h": "Scipio housed the vaults of the InterGalactic Banking Clan, guarded by the Muun.",
+   "f": [
+    "Banking Clan vaults"
+   ]
+  },
+  "Seelos|Q-4": {
+   "t": "desert",
+   "d": "A dry world.",
+   "h": "Seelos was the home of a few clone troopers who retired there in an old AT-TE walker.",
+   "f": [
+    "Clone retiree camp"
+   ]
+  },
+  "Serenno|P-5": {
+   "t": "forest",
+   "d": "An aristocratic world.",
+   "h": "Serenno was the home of Count Dooku, who led the Separatists from its noble palace.",
+   "f": [
+    "Count Dooku's palace",
+    "Forests"
+   ]
+  },
+  "Sernpidal|L-3": {
+   "t": "rocky",
+   "d": "A remote world.",
+   "h": "Sernpidal was destroyed when the Yuuzhan Vong pulled its moon down onto it, killing Chewbacca.",
+   "f": [
+    "Sernpidal City ruins"
+   ],
+   "destroyed": true
+  },
+  "Shili|L-8": {
+   "t": "grassland",
+   "d": "A world of white grass and dangerous predators.",
+   "h": "Homeworld of the Togrutas, whose hunting traditions and communal villages shaped Jedi such as Ahsoka Tano and Shaak Ti.",
+   "f": [
+    "Togruta hunting villages",
+    "Turu-grass plains"
+   ]
+  },
+  "Skako|L-9": {
+   "t": "ecumenopolis",
+   "d": "A pressurised world whose natives must wear breathing apparatus off it.",
+   "h": "Skako is home to the Skakoans and the Techno Union, which joined the Separatists in the Clone Wars and armed their droid armies.",
+   "f": [
+    "Techno Union headquarters",
+    "Pressure-sealed spire cities"
+   ]
+  },
+  "Sluis Van|M-19": {
+   "t": "rocky",
+   "d": "A system of shipyards.",
+   "h": "Sluis Van's shipyards were targeted in Grand Admiral Thrawn's campaign.",
+   "f": [
+    "Sluis Van Shipyards"
+   ]
+  },
+  "Sneeve|Q-10": {
+   "t": "rocky",
+   "d": "A Mid Rim world.",
+   "h": "Sneeve is home to the Sneevels, a species of short, energetic traders.",
+   "f": [
+    "Trade bazaars"
+   ]
+  },
+  "Socorro|Q-17": {
+   "t": "desert",
+   "d": "A black-sand desert world.",
+   "h": "Socorro is a smugglers' world; Lando Calrissian grew up there.",
+   "f": [
+    "Smugglers' spaceport"
+   ]
+  },
+  "Sorgan|Q-17": {
+   "t": "forest",
+   "d": "A forest world of small farms.",
+   "h": "Sorgan's krill farmers were protected by a Mandalorian and a former Rebel shock trooper.",
+   "f": [
+    "Krill farms",
+    "Forest villages"
+   ]
+  },
+  "Sriluur|S-8": {
+   "t": "desert",
+   "d": "A harsh desert world.",
+   "h": "Sriluur is the homeworld of the Weequay, a tough people often found working as pirates and mercenaries.",
+   "f": [
+    "Weequay clan camps",
+    "Desert trading posts"
+   ]
+  },
+  "Taanab|O-8": {
+   "t": "grassland",
+   "d": "An agricultural world with rich farms.",
+   "h": "Taanab was famously defended by Lando Calrissian against pirate raids in a battle that became the stuff of spacer legend.",
+   "f": [
+    "Farmlands",
+    "The pirate-raid battlefield"
+   ]
+  },
+  "Takodana|J-16": {
+   "t": "forest",
+   "d": "A lush world of lakes and forests.",
+   "h": "Takodana was a neutral meeting ground for smugglers, where Maz Kanata kept a castle for more than a thousand years before the First Order destroyed it.",
+   "f": [
+    "Maz Kanata's castle",
+    "Forest lake country"
+   ]
+  },
+  "Taris|N-7": {
+   "t": "ecumenopolis",
+   "d": "A planet-wide city of gleaming towers above, with crowded slums and sewers far below.",
+   "h": "Taris was a proud and prosperous city world in the age of the Old Republic, until Darth Malak bombarded it to ash during the Jedi Civil War while hunting for Bastila Shan. It was resettled slowly over the following centuries.",
+   "f": [
+    "Ruins of the Upper City",
+    "The Undercity and its rakghoul tunnels"
+   ]
+  },
+  "Telos|Q-4": {
+   "t": "grassland",
+   "d": "A Republic world in the Old Republic era.",
+   "h": "Telos IV was devastated by Sith bombardment during the Jedi Civil War, and was later restored by an ambitious Republic programme.",
+   "f": [
+    "Citadel Station",
+    "Restoration zones"
+   ]
+  },
+  "Teth|U-12": {
+   "t": "jungle",
+   "d": "A jungle world of cliffs.",
+   "h": "The Hutts kept fortresses on Teth's mesas, and Anakin and Ahsoka rescued Jabba's son there.",
+   "f": [
+    "B'omarr monastery"
+   ]
+  },
+  "Thisspias|O-8": {
+   "t": "jungle",
+   "d": "A jungle world of dangerous wildlife.",
+   "h": "Home of the Thisspiasians, the serpentine people of Jedi Master Oppo Rancisis.",
+   "f": [
+    "Jungle cities"
+   ]
+  },
+  "Tholoth|N-12": {
+   "t": "rocky",
+   "d": "A Colonies world known for its fierce, insular natives.",
+   "h": "The Tholothians have produced several notable Jedi and are known for their ornate head-wrapping traditions.",
+   "f": [
+    "Highland clan holds",
+    "Cliff-top temples"
+   ]
+  },
+  "Thyferra|L-14": {
+   "t": "jungle",
+   "d": "A hot jungle world, home to the bacta industry.",
+   "h": "Thyferra's Vratix cultivate bacta, the galaxy's most important healing fluid, and whoever controls Thyferra controls much of galactic medicine.",
+   "f": [
+    "Bacta production facilities",
+    "Vratix hive cities",
+    "Xucphra and Zaltin corporate estates"
+   ]
+  },
+  "Tibrin|L-18": {
+   "t": "ocean",
+   "d": "A world of bubble-cities.",
+   "h": "Tibrin is the homeworld of the Ishi Tib, who live in bubble-shaped cities in coral reefs.",
+   "f": [
+    "Coral reef cities"
+   ]
+  },
+  "Tierfon|O-7": {
+   "t": "rocky",
+   "d": "A world in the Expansion Region.",
+   "h": "Tierfon hosted a Rebel outpost whose pilots formed the Tierfon Yellow Aces.",
+   "f": [
+    "Rebel fighter outpost"
+   ]
+  },
+  "Tion|S-5": {
+   "t": "rocky",
+   "d": "The capital of the Tion Hegemony.",
+   "h": "Tion's rulers have long claimed a cluster of worlds that kept apart from both the Republic and the Empire, proud of their ancient but faded glory.",
+   "f": [
+    "The Hegemony's palace-court",
+    "Old Tionese war fleets in mothballs"
+   ]
+  },
+  "Toprawa|P-5": {
+   "t": "rocky",
+   "d": "A world that was home to a Rebel communications relay.",
+   "h": "Toprawa's relay helped pass the Death Star plans to the Rebellion, and the Empire punished the planet severely for it.",
+   "f": [
+    "Ruined communications relay"
+   ]
+  },
+  "Toydaria|R-11": {
+   "t": "swamp",
+   "d": "A swampy world in Hutt Space.",
+   "h": "Toydaria is the home of the Toydarians, winged traders such as Watto. Its king tried to keep the world neutral in the Clone Wars.",
+   "f": [
+    "Toydarian royal palace"
+   ]
+  },
+  "Troiken|S-5": {
+   "t": "rocky",
+   "d": "A world of harsh plains.",
+   "h": "Troiken is the homeworld of the Xexto, a species with four arms and a gift for piloting.",
+   "f": [
+    "Xexto cities"
+   ]
+  },
+  "Tund|U-8": {
+   "t": "barren",
+   "d": "A world devastated long ago.",
+   "h": "The Sorcerers of Tund practised Force illusion here, until the world was wiped out.",
+   "f": [
+    "Sorcerer ruins"
+   ]
+  },
+  "Tynna|N-14": {
+   "t": "ocean",
+   "d": "A cold water world.",
+   "h": "The Tynnans are a beaver-like species famous for their ability to swim and for their business sense.",
+   "f": [
+    "Tynnan water towns"
+   ]
+  },
+  "Tython|K-10": {
+   "t": "grassland",
+   "d": "A world of mountains, storms and ancient temples, strong in the Force.",
+   "h": "Tradition holds that the first Force-users gathered on Tython and founded the order that became the Jedi. The world is hard to reach through the turbulent Deep Core.",
+   "f": [
+    "The ruined Jedi Temple on a mountain peak",
+    "Ancient Force-sensitive standing stones",
+    "The Gnostic plateau"
+   ]
+  },
+  "Ukio|S-15": {
+   "t": "grassland",
+   "d": "A rich agricultural world.",
+   "h": "Ukio's farms feed many worlds, and Grand Admiral Thrawn once took the planet by making its defenders think their shields had been breached.",
+   "f": [
+    "Agricultural plains",
+    "Planetary shield generators"
+   ]
+  },
+  "Umbara|P-10": {
+   "t": "forest",
+   "d": "A shadowy world deep in a nebula, where little sunlight reaches the surface.",
+   "h": "Umbara's people sided with the Separatists in the Clone Wars, and a gruelling battle was fought for its capital. Its people are skilled in deception and hidden from the galaxy by their own darkness.",
+   "f": [
+    "Umbaran capital",
+    "Bioluminescent forests",
+    "Airbase battle ruins"
+   ]
+  },
+  "Vandor|P-14": {
+   "t": "ice",
+   "d": "A snowy mountain world.",
+   "h": "Vandor-1's mountains were the site of a daring train heist for coaxium, involving young Han Solo and Tobias Beckett.",
+   "f": [
+    "Mountain rail lines",
+    "Fort Ypso"
+   ]
+  },
+  "Vanqor|R-5": {
+   "t": "barren",
+   "d": "A rocky world.",
+   "h": "Count Dooku's forces crashed on Vanqor while chased by the Republic during the Clone Wars.",
+   "f": [
+    "Crash sites"
+   ]
+  },
+  "Vardos|L-9": {
+   "t": "grassland",
+   "d": "A peaceful, orderly Core world of tidy cities and gardens.",
+   "h": "Vardos was a loyal Imperial world and the home of the Versio family, until the Empire turned on it during Operation Cinder after the Battle of Endor.",
+   "f": [
+    "The Versio family home",
+    "Garden cities"
+   ]
+  },
+  "Varl|S-11": {
+   "t": "barren",
+   "d": "A dead world.",
+   "h": "Varl was the original homeworld of the Hutts, ruined by an ancient war between rival Hutt clans.",
+   "f": [
+    "Ruined Hutt cities"
+   ]
+  },
+  "Vjun|Q-6": {
+   "t": "rocky",
+   "d": "A world of acid rain.",
+   "h": "Count Dooku kept a castle on Vjun, and the world's people were driven mad by the dark side.",
+   "f": [
+    "Château Malreaux"
+   ]
+  },
+  "Vortex|K-7": {
+   "t": "grassland",
+   "d": "A world with violent winds.",
+   "h": "Vortex is home to the Vors, and its famous Cathedral of Winds was destroyed during a performance in a tragic accident.",
+   "f": [
+    "Cathedral of Winds ruins"
+   ]
+  },
+  "Voss|S-6": {
+   "t": "grassland",
+   "d": "A world of seers.",
+   "h": "The Voss Mystics have visions of the future, and their people guided themselves by these prophecies.",
+   "f": [
+    "Voss-Ka"
+   ]
+  },
+  "Wayland|N-7": {
+   "t": "forest",
+   "d": "A forest world.",
+   "h": "Wayland hid the Emperor's storehouse in Mount Tantiss, guarded by an insane clone of a Jedi Master.",
+   "f": [
+    "Mount Tantiss"
+   ]
+  },
+  "Wobani|R-8": {
+   "t": "barren",
+   "d": "A grey, muddy world.",
+   "h": "Wobani housed an Imperial labour camp where Jyn Erso was held.",
+   "f": [
+    "Imperial labour camp"
+   ]
+  },
+  "Woostri|M-16": {
+   "t": "rocky",
+   "d": "A world known for its computer technology.",
+   "h": "The Woostoids are technologically gifted, and their world is a centre of computing.",
+   "f": [
+    "Computer foundries"
+   ]
+  },
+  "Wroona|L-15": {
+   "t": "ocean",
+   "d": "An ocean world of islands.",
+   "h": "Wroona is home to the blue-skinned Wroonians, who are known for their love of trade and wealth.",
+   "f": [
+    "Island cities",
+    "Merchant fleets"
+   ]
+  },
+  "Yag'Dhul|L-14": {
+   "t": "rocky",
+   "d": "A world of extreme tides between three moons.",
+   "h": "Home to the Givin, a race of brilliant mathematicians. The world was a key station for the New Republic during the Bacta War.",
+   "f": [
+    "Givin pressure cities",
+    "Orbital defence platform"
+   ]
+  },
+  "Yinchorr|L-8": {
+   "t": "rocky",
+   "d": "A harsh world of reptilian warriors.",
+   "h": "The Yinchorri are a violent species who once declared war on the Republic and the Jedi just before the Clone Wars.",
+   "f": [
+    "Fortress cities"
+   ]
+  },
+  "Ylesia|T-12": {
+   "t": "jungle",
+   "d": "A jungle world of spice factories.",
+   "h": "Ylesia's spice factories were run by Hutts under the guise of a religion that kept pilgrims enslaved.",
+   "f": [
+    "Spice factories",
+    "Pilgrim colonies"
+   ]
+  },
+  "Zakuul|D-13": {
+   "t": "grassland",
+   "d": "A world of the Eternal Empire.",
+   "h": "Zakuul was the throneworld of the Eternal Empire, whose emperor ruled from its gleaming capital.",
+   "f": [
+    "The Eternal Throne"
+   ]
+  },
+  "Zeffo|M-3": {
+   "t": "rocky",
+   "d": "A windswept world of ancient tombs.",
+   "h": "The Zeffo were an ancient Force-sensitive civilisation, and their tombs hide secrets the Empire hunted for.",
+   "f": [
+    "Zeffo tombs",
+    "Crashed Venator"
+   ]
+  },
+  "Zeltros|O-10": {
+   "t": "grassland",
+   "d": "A world famous for its parties.",
+   "h": "The Zeltrons are an empathic species who love pleasure, and their world is a destination for revellers.",
+   "f": [
+    "Festival cities",
+    "Resort coasts"
+   ]
+  },
+  "Zigoola|U-6": {
+   "t": "barren",
+   "d": "A barren Sith world.",
+   "h": "Zigoola held an ancient Sith temple that the Jedi could feel. Obi-Wan Kenobi and Bail Organa nearly died there.",
+   "f": [
+    "Sith temple"
+   ]
+  },
+  "Ziost|R-4": {
+   "t": "ice",
+   "d": "An ancient Sith world.",
+   "h": "Ziost was once a capital of the Sith Empire, until a dark ritual consumed the life of everything on the planet.",
+   "f": [
+    "Sith citadel ruins"
+   ]
+  },
+  "Zolan|P-16": {
+   "t": "rocky",
+   "d": "A rocky, hidden world.",
+   "h": "Homeworld of the Clawdites, a shape-shifting species. Many Clawdites work as assassins or spies.",
+   "f": [
+    "Hidden Clawdite cities"
+   ]
+  },
+  "Zygerria|S-4": {
+   "t": "desert",
+   "d": "A slaving world.",
+   "h": "The Zygerrian Slave Empire was revived during the Clone Wars with Separatist help, and freed by the Jedi.",
+   "f": [
+    "Slave markets",
+    "Royal palace"
+   ]
+  }
+ }
+}

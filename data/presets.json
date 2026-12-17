@@ -1,0 +1,9 @@
+{
+ "presets": [
+  "galactic-civil-war",
+  "clone-wars",
+  "old-republic",
+  "blank"
+ ],
+ "default": "galactic-civil-war"
+}

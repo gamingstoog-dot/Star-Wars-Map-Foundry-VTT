@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galaxy Map preview</title>
+<link rel="stylesheet" href="../styles/galaxy-map.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<div class="preview-bar">
+  <strong>Galaxy Map preview</strong>
+  <span class="preview-muted">Runs the module's own code outside Foundry. Changes are saved in this browser only.</span>
+  <span class="preview-spacer"></span>
+  <span class="preview-muted">View as</span>
+  <button type="button" data-role="gm">GM</button>
+  <button type="button" data-role="player">Player</button>
+  <button type="button" id="swgm-reset" title="Clear saved GM changes">Reset</button>
+</div>
+<div id="swgm-host"></div>
+<script type="module">
+  import { startPreview } from "./preview.js";
+  startPreview({ basePath: "../" });
+</script>
+</body>
+</html>
